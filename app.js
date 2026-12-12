@@ -5,7 +5,7 @@ const translations = {
     navWork: "Projects",
     navPapers: "Research",
     navContact: "Contact",
-    role: "M.S. Electrical & Computer Engineering, NYCU · AI / ML Engineer",
+    role: "M.S. Electrical Engineering, NYCU · AI / ML Engineer",
     heroDescription:
       "I work on LLM compression, knowledge distillation, and inference optimization. My master’s research developed Flow-Aligned Distillation; my ITRI collaboration applied compressed models to semiconductor QA and low-precision inference evaluation.",
     availability: "Available April 2027 · Taipei / Remote",
@@ -36,7 +36,7 @@ const translations = {
     researchCode: "Research code",
     backgroundTitle: "Education",
     mastersSchool: "National Yang Ming Chiao Tung University",
-    mastersDegree: "M.S., Electrical and Computer Engineering",
+    mastersDegree: "M.S., Electrical Engineering",
     mastersThesis:
       "Thesis: Information-Theoretic Distillation and Compression via Flow Alignment",
     bachelorsSchool: "National Yang Ming Chiao Tung University (formerly NCTU)",
@@ -120,7 +120,7 @@ const translations = {
     demoScope:
       "Earlier K17 defense model; evaluated separately from the ITRI K19/K23 five-fold experiments above.",
     demoCaption:
-      "Original defense demo interface · Mock preview, not a live GPU measurement",
+      "Full interface preview · scroll to explore; no live GPU inference",
     itriSummaryContext: "Llama 3B · FAD K19 + FP8 · NVIDIA H100",
     itriSummaryIntro:
       "Completed semiconductor-domain fine-tuning and inference evaluation for compressed models. Structural compression alone reduces BF16 model state by 20.5%; adding FP8 further reduces model and GPU memory requirements.",
@@ -458,7 +458,7 @@ dialog.addEventListener("click", (e) => {
 });
 dialog.addEventListener("close", () => {
   document.body.style.overflow = "";
-  lastProjectButton?.focus();
+  lastProjectButton?.focus({ preventScroll: true });
 });
 document.querySelectorAll("[data-filter]").forEach((button) =>
   button.addEventListener("click", () => {
@@ -476,6 +476,7 @@ document.querySelectorAll("[data-filter]").forEach((button) =>
             currentFilter !== "all" && p.dataset.category !== currentFilter),
       );
     updateCount();
+    document.dispatchEvent(new CustomEvent("portfolio:filter"));
   }),
 );
 function applyLanguage() {
@@ -495,6 +496,14 @@ function applyLanguage() {
       ? "Yen-Han Lin — AI / ML 工程與研究"
       : "Yen-Han Lin — AI / ML Engineering";
   renderProjects();
+  document
+    .getElementById("demo-preview")
+    ?.setAttribute(
+      "title",
+      lang === "zh"
+        ? "Adaptive Exit 完整介面預覽"
+        : "Adaptive Exit complete interface preview",
+    );
   if (dialog.open) dialog.close();
   document.dispatchEvent(new CustomEvent("portfolio:language"));
 }

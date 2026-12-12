@@ -41,7 +41,7 @@ def main():
     document = Document()
     document.feed(page)
     assert set(document.anchors) <= document.ids, ('Missing anchors', set(document.anchors) - document.ids)
-    document.assets.update(['index.html', 'research-models.mjs', 'assets/fonts/geist-latin.woff2', 'assets/social-preview.png', 'robots.txt', 'sitemap.xml'])
+    document.assets.update(['index.html', 'assets/fonts/geist-latin.woff2', 'assets/social-preview.png', 'robots.txt', 'sitemap.xml'])
     for folder in ['assets', 'papers', 'resume', 'projects', 'demo', 'data']:
         document.assets.update(path.relative_to(ROOT).as_posix() for path in (ROOT / folder).rglob('*') if path.is_file())
     assert all((ROOT / name).is_file() for name in document.assets), ('Missing files', [name for name in document.assets if not (ROOT / name).is_file()])
@@ -55,18 +55,17 @@ def main():
         assert abs(record['correct'] / record['scored'] * 100 - record['accuracy']) < 1e-9
     original_count = 0
     if options.baseline:
-        for folder in ['papers', 'resume', 'projects', 'data', 'demo']:
-            for path in (ROOT / folder).rglob('*'):
-                if not path.is_file():
-                    continue
-                name = path.relative_to(ROOT).as_posix()
-                original = subprocess.check_output(['git', 'show', options.baseline + ':' + name], cwd=ROOT)
-                current = path.read_bytes()
-                if path.suffix in ('.json', '.csv'):
-                    assert original.replace(b'\r\n', b'\n') == current.replace(b'\r\n', b'\n'), name
-                else:
-                    assert hashlib.sha256(original).digest() == hashlib.sha256(current).digest(), name
-                original_count += 1
+        originals = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', options.baseline, '--', 'papers', 'resume', 'projects', 'data', 'demo'], cwd=ROOT, text=True).splitlines()
+        for name in originals:
+            path = ROOT / name
+            assert path.is_file(), ('Original artifact missing', name)
+            original = subprocess.check_output(['git', 'show', options.baseline + ':' + name], cwd=ROOT)
+            current = path.read_bytes()
+            if path.suffix in ('.json', '.csv'):
+                assert original.replace(b'\r\n', b'\n') == current.replace(b'\r\n', b'\n'), name
+            else:
+                assert hashlib.sha256(original).digest() == hashlib.sha256(current).digest(), name
+            original_count += 1
     if options.url:
         for name in sorted(document.assets):
             with urlopen(urljoin(options.url, name), timeout=20) as response:

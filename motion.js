@@ -12,8 +12,81 @@
   let pageLength = 0;
   const en = () => document.documentElement.lang === "en";
 
+  const activeAnimations = new Set();
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  let tiltFrame = 0;
+  let artBounds = null;
+  let pointerPosition = null;
+  function playMotion(element, frames, options = {}) {
+    if (!element || reducedMotion.matches || document.hidden) return;
+    const animation = element.animate(frames, {
+      duration: 720,
+      easing: "cubic-bezier(.16,1,.3,1)",
+      ...options,
+    });
+    activeAnimations.add(animation);
+    const release = () => activeAnimations.delete(animation);
+    animation.addEventListener("finish", release, { once: true });
+    animation.addEventListener("cancel", release, { once: true });
+  }
+  function resetTilt() {
+    cancelAnimationFrame(tiltFrame);
+    tiltFrame = 0;
+    art.style.setProperty("--tilt-x", "0deg");
+    art.style.setProperty("--tilt-y", "0deg");
+  }
+  art.addEventListener("pointerenter", () => {
+    if (finePointer.matches) artBounds = art.getBoundingClientRect();
+  });
+  art.addEventListener(
+    "pointermove",
+    (event) => {
+      if (
+        !finePointer.matches ||
+        reducedMotion.matches ||
+        userPaused ||
+        !artBounds
+      )
+        return;
+      pointerPosition = { x: event.clientX, y: event.clientY };
+      if (tiltFrame) return;
+      tiltFrame = requestAnimationFrame(() => {
+        tiltFrame = 0;
+        const x = Math.max(
+          -1,
+          Math.min(
+            1,
+            ((pointerPosition.x - artBounds.left) / artBounds.width) * 2 - 1,
+          ),
+        );
+        const y = Math.max(
+          -1,
+          Math.min(
+            1,
+            ((pointerPosition.y - artBounds.top) / artBounds.height) * 2 - 1,
+          ),
+        );
+        art.style.setProperty("--tilt-x", `${x * 1.8}deg`);
+        art.style.setProperty("--tilt-y", `${-y * 1.4}deg`);
+      });
+    },
+    { passive: true },
+  );
+  art.addEventListener("pointerleave", resetTilt);
+  addEventListener(
+    "resize",
+    () => {
+      artBounds = null;
+      resetTilt();
+    },
+    { passive: true },
+  );
+
   function updateMotion() {
     const paused = userPaused || reducedMotion.matches;
+    if (paused || document.hidden || !artVisible) resetTilt();
+    if (reducedMotion.matches || document.hidden)
+      for (const animation of activeAnimations) animation.cancel();
     art.dataset.motion = paused
       ? "paused"
       : document.hidden || !artVisible
@@ -129,26 +202,182 @@
   });
   homeObserver.observe(document.getElementById("home"));
 
-  // All content is visible immediately. Only headings receive an optional one-time entrance.
+  // Choreography is subtle and never gates content visibility or scroll behavior.
   const headingObserver = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        if (!reducedMotion.matches)
-          entry.target.animate(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const element = entry.target;
+        headingObserver.unobserve(element);
+        element.dataset.motionSeen = "true";
+        if (element.matches(".paper")) {
+          playMotion(
+            element.querySelector(".paper-preview"),
             [
-              { opacity: 0.65, transform: "translateX(-8px)" },
-              { opacity: 1, transform: "translateX(0)" },
+              { transform: "translateX(-8px)", opacity: 0.85 },
+              { transform: "translateX(0)", opacity: 1 },
             ],
-            { duration: 500, easing: "cubic-bezier(.22,1,.36,1)" },
+            { duration: 850 },
           );
-        headingObserver.unobserve(entry.target);
-      }),
-    { threshold: 0.3 },
+          playMotion(
+            element.querySelector(".paper-copy"),
+            [
+              { transform: "translateY(10px)", opacity: 0.9 },
+              { transform: "translateY(0)", opacity: 1 },
+            ],
+            { duration: 800, delay: 45 },
+          );
+          element.querySelectorAll(".paper-metric").forEach((metric, index) =>
+            playMotion(
+              metric,
+              [
+                { transform: "translateY(7px)", opacity: 0.8 },
+                { transform: "translateY(0)", opacity: 1 },
+              ],
+              { duration: 750, delay: 90 + index * 65 },
+            ),
+          );
+        } else if (element.matches(".achievement-grid")) {
+          element.querySelectorAll("article").forEach((metric, index) =>
+            playMotion(
+              metric,
+              [
+                { transform: "translateY(12px)", opacity: 0.85 },
+                { transform: "translateY(0)", opacity: 1 },
+              ],
+              { duration: 850, delay: index * 70 },
+            ),
+          );
+        } else if (element.matches(".section-heading")) {
+          Array.from(element.children).forEach((child, index) =>
+            playMotion(
+              child,
+              [
+                { transform: "translateY(7px)", opacity: 0.9 },
+                { transform: "translateY(0)", opacity: 1 },
+              ],
+              { duration: 680, delay: index * 60 },
+            ),
+          );
+        } else {
+          playMotion(
+            element,
+            [
+              { transform: "translateY(12px)", opacity: 0.88 },
+              { transform: "translateY(0)", opacity: 1 },
+            ],
+            { duration: 850 },
+          );
+        }
+      }
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -20px 0px" },
   );
-  document
-    .querySelectorAll(".section-heading")
-    .forEach((heading) => headingObserver.observe(heading));
+  function observeMotion(root = document) {
+    root
+      .querySelectorAll(
+        ".section-heading,.paper,.achievement-grid,.demo-image,.timeline-entry,.resume-layout,.project",
+      )
+      .forEach((element) => {
+        if (!element.dataset.motionSeen) headingObserver.observe(element);
+      });
+  }
+  observeMotion();
+  const projectObserver = new MutationObserver((records) => {
+    for (const record of records) {
+      record.removedNodes.forEach((node) => {
+        if (node.nodeType === 1) headingObserver.unobserve(node);
+      });
+      record.addedNodes.forEach((node) => {
+        if (node.nodeType === 1 && node.matches(".project"))
+          headingObserver.observe(node);
+      });
+    }
+  });
+  projectObserver.observe(document.getElementById("project-grid"), {
+    childList: true,
+  });
+  document.addEventListener("portfolio:filter", () =>
+    document
+      .querySelectorAll(".project:not([hidden])")
+      .forEach((project, index) =>
+        playMotion(
+          project,
+          [
+            { opacity: 0.82, transform: "translateY(5px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: 420, delay: index * 35 },
+        ),
+      ),
+  );
+  const heroSequence = [
+    ".hero-role",
+    ".hero-focus-label",
+    "#hero-title",
+    ".hero-description",
+    ".motto",
+    ".hero-buttons",
+    ".profile-links",
+    ".availability",
+  ];
+  heroSequence.forEach((selector, index) =>
+    playMotion(
+      document.querySelector(selector),
+      [
+        {
+          transform: `translateY(${index === 2 ? 12 : 7}px)`,
+          opacity: index === 2 ? 1 : 0.9,
+        },
+        { transform: "translateY(0)", opacity: 1 },
+      ],
+      { duration: index === 2 ? 900 : 700, delay: Math.min(index * 45, 240) },
+    ),
+  );
+  playMotion(
+    art,
+    [
+      { transform: "translateY(14px) scale(.99)", opacity: 0.9 },
+      { transform: "translateY(0) scale(1)", opacity: 1 },
+    ],
+    { duration: 1100, delay: 90 },
+  );
+  // Native scrolling, with explicit controls for touch and keyboard users.
+  const demoFrame = document.getElementById("demo-preview");
+  const demoUp = document.getElementById("demo-up");
+  const demoDown = document.getElementById("demo-down");
+  let demoDocument = null;
+  function syncDemoScroll() {
+    const scrolling = demoDocument?.scrollingElement;
+    if (!scrolling || !demoUp || !demoDown) return;
+    demoUp.disabled = scrolling.scrollTop <= 1;
+    demoDown.disabled =
+      scrolling.scrollTop >=
+      scrolling.scrollHeight - scrolling.clientHeight - 1;
+  }
+  function attachDemoScroll() {
+    if (!demoFrame || !demoUp || !demoDown) return;
+    demoDocument?.removeEventListener("scroll", syncDemoScroll);
+    demoDocument = demoFrame.contentDocument;
+    demoDocument?.addEventListener("scroll", syncDemoScroll, { passive: true });
+    syncDemoScroll();
+  }
+  demoFrame?.addEventListener("load", attachDemoScroll);
+  if (demoFrame?.contentDocument?.readyState === "complete") attachDemoScroll();
+  for (const [button, direction] of [
+    [demoUp, -1],
+    [demoDown, 1],
+  ])
+    button?.addEventListener("click", () => {
+      const scrolling = demoDocument?.scrollingElement;
+      if (!scrolling) return;
+      scrolling.scrollBy({
+        top: direction * scrolling.clientHeight * 0.82,
+        behavior: reducedMotion.matches ? "instant" : "smooth",
+      });
+    });
+  const demoResize = new ResizeObserver(syncDemoScroll);
+  if (demoFrame) demoResize.observe(demoFrame);
   function updateProgress() {
     scrollFrame = 0;
     progress.style.transform = `scaleX(${pageLength > 0 ? Math.min(1, scrollY / pageLength) : 0})`;
@@ -175,6 +404,11 @@
   progressResize.observe(document.documentElement);
   addEventListener("pagehide", () => {
     cancelAnimationFrame(scrollFrame);
+    resetTilt();
+    for (const animation of activeAnimations) animation.cancel();
+    projectObserver.disconnect();
+    demoResize.disconnect();
+    demoDocument?.removeEventListener("scroll", syncDemoScroll);
     artObserver.disconnect();
     observed.disconnect();
     homeObserver.disconnect();
@@ -183,6 +417,12 @@
   });
   addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
+    if (demoFrame) demoResize.observe(demoFrame);
+    attachDemoScroll();
+    projectObserver.observe(document.getElementById("project-grid"), {
+      childList: true,
+    });
+    observeMotion();
     artObserver.observe(art);
     homeObserver.observe(document.getElementById("home"));
     sectionLinks.forEach((link) => {

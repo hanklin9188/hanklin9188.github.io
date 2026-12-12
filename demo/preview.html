@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Adaptive Exit · 完整介面預覽</title>
+  <link rel="stylesheet" href="preview.css?v=20261213-3">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">THESIS DEFENSE · INTERFACE PREVIEW</p>
+        <h1>Adaptive Exit 現場推論展示</h1>
+        <p class="subtitle">25% Adaptive Exit Student <span>vs.</span> Merged Teacher</p>
+      </div>
+      <output id="health" class="health health-ready" role="status" aria-live="polite">
+        <span class="health-dot"></span>
+        <span id="health-label">唯讀預覽 · 不執行 GPU 推論</span>
+      </output>
+    </header>
+
+    <section class="benchmark-context" aria-label="展示模型與系統設定"><div class="benchmark-stat paper-stat"><p>DEFENSE MODEL</p><strong>K17</strong><span>較早的 3B 口試展示配置</span></div><div class="benchmark-divider" aria-hidden="true"></div><div class="benchmark-stat local-stat"><p>EARLY EXIT</p><strong>16 / 20 / 24</strong><span>Student 可選出口 · 第 28 層 fallback</span></div><div class="benchmark-method"><span>共享 FFN + 私有修正</span><span>同一 GPU 比較兩個模型</span><span>以下為唯讀介面，非即時量測</span></div></section>
+
+    <section class="question-card" aria-labelledby="question-title">
+      <div class="question-toolbar">
+        <div class="draw-controls">
+          <label class="dataset-filter-label" for="dataset-filter">
+            <span>抽樣範圍</span>
+            <select id="dataset-filter" class="dataset-filter" aria-label="預覽資料集" disabled><option>HellaSwag · 公開展示題目</option></select>
+          </label>
+          <button id="draw-five" class="button dice-button" type="button" disabled>
+            <span class="dice-icon" aria-hidden="true">⚄</span>
+            隨機抽五題
+          </button>
+          <span id="draw-status" class="draw-status" role="status" aria-live="polite">顯示既有公開截圖中的題目</span>
+        </div>
+        <div class="question-counter"><span id="question-position">1</span> / 1</div>
+      </div>
+      <nav id="question-picker" class="question-picker" aria-label="本次隨機抽出的五題"></nav>
+
+      <div class="question-meta">
+        <span id="dataset-badge" class="badge badge-dataset">hellaswag</span>
+        <span id="sample-badge" class="badge">Sample 5512</span>
+        <span id="category-badge" class="badge badge-scenario">介面展示</span>
+      </div>
+      <div class="question-copy">
+        <h2 id="question-title">Please choose the correct ending to complete the given sentence: Computers and Electronics: How to use a microphone on a pc Figure out if you need an external microphone. Sometimes, it&#x27;s text that gets the word across easier than if you talk. However, there are other times when talking gets the word across better than text-alone.</h2>
+        <ol id="choices" class="choices" aria-label="選項"><li class="choice"><span class="choice-letter">A</span><span>Use a built-in microphone in your pc, if your pc is installed with one. Much like talking into a camera-microphone or telephone receiver, you can record sounds from your voice just by talking into it.</span></li><li class="choice"><span class="choice-letter">B</span><span>A large show might not require an external microphone. If you need to talk over hyper-large crowds, you&#x27;ll need an external microphone.</span></li><li class="choice"><span class="choice-letter">C</span><span>If you struggle with this, ask someone to point you in the direction of an external microphone, which is often easier than outside microphone displays. If you hear feedback on the microphone, it might come from the recipient of the text, as well as the printer if it&#x27;s good reception.</span></li><li class="choice"><span class="choice-letter">D</span><span>If this is the case, your brain can connect more effectively with the microphone (&quot; i&#x27;m narrating &quot;). Consider getting an external microphone to use on your pc.</span></li></ol>
+      </div>
+      <div class="historical-note">
+        <span class="note-icon" aria-hidden="true">🎲</span>
+        <span id="historical-note">唯讀介面預覽：保留題目、模型卡、VRAM 與比較區域；推論按鈕不執行工作。</span>
+      </div>
+    </section>
+
+    <div class="primary-actions">
+      <button id="run-both" class="button button-primary" type="button" disabled>
+        <span class="button-icon" aria-hidden="true">▶</span>
+        公平競速：兩個模型作答
+      </button>
+      <button id="clear-results" class="button button-quiet" type="button" disabled>清除結果</button>
+    </div>
+
+    <section class="model-stack" aria-label="模型作答比較">
+      <article id="student-card" class="model-card student-card">
+        <header class="model-header">
+          <div class="model-identity">
+            <span class="model-mark student-mark">S</span>
+            <div>
+              <p class="model-kicker">OUR METHOD</p>
+              <h2>Student · 25% Adaptive Exit</h2>
+            </div>
+          </div>
+          <span class="architecture-chip student-chip">Exit L16 / 20 / 24</span>
+        </header>
+        <div class="answer-row">
+          <output id="student-answer" class="answer-box" aria-live="polite">
+            <span class="answer-placeholder">答案顯示區域</span>
+          </output>
+          <button id="run-student" class="button button-model student-button" type="button" disabled>
+            Student 作答
+          </button>
+        </div>
+        <footer id="student-metrics" class="metrics" aria-live="polite">
+          <span class="metric-empty">即時答案與延遲在本機 GPU 推論後顯示</span>
+        </footer>
+        <section id="student-vram" class="vram-panel" aria-label="Student VRAM 使用量">
+          <div class="vram-heading">
+            <div>
+              <p>模型獨立張量 · MODEL-ONLY VRAM</p>
+              <strong id="student-vram-model">—</strong>
+            </div>
+            <span id="student-vram-percent">—</span>
+          </div>
+          <div class="vram-track"><div id="student-vram-bar" class="vram-fill student-vram-fill"></div></div>
+          <div class="vram-details">
+            <span>模型獨立張量，不含 Teacher</span>
+            <span>本題推論工作區峰值 <strong id="student-vram-extra">—</strong></span>
+          </div>
+        </section>
+      </article>
+
+      <article id="teacher-card" class="model-card teacher-card">
+        <header class="model-header">
+          <div class="model-identity">
+            <span class="model-mark teacher-mark">T</span>
+            <div>
+              <p class="model-kicker">REFERENCE MODEL</p>
+              <h2>Teacher · Merged Full Model</h2>
+            </div>
+          </div>
+          <span class="architecture-chip teacher-chip">Full 28 Layers</span>
+        </header>
+        <div class="answer-row">
+          <output id="teacher-answer" class="answer-box" aria-live="polite">
+            <span class="answer-placeholder">答案顯示區域</span>
+          </output>
+          <button id="run-teacher" class="button button-model teacher-button" type="button" disabled>
+            Teacher 作答
+          </button>
+        </div>
+        <footer id="teacher-metrics" class="metrics" aria-live="polite">
+          <span class="metric-empty">即時答案與延遲在本機 GPU 推論後顯示</span>
+        </footer>
+        <section id="teacher-vram" class="vram-panel" aria-label="Teacher VRAM 使用量">
+          <div class="vram-heading">
+            <div>
+              <p>模型獨立張量 · MODEL-ONLY VRAM</p>
+              <strong id="teacher-vram-model">—</strong>
+            </div>
+            <span id="teacher-vram-percent">—</span>
+          </div>
+          <div class="vram-track"><div id="teacher-vram-bar" class="vram-fill teacher-vram-fill"></div></div>
+          <div class="vram-details">
+            <span>模型獨立張量，不含 Student</span>
+            <span>本題推論工作區峰值 <strong id="teacher-vram-extra">—</strong></span>
+          </div>
+        </section>
+      </article>
+    </section>
+
+    <section id="shared-vram" class="shared-vram-panel" aria-label="兩個模型同時常駐的總 VRAM">
+      <div class="shared-vram-heading">
+        <div>
+          <p>SHARED LIVE DEMO SERVICE</p>
+          <h2>Student + Teacher 同時常駐</h2>
+        </div>
+        <div class="shared-vram-total">
+          <strong id="shared-vram-peak">—</strong>
+          <span id="shared-vram-percent">—</span>
+        </div>
+      </div>
+      <div class="vram-track shared-vram-track"><div id="shared-vram-bar" class="vram-fill shared-vram-fill"></div></div>
+      <div class="shared-vram-details">
+        <span>兩模型張量合計 <strong id="shared-vram-tensors">—</strong></span>
+        <span>服務常駐基準 <strong id="shared-vram-baseline">—</strong></span>
+        <span class="shared-vram-saving">Student 張量少 <strong id="shared-vram-saving">—</strong></span>
+      </div>
+      <p>為了讓兩個模型按下按鈕後立即公平競速，現場服務會同時把 Student 與 Teacher 留在同一張 GPU。</p>
+    </section>
+
+    <section id="comparison" class="comparison" aria-live="polite">
+      <div class="comparison-summary">
+        <div>
+          <p class="comparison-kicker">COMPARISON PANEL</p>
+          <h2 id="comparison-title">Student / Teacher 結果比較</h2>
+          <p id="comparison-detail">此區呈現正誤、延遲與出口層數；預覽頁不產生實測數字。</p>
+        </div>
+        <div id="gold-answer" class="gold-answer">正確答案：—</div>
+      </div>
+      <div class="latency-chart" aria-label="兩個模型現場作答時間">
+        <div class="latency-row">
+          <span>Student</span>
+          <div class="bar-track"><div id="student-bar" class="bar student-bar"></div></div>
+          <strong id="student-bar-label">—</strong>
+        </div>
+        <div class="latency-row">
+          <span>Teacher</span>
+          <div class="bar-track"><div id="teacher-bar" class="bar teacher-bar"></div></div>
+          <strong id="teacher-bar-label">—</strong>
+        </div>
+      </div>
+      <p class="latency-caption">作答時間越短越好 · 各模型暖機後交替執行 5 次 · CUDA 同步 median latency</p>
+      <p class="vram-caption">模型卡顯示各自的獨立張量；兩模型同時常駐的整體 GPU 峰值顯示於共同區塊。</p>
+    </section>
+
+    <footer class="page-footer">
+      <span>READ-ONLY INTERFACE PREVIEW · No model service</span>
+      <span id="runtime-detail">唯讀完整介面 · 無模型服務連線</span>
+    </footer>
+  </main>
+</body>
+</html>
