@@ -112,15 +112,6 @@ const translations = {
     downloadResume: "Download PDF",
     resumeVersionNote:
       "This is the existing resume, unchanged. Its early-exit speedup belongs to an earlier FAD deployment evaluation; the newer ITRI dataset is reported separately above.",
-    demoTitle: "Thesis defense demo: live student–teacher comparison",
-    demoDescription:
-      "A thesis-defense interface comparing the FAD student and teacher on one GPU, displaying answers, inference latency, exit layers, and VRAM.",
-    demoCode: "Demo source code",
-    demoSetup: "Startup & deployment",
-    demoScope:
-      "Earlier K17 defense model; evaluated separately from the ITRI K19/K23 five-fold experiments above.",
-    demoCaption:
-      "Full interface preview · scroll to explore; no live GPU inference",
     itriSummaryContext: "Llama 3B · FAD K19 + FP8 · NVIDIA H100",
     itriSummaryIntro:
       "Completed semiconductor-domain fine-tuning and inference evaluation for compressed models. Structural compression alone reduces BF16 model state by 20.5%; adding FP8 further reduces model and GPU memory requirements.",
@@ -496,14 +487,6 @@ function applyLanguage() {
       ? "Yen-Han Lin — AI / ML 工程與研究"
       : "Yen-Han Lin — AI / ML Engineering";
   renderProjects();
-  document
-    .getElementById("demo-preview")
-    ?.setAttribute(
-      "title",
-      lang === "zh"
-        ? "Adaptive Exit 完整介面預覽"
-        : "Adaptive Exit complete interface preview",
-    );
   if (dialog.open) dialog.close();
   document.dispatchEvent(new CustomEvent("portfolio:language"));
 }

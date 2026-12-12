@@ -276,7 +276,7 @@
   function observeMotion(root = document) {
     root
       .querySelectorAll(
-        ".section-heading,.paper,.achievement-grid,.demo-image,.timeline-entry,.resume-layout,.project",
+        ".section-heading,.paper,.achievement-grid,.timeline-entry,.resume-layout,.project",
       )
       .forEach((element) => {
         if (!element.dataset.motionSeen) headingObserver.observe(element);
@@ -342,42 +342,6 @@
     ],
     { duration: 1100, delay: 90 },
   );
-  // Native scrolling, with explicit controls for touch and keyboard users.
-  const demoFrame = document.getElementById("demo-preview");
-  const demoUp = document.getElementById("demo-up");
-  const demoDown = document.getElementById("demo-down");
-  let demoDocument = null;
-  function syncDemoScroll() {
-    const scrolling = demoDocument?.scrollingElement;
-    if (!scrolling || !demoUp || !demoDown) return;
-    demoUp.disabled = scrolling.scrollTop <= 1;
-    demoDown.disabled =
-      scrolling.scrollTop >=
-      scrolling.scrollHeight - scrolling.clientHeight - 1;
-  }
-  function attachDemoScroll() {
-    if (!demoFrame || !demoUp || !demoDown) return;
-    demoDocument?.removeEventListener("scroll", syncDemoScroll);
-    demoDocument = demoFrame.contentDocument;
-    demoDocument?.addEventListener("scroll", syncDemoScroll, { passive: true });
-    syncDemoScroll();
-  }
-  demoFrame?.addEventListener("load", attachDemoScroll);
-  if (demoFrame?.contentDocument?.readyState === "complete") attachDemoScroll();
-  for (const [button, direction] of [
-    [demoUp, -1],
-    [demoDown, 1],
-  ])
-    button?.addEventListener("click", () => {
-      const scrolling = demoDocument?.scrollingElement;
-      if (!scrolling) return;
-      scrolling.scrollBy({
-        top: direction * scrolling.clientHeight * 0.82,
-        behavior: reducedMotion.matches ? "instant" : "smooth",
-      });
-    });
-  const demoResize = new ResizeObserver(syncDemoScroll);
-  if (demoFrame) demoResize.observe(demoFrame);
   function updateProgress() {
     scrollFrame = 0;
     progress.style.transform = `scaleX(${pageLength > 0 ? Math.min(1, scrollY / pageLength) : 0})`;
@@ -407,8 +371,6 @@
     resetTilt();
     for (const animation of activeAnimations) animation.cancel();
     projectObserver.disconnect();
-    demoResize.disconnect();
-    demoDocument?.removeEventListener("scroll", syncDemoScroll);
     artObserver.disconnect();
     observed.disconnect();
     homeObserver.disconnect();
@@ -417,8 +379,6 @@
   });
   addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
-    if (demoFrame) demoResize.observe(demoFrame);
-    attachDemoScroll();
     projectObserver.observe(document.getElementById("project-grid"), {
       childList: true,
     });

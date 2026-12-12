@@ -977,39 +977,6 @@ select:hover {
   overflow-x: auto;
   margin-block: 20px;
 }
-.demo-section {
-  display: grid;
-  grid-template-columns: 0.86fr 1.14fr;
-  align-items: center;
-  gap: 64px;
-  border-top: 1px solid var(--line);
-  margin-top: 48px;
-  padding-top: 56px;
-}
-.demo-section h3 {
-  font-size: clamp(23px, 2.3vw, 30px);
-  line-height: 1.5;
-  margin-top: 16px;
-}
-.demo-section p:not(.eyebrow) {
-  margin-top: 18px;
-  color: var(--secondary);
-}
-.demo-scope,
-.demo-image figcaption {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.85;
-}
-.demo-image img {
-  border: 1px solid var(--line-highlight);
-  border-radius: 8px;
-  width: 100%;
-  height: auto;
-}
-.demo-image figcaption {
-  margin-top: 12px;
-}
 
 /* Original engineering interfaces */
 .work {
@@ -1488,61 +1455,6 @@ dialog[open]::backdrop {
     opacity: 0;
   }
 }
-.demo-window {
-  overflow: hidden;
-  border: 1px solid var(--line-highlight);
-  border-radius: 10px;
-  background: #f4f7fb;
-  box-shadow: 0 12px 36px #0002;
-}
-.demo-window-toolbar {
-  height: 52px;
-  padding-inline: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid #dbe3ee;
-  color: #53657b;
-  background: #edf1f7;
-  font: 10px var(--mono);
-  letter-spacing: 0.08em;
-}
-.demo-preview-badge {
-  color: #426d64;
-  font-size: 9px;
-  letter-spacing: 0.06em;
-}
-#demo-preview {
-  display: block;
-  width: 100%;
-  height: 460px;
-  border: 0;
-  background: #f4f7fb;
-}
-.demo-window:focus-within {
-  outline: 2px solid var(--accent-soft);
-  outline-offset: 4px;
-}
-.demo-image figcaption {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
-.demo-image figcaption a {
-  color: var(--accent-soft);
-  border-bottom: 1px solid var(--line-highlight);
-}
-@media (max-width: 600px) {
-  #demo-preview {
-    height: 430px;
-  }
-  .demo-window-toolbar {
-    font-size: 9px;
-    padding-inline: 12px;
-  }
-}
 
 @media (min-width: 1100px) {
   .project:first-child,
@@ -1601,9 +1513,6 @@ dialog[open]::backdrop {
   }
   .benchmark-controls {
     grid-template-columns: 1fr 1fr;
-  }
-  .demo-section {
-    gap: 40px;
   }
   .resume-layout {
     gap: 64px;
@@ -1727,13 +1636,6 @@ dialog[open]::backdrop {
   }
   .itri-method .evidence-links {
     grid-column: 1;
-  }
-  .demo-section {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .demo-image {
-    max-width: 700px;
   }
   .project-body {
     padding: 24px;
@@ -2024,13 +1926,6 @@ dialog[open]::backdrop {
   .itri-method ul {
     font-size: 14px;
   }
-  .demo-section {
-    margin-top: 32px;
-    padding-top: 36px;
-  }
-  .demo-section h3 {
-    font-size: 24px;
-  }
   .filter-bar {
     gap: 0;
     margin-bottom: 24px;
@@ -2220,45 +2115,5 @@ dialog[open]::backdrop {
   }
   @page {
     margin: 16mm;
-  }
-}
-
-.demo-window-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-}
-.demo-window-actions button {
-  font: 11px/1.4 var(--sans);
-  min-width: 54px;
-  min-height: 36px;
-  padding: 7px 10px;
-  border: 1px solid #cad4e1;
-  border-radius: 5px;
-  background: #f9fbfd;
-  color: #304457;
-}
-.demo-window-actions button:hover:enabled {
-  background: #fff;
-  border-color: #8c9fb5;
-}
-.demo-window-actions button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-@media (max-width: 600px) {
-  .demo-window-toolbar {
-    height: 56px;
-    gap: 8px;
-  }
-  .demo-window-actions button {
-    min-width: 48px;
-    min-height: 44px;
-    padding-inline: 7px;
-    font-size: 10px;
-  }
-  .demo-preview-badge {
-    font-size: 8px;
   }
 }

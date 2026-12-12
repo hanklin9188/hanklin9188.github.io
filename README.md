@@ -2,7 +2,7 @@
 
 Live website: https://hanklin9188.github.io/
 
-A bilingual Traditional Chinese / English portfolio for AI / ML engineering, including research manuscripts, ITRI evaluation results, project screenshots, defense demo references, and the original resume.
+A bilingual Traditional Chinese / English portfolio for AI / ML engineering, including research manuscripts, ITRI evaluation results, project screenshots, and the original resume.
 
 ## Update the website
 
@@ -14,9 +14,8 @@ Edit the files in this repository and push to `main`. GitHub Pages publishes the
 - `design-system.css`: centralized color, typography, spacing, motion tokens, layout, and responsive components.
 - `publications.css`: concise publication layouts and key experimental result summaries.
 - `motion.js`: staged scene entrances, pointer depth, SVG lifecycle, mobile navigation, and scroll progress.
-- `demo/preview.html` and `demo/preview.css`: a complete, scrollable read-only export of the defense-demo interface.
 - `assets/`: licensed self-hosted Geist font, responsive previews, and the social sharing image.
-- `papers/`, `resume/`, `projects/`, `demo/`: PDFs and visual assets.
+- `papers/`, `resume/`, `projects/`: PDFs and visual assets.
 - `robots.txt`, `sitemap.xml`: search indexing; canonical, Open Graph, Twitter, and Person metadata live in `index.html`.
 - `.nojekyll`: serve the static files directly.
 
@@ -40,7 +39,7 @@ python tests/verify_site.py --url http://127.0.0.1:8190/
 
 The website has no build, lint, framework, package-installation, or type-checking prerequisite. Node tests check benchmark compatibility with current and cached markup; the dependency-free Python check verifies assets, anchors, evaluation consistency, and optional HTTP responses. To check that original research assets stayed unchanged across a revision, add `--baseline <git-ref>`.
 
-The publication summaries focus on matched experimental results from the existing manuscripts. The two previous interactive research illustrations have been removed. The embedded defense preview reuses the original frontend structure, shows the already-public HellaSwag example, and contains no model API, full question catalog, live measurements, or active inference buttons. See [the latest update record](docs/UPDATE-2026-12-13.md) and [the original redesign record](docs/REDESIGN.md).
+The publication summaries focus on matched experimental results from the existing manuscripts. The two previous interactive research illustrations have been removed. The thesis demo section, links, preview assets, and associated scripts/styles have been removed at the owner’s request. See [the latest update record](docs/UPDATE-2026-12-13.md) and [the original redesign record](docs/REDESIGN.md).
 
 Geist is distributed under its bundled [SIL Open Font License](assets/fonts/OFL.txt). Original source images remain available; responsive derivatives reduce transfer size without replacing the source files.
 

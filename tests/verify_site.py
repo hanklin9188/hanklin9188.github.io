@@ -42,7 +42,7 @@ def main():
     document.feed(page)
     assert set(document.anchors) <= document.ids, ('Missing anchors', set(document.anchors) - document.ids)
     document.assets.update(['index.html', 'assets/fonts/geist-latin.woff2', 'assets/social-preview.png', 'robots.txt', 'sitemap.xml'])
-    for folder in ['assets', 'papers', 'resume', 'projects', 'demo', 'data']:
+    for folder in ['assets', 'papers', 'resume', 'projects', 'data']:
         document.assets.update(path.relative_to(ROOT).as_posix() for path in (ROOT / folder).rglob('*') if path.is_file())
     assert all((ROOT / name).is_file() for name in document.assets), ('Missing files', [name for name in document.assets if not (ROOT / name).is_file()])
     assert 'chatgpt' not in page.lower()
@@ -55,7 +55,7 @@ def main():
         assert abs(record['correct'] / record['scored'] * 100 - record['accuracy']) < 1e-9
     original_count = 0
     if options.baseline:
-        originals = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', options.baseline, '--', 'papers', 'resume', 'projects', 'data', 'demo'], cwd=ROOT, text=True).splitlines()
+        originals = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', options.baseline, '--', 'papers', 'resume', 'projects', 'data'], cwd=ROOT, text=True).splitlines()
         for name in originals:
             path = ROOT / name
             assert path.is_file(), ('Original artifact missing', name)
