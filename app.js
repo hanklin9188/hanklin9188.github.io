@@ -11,8 +11,6 @@ const translations = {
     availability: "Available April 2027 · Taipei / Hsinchu / New Taipei / Remote",
     workEyebrow: "SELECTED WORK",
     workTitle: "Other projects",
-    workIntro:
-      "Alongside model research, I develop local inference tools and desktop applications.",
     filterAll: "All projects",
     filterResearch: "Model research",
     filterSystems: "AI systems",
@@ -99,8 +97,6 @@ const translations = {
     historicalNote:
       "Sources: June curated analysis and June 30 presentation. Speedups are reported means and do not establish latency gains on the July dataset.",
     resumeTitle: "Resume",
-    resumeIntro:
-      "A one-page English resume covering education, research, ITRI collaboration, and technical background.",
     resumeFocus:
       "LLM Compression · Knowledge Distillation<br>Domain Adaptation · Inference Evaluation",
     resumePages: "English · 1 page",
