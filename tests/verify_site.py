@@ -36,6 +36,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--url')
     parser.add_argument('--baseline', help='Optional Git ref for unchanged existing assets')
+    parser.add_argument('--allow-changed', action='append', default=[], help='Exact original asset intentionally revised; repeat for each file')
     options = parser.parse_args()
     page = (ROOT / 'index.html').read_text(encoding='utf-8')
     document = Document()
@@ -56,9 +57,12 @@ def main():
     original_count = 0
     if options.baseline:
         originals = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', options.baseline, '--', 'papers', 'resume', 'projects', 'data'], cwd=ROOT, text=True).splitlines()
+        assert set(options.allow_changed) <= set(originals), ('Unknown baseline asset', options.allow_changed)
         for name in originals:
             path = ROOT / name
             assert path.is_file(), ('Original artifact missing', name)
+            if name in options.allow_changed:
+                continue
             original = subprocess.check_output(['git', 'show', options.baseline + ':' + name], cwd=ROOT)
             current = path.read_bytes()
             if path.suffix in ('.json', '.csv'):
@@ -72,11 +76,11 @@ def main():
                 assert response.status == 200, (name, response.status)
                 remote = response.read()
                 local = (ROOT / name).read_bytes()
-                if name.endswith(('.html', '.css', '.js', '.mjs', '.svg', '.txt', '.xml', '.json', '.csv')):
+                if name.endswith(('.html', '.css', '.js', '.mjs', '.svg', '.txt', '.xml', '.json', '.csv', '.tex')):
                     assert remote.replace(b'\r\n', b'\n') == local.replace(b'\r\n', b'\n'), name
                 else:
                     assert hashlib.sha256(remote).digest() == hashlib.sha256(local).digest(), name
-    print(json.dumps({'unique_ids': len(document.ids), 'checked_assets': len(document.assets), 'benchmark_records': 24, 'unchanged_original_assets': original_count, 'http_verified': bool(options.url)}, indent=2))
+    print(json.dumps({'unique_ids': len(document.ids), 'checked_assets': len(document.assets), 'benchmark_records': 24, 'unchanged_original_assets': original_count, 'intentionally_revised_assets': options.allow_changed, 'http_verified': bool(options.url)}, indent=2))
 
 if __name__ == '__main__':
     main()

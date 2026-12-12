@@ -1,0 +1,146 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[left=0.60in,right=0.60in,top=0.55in,bottom=0.55in]{geometry}
+% Standard Computer Modern matches the supplied reference resume.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{microtype}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\hypersetup{
+  pdftitle={Yen-Han Lin - AI and ML Engineer Resume},
+  pdfauthor={Yen-Han Lin}
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+% Body size and leading are set explicitly at document start.
+\definecolor{rulegray}{gray}{0.32}
+\definecolor{keywordgray}{gray}{0.25}
+
+\newcommand{\resumesection}[1]{%
+  \par\addvspace{12pt}
+  {\normalfont\fontsize{14}{16.5}\selectfont\scshape #1\par}\nobreak
+  \vspace{2pt}{\color{rulegray}\hrule height 0.4pt}\nobreak
+  \vspace{6pt}
+}
+
+\newcommand{\entry}[4]{%
+  \noindent\hspace*{8pt}%
+  \begin{tabularx}{\dimexpr\linewidth-8pt\relax}{@{}>{\raggedright\arraybackslash}Xr@{}}
+    \textbf{#1} & {\fontsize{12.5}{15}\selectfont #2} \\
+    \textit{#3} & {\fontsize{12.5}{15}\selectfont #4} \\
+  \end{tabularx}\par
+}
+
+\newcommand{\project}[3]{%
+  \noindent\hspace*{8pt}%
+  \begin{tabularx}{\dimexpr\linewidth-8pt\relax}{@{}>{\raggedright\arraybackslash}Xr@{}}
+    \textbf{#1} & {\fontsize{12}{14.5}\selectfont #3\textit{#2}} \\
+  \end{tabularx}\par\nobreak
+}
+
+\newenvironment{resumeitems}{%
+  \begin{list}{$\bullet$}{%
+    \setlength{\leftmargin}{21pt}
+    \setlength{\labelwidth}{6pt}
+    \setlength{\labelsep}{5pt}
+    \setlength{\itemsep}{4pt}
+    \setlength{\topsep}{4pt}
+    \setlength{\parsep}{0pt}
+    \setlength{\partopsep}{0pt}}
+}{\end{list}}
+
+\newlength{\skilllabelwidth}
+\newcommand{\skill}[2]{%
+  {\fontsize{12}{14.5}\selectfont\leftskip=8pt
+  \settowidth{\skilllabelwidth}{\textbf{#1}\enspace}%
+  \hangindent=\skilllabelwidth\hangafter=1
+  \textbf{#1}\enspace #2\par}\vspace{3pt}
+}
+
+\newcommand{\keywords}[1]{%
+  {\fontsize{12}{14.5}\selectfont\itshape\color{keywordgray}\leftskip=8pt #1\par}\nobreak
+}
+\newcommand{\roleline}[1]{%
+  {\fontsize{12.5}{15}\selectfont\itshape\leftskip=8pt #1\par}\nobreak
+}
+
+
+\begin{document}
+\fontsize{13}{15.5}\selectfont
+
+{\centering
+  {\fontsize{26}{30}\selectfont\bfseries Yen-Han Lin}\par
+  \vspace{4pt}
+  {\fontsize{10.5}{12.5}\selectfont
+    \href{mailto:hank9188@gmail.com}{hank9188@gmail.com}
+    \enspace$\vert$\enspace +886 968 048 008
+    \enspace$\vert$\enspace \href{https://github.com/hanklin9188}{github.com/hanklin9188}
+    \enspace$\vert$\enspace \href{https://www.linkedin.com/in/yen-han-lin-bb3555401/}{LinkedIn}\par
+    \vspace{3pt}
+    \href{https://hanklin9188.github.io/}{hanklin9188.github.io}
+    \enspace$\vert$\enspace AI / ML Engineering
+    \enspace$\vert$\enspace Available April 2027\par
+  }
+}
+
+\resumesection{Education}
+\entry{National Yang Ming Chiao Tung University (NYCU)}{Hsinchu, Taiwan}
+      {M.S. in Electrical Engineering}{Sep 2024 - Sep 2026}
+\vspace{4pt}
+\entry{National Yang Ming Chiao Tung University (NYCU)}{Hsinchu, Taiwan}
+      {B.S. in Industrial Engineering and Management}{Sep 2020 - Jun 2024}
+
+\resumesection{Research and Industry Collaboration}
+\noindent\hspace*{8pt}\textbf{Information-Theoretic Distillation and Compression via Flow Alignment}\par\nobreak
+\noindent\hspace*{8pt}%
+\begin{tabularx}{\dimexpr\linewidth-8pt\relax}{@{}Xr@{}}
+  {\fontsize{12}{14.5}\selectfont\itshape Master's Thesis \enspace$\vert$\enspace\textcolor{keywordgray}{PyTorch, LLM Compression, Knowledge Distillation}} &
+  {\fontsize{12}{14.5}\selectfont\href{https://github.com/hanklin9188/Flow-Aligned-Distillation}{[GitHub]}} \\
+\end{tabularx}\par\nobreak
+\begin{resumeitems}
+  \item Developed an \textbf{LLM compression framework} using shared feed-forward networks and low-rank adapters, reducing FFN parameters by up to 36.9\%.
+  \item Designed \textbf{adaptive early exit} and \textbf{active-set compaction}; early exit achieved a 1.388$\times$ geometric-mean inference speedup with a 0.10 percentage-point accuracy loss \mbox{relative to full-depth FAD}.
+\end{resumeitems}
+
+
+\vspace{5pt}
+\project{Semiconductor QA: Model Adaptation and Inference Evaluation}{}{}
+\keywords{Research collaboration \enspace$\vert$\enspace Industrial Technology Research Institute (ITRI)}
+\begin{resumeitems}
+  \item Adapted compressed Llama models to semiconductor QA using \textbf{bilingual LoRA} and group-safe \textbf{five-fold validation/evaluation}; benchmarked 24 student/teacher, precision, and exit configurations on NVIDIA H100.
+  \item On 1,589 scored English questions, \textbf{FAD K19 + FP8} achieved \textbf{71.43\% micro accuracy} vs. 70.67\% for the BF16 teacher, with \textbf{54.1\% less model state} (5.98 to 2.75 GiB) and \textbf{53.0\% less allocated VRAM} (6.02 to 2.83 GiB). Reductions combine structural sharing and quantization.
+\end{resumeitems}
+
+\vspace{5pt}
+\project{Cross-Layer Replacement Sharing for Model Compression}{}
+        {\href{https://github.com/hanklin9188/Replacement-Guided-Cross-Layer-Sharing}{[Code]}}
+\keywords{First author \enspace$\vert$\enspace Submitted to IEEE ICASSP 2027}
+\begin{resumeitems}
+  \item Designed storage-budgeted \textbf{cross-layer FFN sharing} with directed full-model replacement costs, complete-link grouping, and representative selection.
+  \item At the Llama-3.1-8B 25\% structural target + INT8, reduced serialized storage by \textbf{56.53\% to 6.50 GiB}; seven-task macro accuracy was \textbf{86.34\%} vs. 86.85\% for the dense teacher (0.51 percentage-point gap).
+\end{resumeitems}
+
+\resumesection{Publications}
+\begin{resumeitems}
+  \item \textbf{Yen-Han Lin}, Hsiao-Wei Liu, and Jen-Tzung Chien.
+  ``Cross-Layer Replacement Sharing for Model Compression.''
+  \textit{Submitted to IEEE ICASSP 2027.}
+\end{resumeitems}
+
+\resumesection{Technical Skills}
+\skill{Programming:}{Python}
+\skill{Models and Training:}{PyTorch, Hugging Face Transformers, LoRA, knowledge distillation, LLM compression, INT8 / FP8 / FP4 quantization}
+\skill{Systems and Tools:}{Linux, Slurm, CUDA, Git}
+
+\end{document}
