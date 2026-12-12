@@ -41,7 +41,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  font: 11px/1.8 var(--mono);
+  font: 12px/1.8 var(--mono);
   color: var(--secondary);
   margin-bottom: 16px;
 }
@@ -60,10 +60,10 @@
   color: var(--secondary);
   margin-top: 20px;
   line-height: 1.9;
-  font-size: 16px;
+  font-size: 17px;
 }
 .paper-copy .paper-authors {
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 12px;
 }
 .paper-metrics {
@@ -95,12 +95,12 @@
 .paper-metric > span {
   display: block;
   color: var(--secondary);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
   margin-top: 9px;
 }
 .paper-copy .paper-evidence-note {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.9;
   color: var(--muted);
   margin-top: 20px;
@@ -111,7 +111,7 @@
   flex-wrap: wrap;
   gap: 24px;
   margin-top: 24px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .paper-links a {
   padding-bottom: 3px;
@@ -155,7 +155,7 @@
   .paper-meta {
     gap: 7px;
     margin-bottom: 16px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .paper h3 {
     font-size: 27px;
@@ -163,11 +163,11 @@
   }
   .paper-copy > p {
     margin-top: 20px;
-    font-size: 16px;
+    font-size: 17px;
   }
   .paper-copy .paper-authors {
     margin-top: 12px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .paper-metrics {
     margin-top: 24px;
@@ -178,16 +178,16 @@
     font-size: 30px;
   }
   .paper-metric > span {
-    font-size: 11px;
+    font-size: 13px;
   }
   .paper-copy .paper-evidence-note {
-    font-size: 12px;
+    font-size: 13px;
     margin-top: 20px;
   }
   .paper-links {
     margin-top: 24px;
     gap: 20px;
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 @media print {

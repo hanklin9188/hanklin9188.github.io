@@ -8,7 +8,7 @@ const translations = {
     role: "M.S. Electrical Engineering, NYCU · AI / ML Engineer",
     heroDescription:
       "I work on LLM compression, knowledge distillation, and inference optimization. My master’s research developed Flow-Aligned Distillation; my ITRI collaboration applied compressed models to semiconductor QA and low-precision inference evaluation.",
-    availability: "Available April 2027 · Taipei / Remote",
+    availability: "Available April 2027 · Taipei / Hsinchu / New Taipei / Remote",
     workEyebrow: "SELECTED WORK",
     workTitle: "Other projects",
     workIntro:
@@ -19,8 +19,6 @@ const translations = {
     allRepos: "Explore all repositories on GitHub",
     papersEyebrow: "RESEARCH PAPERS",
     papersTitle: "Research papers",
-    papersIntro:
-      "Two studies on choosing a sharing structure and recovering computation after compression.",
     icmlStatus: "Submission manuscript",
     icasspStatus: "Submitted",
     fadPaperDescription:
@@ -57,8 +55,6 @@ const translations = {
     resumePdf: "Resume PDF",
     viewResearch: "Research & papers",
     researchContextTitle: "Research background",
-    researchContextIntro:
-      "My work connects FFN sharing, post-compression recovery, and domain adaptation with deployment evaluation.",
     path1Title: "Choosing a sharing structure",
     path1:
       "Use full-model replacement costs to identify compatible FFNs and select representatives under a storage budget.",
