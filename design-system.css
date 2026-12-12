@@ -335,7 +335,7 @@ select {
 /* Name, research focus, and an architectural signature */
 .hero {
   display: grid;
-  grid-template-columns: 1.04fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   align-items: center;
   gap: clamp(32px, 4vw, 72px);
   padding-block: 80px 72px;
@@ -458,13 +458,17 @@ h1 .accent {
 .hero-art {
   min-width: 0;
   position: relative;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 22px 20px 12px;
-  background: linear-gradient(145deg, #1a293dcc, #0c121dcf);
+  border: 1px solid #4c638673;
+  border-radius: 18px;
+  padding: 20px 18px 24px;
+  background:
+    radial-gradient(ellipse at 45% 15%, #34507d38, transparent 65%),
+    linear-gradient(145deg, #1d2d43f0, #0b111cf5);
   box-shadow:
-    0 24px 80px -32px #0008,
-    0 1px 0 #b6d0ff0c inset;
+    0 46px 90px -24px #000c,
+    0 18px 32px -16px #000d,
+    0 1px 0 #d3e5ff26 inset,
+    0 -1px 0 #0009 inset;
 }
 .art-topline {
   display: flex;
@@ -479,10 +483,16 @@ h1 .accent {
   font-size: 10px;
   color: var(--muted);
 }
+.art-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
 #model-art {
   width: 100%;
   height: auto;
-  margin-block: 24px 0;
+  margin-block: 12px 0;
   overflow: visible;
   transform: perspective(1000px) rotateX(var(--tilt-y, 0deg))
     rotateY(var(--tilt-x, 0deg));
@@ -518,11 +528,11 @@ h1 .accent {
 }
 .teacher-node {
   stroke: #647087;
-  fill: #111720;
+  fill: url(#teacher-fill);
 }
 .student-node {
   stroke: var(--accent);
-  fill: #14213b;
+  fill: url(#student-fill);
 }
 .node-detail {
   stroke: #7a8a9c;
@@ -532,11 +542,17 @@ h1 .accent {
   stroke: var(--positive);
   fill: #172e29;
 }
+.teacher-node,
+.student-node,
+.adapter-node {
+  filter: url(#node-shadow);
+}
 .adapter-connector {
   stroke: var(--positive);
 }
 .bank-node {
-  stroke: #789dffb3;
+  stroke: #a3bfffad;
+  filter: url(#bank-shadow);
   animation: bank-breathe 8s ease-in-out infinite;
 }
 .bank-text {
@@ -556,33 +572,10 @@ h1 .accent {
   stroke: #647087;
   fill: none;
 }
-.art-specs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  gap: 12px;
-  font: 9px/1.8 var(--mono);
-  color: var(--muted);
-}
-.art-specs b {
-  display: block;
-  font: 500 23px/1.6 var(--sans);
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-.art-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 12px;
-}
 #motion {
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
   border-radius: 5px;
   background: transparent;
   color: var(--secondary);
@@ -1639,7 +1632,7 @@ dialog[open]::backdrop {
     display: block;
   }
   #model-art {
-    max-height: 380px;
+    max-height: none;
   }
   .section-heading {
     align-items: start;
@@ -1778,30 +1771,17 @@ dialog[open]::backdrop {
     margin-top: 18px;
   }
   .hero-art {
-    padding: 16px 14px 8px;
+    padding: 12px 10px 18px;
   }
   .art-topline {
     font-size: 9px;
     letter-spacing: 0.04em;
   }
   .art-type {
-    font-size: 8px;
+    display: none;
   }
   #model-art {
-    margin-top: 18px;
-  }
-  .art-specs {
-    font-size: 8px;
-    gap: 8px;
-    padding-top: 12px;
-  }
-  .art-specs b {
-    font-size: 21px;
-  }
-  .art-caption {
-    font-size: 10px;
     margin-top: 8px;
-    gap: 6px;
   }
   .research-context {
     padding-block: 32px;
