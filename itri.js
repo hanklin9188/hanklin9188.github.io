@@ -4,6 +4,7 @@
   const mode = document.getElementById("bench-mode");
   const metric = document.getElementById("bench-metric");
   const precision = document.getElementById("bench-precision");
+  if (!size || !mode || !metric) return;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const previousScales = new Map();
   let dataset;
@@ -61,7 +62,9 @@
         (r) =>
           r.size === size.value &&
           r.mode === mode.value &&
-          (precision.value === "all" || r.precision === precision.value),
+          (!precision ||
+            precision.value === "all" ||
+            r.precision === precision.value),
       )
       .sort(
         (a, b) =>
@@ -98,12 +101,14 @@
           );
         previousScales.set(key, scale);
       });
-    document.getElementById("benchmark-axis").innerHTML = [0, max / 2, max]
-      .map(
-        (v) =>
-          `<span>${number(v, metric.value === "accuracy" ? 0 : selected.digits)}</span>`,
-      )
-      .join("");
+    const axis = document.getElementById("benchmark-axis");
+    if (axis)
+      axis.innerHTML = [0, max / 2, max]
+        .map(
+          (v) =>
+            `<span>${number(v, metric.value === "accuracy" ? 0 : selected.digits)}</span>`,
+        )
+        .join("");
     document
       .getElementById("benchmark-chart")
       .setAttribute(
@@ -207,9 +212,9 @@
       );
     document.getElementById("benchmark-result-note").textContent = note;
   }
-  [size, mode, metric, precision].forEach((el) =>
-    el.addEventListener("change", render),
-  );
+  [size, mode, metric, precision]
+    .filter(Boolean)
+    .forEach((el) => el.addEventListener("change", render));
   document.addEventListener("portfolio:language", render);
   fetch("data/itri-evaluation.json")
     .then((r) => {

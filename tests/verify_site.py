@@ -30,7 +30,7 @@ class Document(HTMLParser):
                 if len(value) > 1:
                     self.anchors.append(value[1:])
             elif value and ':' not in value and not value.startswith('//'):
-                self.assets.add(value.split('#')[0])
+                self.assets.add(value.split('#')[0].split('?')[0])
 
 def main():
     parser = argparse.ArgumentParser()

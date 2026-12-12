@@ -89,3 +89,5 @@ The public GitHub Pages deployment of code commit `59264b8` succeeded. Post-depl
 - The research visualizations explain fixed assumptions. They do not train a model or run GPU inference in the browser.
 - No new backend, analytics, account system, or C++ knowledge base was introduced. Existing source-code and PDF links remain the path to complete artifacts.
 - Edit the static files and push to `main` to publish through GitHub Pages. No build service migration or runtime package installation is needed.
+
+Post-deployment cache compatibility: the existing browser exposed a cached older document with the newer benchmark script. Precision controls and the axis are now optional for that older markup, and script/style release parameters prevent the new document from reusing stale assets. Two regression tests verify both legacy six-row rendering and current FP8 filtering.

@@ -34,7 +34,7 @@ Manuscripts are identified by their current submission status. Evaluation figure
 ## Verify changes
 
 ```sh
-node --test tests/research-models.test.mjs
+node --test tests/*.test.mjs
 python tests/verify_site.py
 python tests/verify_site.py --url http://127.0.0.1:8190/
 ```
@@ -44,3 +44,5 @@ The website has no build, lint, framework, package-installation, or type-checkin
 The recoverability lab uses a diagonal synthetic matrix construction of Theorem 4.2 from the existing FAD manuscript. It is labeled as synthetic and is separate from all model measurements. The sharing explorer uses an eight-layer toy architecture, not measured or optimized bank assignments. See [the redesign and validation record](docs/REDESIGN.md) for implementation decisions, source boundaries, and measured performance.
 
 Geist is distributed under its bundled [SIL Open Font License](assets/fonts/OFL.txt). Original source images remain available; responsive derivatives reduce transfer size without replacing the source files.
+
+When publishing a script or stylesheet change, bump its `?v=` release parameter in `index.html` so visitors receive matching assets. The benchmark script also accepts the previous markup without its newer precision and axis elements.
