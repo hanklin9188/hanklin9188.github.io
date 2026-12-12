@@ -52,19 +52,49 @@ html {
 }
 body {
   margin: 0;
+  isolation: isolate;
   background: var(--bg);
   color: var(--text);
   font: 400 16px/1.75 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
+/* Static atmospheric layers: soft color and a quiet technical grid. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
 body::before {
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 90% 5%, #30578c38, transparent 56%),
+    radial-gradient(ellipse at 4% 78%, #24605e1c, transparent 48%),
+    linear-gradient(135deg, #0c101a, #080b12 50%, #0b1119);
+}
+body::after {
+  z-index: -1;
+  background-image:
+    linear-gradient(#94b5e908 1px, transparent 1px),
+    linear-gradient(90deg, #94b5e908 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 76% 14%, #0009, transparent 76%);
+}
+main {
+  position: relative;
+  isolation: isolate;
+}
+main::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 820px;
-  pointer-events: none;
+  height: min(960px, 100svh);
   z-index: -1;
-  background: radial-gradient(ellipse at 76% 30%, #18366b24, transparent 54%);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 77% 30%, #3b6eaa2e, transparent 43%),
+    radial-gradient(ellipse at 50% 0%, #6c83bf12, transparent 60%);
 }
 h1,
 h2,
@@ -216,7 +246,7 @@ select {
   align-items: center;
   gap: 32px;
   border-bottom: 1px solid #252b3670;
-  background: #08090df2;
+  background: #0b1019df;
   backdrop-filter: blur(16px);
 }
 .wordmark {
@@ -431,7 +461,10 @@ h1 .accent {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 22px 20px 12px;
-  background: linear-gradient(145deg, #1218238c, #0b0e1580);
+  background: linear-gradient(145deg, #1a293dcc, #0c121dcf);
+  box-shadow:
+    0 24px 80px -32px #0008,
+    0 1px 0 #b6d0ff0c inset;
 }
 .art-topline {
   display: flex;
@@ -626,7 +659,10 @@ h1 .accent {
 
 /* Measurement dashboard: summary first, complete protocol on demand */
 .itri-section {
-  background: linear-gradient(180deg, #0e141e, var(--bg-secondary));
+  background:
+    radial-gradient(ellipse at 4% 0%, #23545a26, transparent 55%),
+    radial-gradient(ellipse at 100% 100%, #25467920, transparent 55%),
+    linear-gradient(180deg, #0d151eeb, #0c1119f5);
   border-block: 1px solid var(--line);
 }
 .itri-section > .section-wrap {
@@ -1314,8 +1350,9 @@ select:hover {
   border: 1px solid var(--line-highlight);
   border-radius: var(--radius);
   background:
-    radial-gradient(ellipse at 100% 0, #789dff0d, transparent 60%),
-    var(--surface);
+    radial-gradient(ellipse at 100% 0, #5784cd26, transparent 60%),
+    radial-gradient(ellipse at 0 100%, #377b6914, transparent 60%),
+    #101722;
 }
 .contact h2 {
   font-size: 40px;
@@ -2053,6 +2090,14 @@ dialog[open]::backdrop {
   body {
     background: #fff;
     font-size: 10pt;
+  }
+  body::before,
+  body::after,
+  main::before {
+    display: none;
+  }
+  .itri-section {
+    background: #fff;
   }
   .section-wrap {
     width: 100%;
