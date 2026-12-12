@@ -76,8 +76,11 @@ Lighthouse 13.8.0 CLI, locally served production files, headless installed Chrom
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Mobile | 98 | 100 | 100 | 100 | 1.35 s | 0 | 159 ms |
 | Desktop | 100 | 100 | 100 | 100 | 0.34 s | 0 | 5 ms |
+| GitHub Pages mobile, after deployment | 98 | 100 | 100 | 100 | 1.29 s | 0 | 158 ms |
 
 The corrected visible-label audit passes. Initial forced-reflow insight also passes. Browser screenshots were reviewed during the viewport checks; raw Lighthouse JSON/HTML reports are retained in the local task's audit output, not bundled as production assets.
+
+The public GitHub Pages deployment of code commit `59264b8` succeeded. Post-deployment HTTP verification checked 39 assets against the local release contents, including all PDFs, original source images, responsive previews, scripts, data, font, and SEO resources. All 24 benchmark records and all 15 original artifact files remained intact.
 
 ## Limits and future updates
 
