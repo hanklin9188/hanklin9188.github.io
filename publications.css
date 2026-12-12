@@ -4,8 +4,8 @@
 }
 .paper {
   display: grid;
-  grid-template-columns: 154px minmax(0, 1fr);
-  gap: 0 48px;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 0 clamp(32px, 4vw, 64px);
   padding-top: 48px;
   border-top: 1px solid var(--line-highlight);
 }
@@ -16,9 +16,9 @@
   display: block;
   align-self: start;
   border: 1px solid var(--line-highlight);
-  border-radius: 5px;
-  padding: 6px;
-  background: #e8ebf2;
+  border-radius: 12px;
+  padding: clamp(16px, 2vw, 28px);
+  background: linear-gradient(145deg, #1d2533, #11151e);
   transform-origin: center;
   transition:
     transform 500ms var(--ease),
@@ -31,6 +31,10 @@
 .paper-preview img {
   height: auto;
   width: 100%;
+  box-shadow: 0 8px 24px #0003;
+}
+.paper-copy {
+  min-width: 0;
 }
 .paper-meta {
   display: flex;
@@ -120,55 +124,53 @@
 }
 @media (max-width: 1100px) {
   .paper {
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: 0 36px;
+    gap: 0 32px;
   }
   .paper-metrics {
     gap: 20px;
   }
 }
+@media (max-width: 800px) {
+  .paper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .paper-preview {
+    width: 100%;
+    max-width: 460px;
+    justify-self: center;
+  }
+}
 @media (max-width: 600px) {
   .paper {
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: 20px;
+    gap: 28px;
     padding-top: 28px;
   }
   .paper + .paper {
     margin-top: 48px;
   }
   .paper-preview {
-    padding: 3px;
-  }
-  .paper-copy {
-    display: contents;
+    padding: 16px;
   }
   .paper-meta {
-    grid-column: 2;
-    align-self: center;
     gap: 7px;
-    margin: 0;
+    margin-bottom: 16px;
     font-size: 10px;
-  }
-  .paper h3,
-  .paper-copy > p,
-  .paper-metrics,
-  .paper-links {
-    grid-column: 1/-1;
   }
   .paper h3 {
     font-size: 27px;
     line-height: 1.35;
   }
   .paper-copy > p {
-    margin-top: 0;
+    margin-top: 20px;
     font-size: 16px;
   }
   .paper-copy .paper-authors {
-    margin-top: -4px;
+    margin-top: 12px;
     font-size: 12px;
   }
   .paper-metrics {
-    margin-top: 0;
+    margin-top: 24px;
     padding-top: 20px;
     gap: 14px;
   }
@@ -180,10 +182,10 @@
   }
   .paper-copy .paper-evidence-note {
     font-size: 12px;
-    margin-top: 0;
+    margin-top: 20px;
   }
   .paper-links {
-    margin-top: 0;
+    margin-top: 24px;
     gap: 20px;
     font-size: 13px;
   }
@@ -200,6 +202,11 @@
   }
   .paper + .paper {
     margin-top: 32px;
+  }
+  .paper-preview {
+    padding: 4px;
+    background: #eee;
+    box-shadow: none;
   }
   .paper h3 {
     font-size: 16pt;
