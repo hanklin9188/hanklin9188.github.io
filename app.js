@@ -175,7 +175,7 @@ const projects = [
       "論文架構圖 · 紅藍路徑為示意，非實測軌跡",
       "Manuscript architecture · colored paths are schematic",
     ],
-    paper: "papers/flow-aligned-distillation.pdf",
+    paper: "papers/icml_final2.pdf",
   },
   {
     id: "edge",
