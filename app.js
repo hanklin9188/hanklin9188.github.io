@@ -102,8 +102,6 @@ const translations = {
     resumePages: "English · 1 page",
     openResume: "Read full resume",
     downloadResume: "Download PDF",
-    resumeVersionNote:
-      "Updated December 2026. The thesis early-exit result and the ITRI five-fold evaluation refer to separate experiments; model state and allocated VRAM are reported separately.",
     itriSummaryContext: "Llama 3B · FAD K19 + FP8 · NVIDIA H100",
     itriSummaryIntro:
       "Completed semiconductor-domain fine-tuning and inference evaluation for compressed models. Structural compression alone reduces BF16 model state by 20.5%; adding FP8 further reduces model and GPU memory requirements.",
