@@ -27,16 +27,12 @@
     1px 1px #b1bbca, 2px 2px #f0f3fb,
     2px 3px #a7b1c3, 3px 4px #e6ebf4,
     4px 5px #acb6c7, 5px 6px #f3f5fc,
-    5px 7px #99a4b7, 6px 8px #e4eaf4,
-    7px 9px #9eabbe, 8px 10px #dce3ee,
-    8px 11px #98a6ba, 9px 12px #e0e6f1,
-    10px 13px #929eb0, 10px 14px #cbd3e2;
+    5px 7px #b3bed1;
   transition:transform .55s var(--ease),box-shadow .55s var(--ease);
 }
-#sharing .paper-preview {--tilt:1.25deg}
 .paper-preview,.paper-preview:hover {
   transform:perspective(1150px) translateY(var(--lift)) rotateX(var(--rx,2deg)) rotateY(var(--ry,-4deg)) rotateZ(var(--tilt));
-  box-shadow:var(--leaves), 10px 17px 10px #0009,
+  box-shadow:var(--leaves), 6px 10px 10px #0009,
     var(--sx) var(--shadow) 32px #000b, 18px 44px 54px -16px #000c;
 }
 .paper-preview img{display:block;box-shadow:none}
