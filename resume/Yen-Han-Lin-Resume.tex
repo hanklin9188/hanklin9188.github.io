@@ -105,8 +105,8 @@
 \project{KVPareto: Hardware-Aware LLM Inference Optimization}{}{\href{https://github.com/hanklin9188/KVPareto}{[GitHub]}}
 \keywords{Llama 3.2-3B \enspace$\vert$\enspace RTX 4080 SUPER \enspace$\vert$\enspace nano-vLLM, Triton, CUDA Graph}
 \begin{resumeitems}
-  \item Built a MILP-based KV cache optimizer and fused Triton kernels. At 8K context and batch 8, QC7 Offline used \textbf{49.54\% less KV capacity} and delivered \textbf{32.50\% higher steady decode throughput} (354.44 to 469.65 tokens/s) than BF16 CUDA Graph.
-  \item Interleaved prefill and decode at batch 12, cutting the \textbf{maximum inter-token gap by 96.98\%} (7,061 to 214 ms) versus QC7 Offline at a 6.26\% throughput cost.
+  \item Built a MILP-based KV cache optimizer and fused Triton kernels. At 8K, batch 8, KVPareto-QC Offline used \textbf{49.54\% less KV capacity} and delivered \textbf{32.50\% higher steady decode throughput} (354.44 to 469.65 tokens/s) than BF16 CUDA Graph.
+  \item Interleaved prefill and decode (batch 12), cutting the \textbf{maximum inter-token gap by 96.98\%} (7,061 to 214 ms) versus KVPareto-QC Offline at a 6.26\% throughput cost.
 \end{resumeitems}
 \vspace{5pt}
 \noindent\hspace*{8pt}\textbf{Information-Theoretic Distillation and Compression via Flow Alignment}\par\nobreak
