@@ -15,8 +15,8 @@ const translations = {
     filterResearch: "Model research",
     filterSystems: "AI systems",
     allRepos: "Explore all repositories on GitHub",
-    papersEyebrow: "RESEARCH",
-    papersTitle: "Research & papers",
+    papersEyebrow: "PROJECT RESEARCH",
+    papersTitle: "Research projects",
     icmlStatus: "Submission manuscript",
     icasspStatus: "Submitted",
     fadPaperDescription:
@@ -52,7 +52,7 @@ const translations = {
     navResume: "Resume",
     resumePdf: "Resume PDF",
     viewResearch: "Research & papers",
-    researchContextTitle: "Research background",
+    researchContextTitle: "My papers & industry collaboration",
     path1Title: "Choosing a sharing structure",
     path1:
       "Use full-model replacement costs to identify compatible FFNs and select representatives under a storage budget.",
