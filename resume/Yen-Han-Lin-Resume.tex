@@ -28,7 +28,7 @@
 \definecolor{keywordgray}{gray}{0.25}
 
 \newcommand{\resumesection}[1]{%
-  \par\addvspace{12pt}
+  \par\addvspace{9pt}
   {\normalfont\fontsize{14}{16.5}\selectfont\scshape #1\par}\nobreak
   \vspace{2pt}{\color{rulegray}\hrule height 0.4pt}\nobreak
   \vspace{6pt}
@@ -45,7 +45,7 @@
 \newcommand{\project}[3]{%
   \noindent\hspace*{8pt}%
   \begin{tabularx}{\dimexpr\linewidth-8pt\relax}{@{}>{\raggedright\arraybackslash}Xr@{}}
-    \textbf{#1} & {\fontsize{12}{14.5}\selectfont #3\textit{#2}} \\
+    \textbf{#1} & {\fontsize{11}{13}\selectfont #3\textit{#2}} \\
   \end{tabularx}\par\nobreak
 }
 
@@ -54,7 +54,7 @@
     \setlength{\leftmargin}{21pt}
     \setlength{\labelwidth}{6pt}
     \setlength{\labelsep}{5pt}
-    \setlength{\itemsep}{4pt}
+    \setlength{\itemsep}{2pt}
     \setlength{\topsep}{4pt}
     \setlength{\parsep}{0pt}
     \setlength{\partopsep}{0pt}}
@@ -62,14 +62,14 @@
 
 \newlength{\skilllabelwidth}
 \newcommand{\skill}[2]{%
-  {\fontsize{12}{14.5}\selectfont\leftskip=8pt
+  {\fontsize{11}{13}\selectfont\leftskip=8pt
   \settowidth{\skilllabelwidth}{\textbf{#1}\enspace}%
   \hangindent=\skilllabelwidth\hangafter=1
   \textbf{#1}\enspace #2\par}\vspace{3pt}
 }
 
 \newcommand{\keywords}[1]{%
-  {\fontsize{12}{14.5}\selectfont\itshape\color{keywordgray}\leftskip=8pt #1\par}\nobreak
+  {\fontsize{11}{13}\selectfont\itshape\color{keywordgray}\leftskip=8pt #1\par}\nobreak
 }
 \newcommand{\roleline}[1]{%
   {\fontsize{12.5}{15}\selectfont\itshape\leftskip=8pt #1\par}\nobreak
@@ -77,7 +77,7 @@
 
 
 \begin{document}
-\fontsize{13}{15.5}\selectfont
+\fontsize{11.5}{13.3}\selectfont
 
 {\centering
   {\fontsize{26}{30}\selectfont\bfseries Yen-Han Lin}\par
@@ -102,11 +102,18 @@
       {B.S. in Industrial Engineering and Management}{Sep 2020 - Jun 2024}
 
 \resumesection{Research and Industry Collaboration}
+\project{KVPareto: Hardware-Aware LLM Inference Optimization}{}{\href{https://github.com/hanklin9188/KVPareto}{[GitHub]}}
+\keywords{Llama 3.2-3B \enspace$\vert$\enspace RTX 4080 SUPER \enspace$\vert$\enspace nano-vLLM, Triton, CUDA Graph}
+\begin{resumeitems}
+  \item Built a MILP-based KV cache optimizer and fused Triton kernels. At 8K context and batch 8, QC7 Offline used \textbf{49.54\% less KV capacity} and delivered \textbf{32.50\% higher steady decode throughput} (354.44 to 469.65 tokens/s) than BF16 CUDA Graph.
+  \item Interleaved prefill and decode at batch 12, cutting the \textbf{maximum inter-token gap by 96.98\%} (7,061 to 214 ms) versus QC7 Offline at a 6.26\% throughput cost.
+\end{resumeitems}
+\vspace{5pt}
 \noindent\hspace*{8pt}\textbf{Information-Theoretic Distillation and Compression via Flow Alignment}\par\nobreak
 \noindent\hspace*{8pt}%
 \begin{tabularx}{\dimexpr\linewidth-8pt\relax}{@{}Xr@{}}
-  {\fontsize{12}{14.5}\selectfont\itshape Master's Thesis \enspace$\vert$\enspace\textcolor{keywordgray}{PyTorch, LLM Compression, Knowledge Distillation}} &
-  {\fontsize{12}{14.5}\selectfont\href{https://github.com/hanklin9188/Flow-Aligned-Distillation}{[GitHub]}} \\
+  {\fontsize{11}{13}\selectfont\itshape Master's Thesis \enspace$\vert$\enspace\textcolor{keywordgray}{PyTorch, LLM Compression, Knowledge Distillation}} &
+  {\fontsize{11}{13}\selectfont\href{https://github.com/hanklin9188/Flow-Aligned-Distillation}{[GitHub]}} \\
 \end{tabularx}\par\nobreak
 \begin{resumeitems}
   \item Developed an \textbf{LLM compression framework} using shared feed-forward networks and low-rank adapters, reducing FFN parameters by up to 36.9\%.
@@ -141,6 +148,6 @@
 \resumesection{Technical Skills}
 \skill{Programming:}{Python, C, C++}
 \skill{Models and Training:}{PyTorch, Hugging Face Transformers, LoRA, knowledge distillation, LLM compression, INT8 / FP8 / FP4 quantization}
-\skill{Systems and Tools:}{Linux, Slurm, CUDA, Git}
+\skill{Systems and Tools:}{Linux, Slurm, CUDA, Triton, Git}
 
 \end{document}
