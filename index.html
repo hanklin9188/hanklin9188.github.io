@@ -27,13 +27,14 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="design-system.css?v=20261213-14">
   <link rel="stylesheet" href="publications.css?v=20261213-14">
-  <script src="app.js?v=20261213-13" defer></script>
+  <script src="app.js?v=20261216-1" defer></script>
   <script src="itri.js?v=20261213-4" defer></script>
   <script src="motion.js?v=20261213-4" defer></script>
   <link rel="stylesheet" href="mobile.css?v=2" media="screen">
   <script src="explore.js?v=2" defer></script>
   <link rel="stylesheet" href="paper-depth.css?v=3" media="screen">
   <script defer src="paper-depth.js?v=3"></script>
+  <link rel="stylesheet" href="kvpareto.css?v=1">
 </head>
 
 <body>
@@ -69,10 +70,48 @@
 <section class="background section-wrap" id="background" aria-labelledby="background-title"><div class="section-heading"><div><p class="eyebrow">EDUCATION</p><h2 id="background-title" data-i18n="backgroundTitle">學歷</h2></div></div><div class="education-row"><article class="timeline-entry"><p class="timeline-date">2024.09 — 2026.09</p><h3 data-i18n="mastersSchool">國立陽明交通大學</h3><p class="degree" data-i18n="mastersDegree">電機工程碩士</p><p data-i18n="mastersThesis">碩士論文：Information-Theoretic Distillation and Compression via Flow Alignment</p></article><article class="timeline-entry"><p class="timeline-date">2020.09 — 2024.06</p><h3 data-i18n="bachelorsSchool">國立陽明交通大學（原國立交通大學）</h3><p class="degree" data-i18n="bachelorsDegree">工業工程與管理學士</p><p data-i18n="bachelorsDescription">作業研究、統計資料分析、線性代數。</p></article></div></section>
   <section class="research-context section-wrap" aria-labelledby="research-context-title">
     <div class="section-heading"><div><p class="eyebrow">RESEARCH BACKGROUND</p><h2 id="research-context-title" data-i18n="researchContextTitle">我的研究在做什麼</h2></div></div>
-    <div class="research-path"><article><h3 data-i18n="path1Title">選擇共享結構</h3><p data-i18n="path1">在儲存預算下，以全模型替換成本判斷哪些層適合共享 FFN，並選擇實際使用的代表層。</p><a href="#papers">Cross-Layer Replacement Sharing</a></article><article><h3 data-i18n="path2Title">恢復壓縮後的能力</h3><p data-i18n="path2">以教師殘差幾何定義蒸餾目標，訓練共享 FFN 與私有低秩修正，分析有限容量下能恢復的計算。</p><a href="#papers">Flow-Aligned Distillation</a></article><article><h3 data-i18n="path3Title">接到工業領域</h3><p data-i18n="path3">把 FAD 壓縮模型適配至半導體問答，使用中英雙語訓練、五折英文評估，並比較量化與早退的部署取捨。</p><a href="#itri" data-i18n="itriResultsLink">工研院合作與實驗結果</a></article></div>
+    <div class="research-path"><article><h3 data-i18n="path1Title">選擇共享結構</h3><p data-i18n="path1">在儲存預算下，以全模型替換成本判斷哪些層適合共享 FFN，並選擇實際使用的代表層。</p><a href="#sharing">Cross-Layer Replacement Sharing</a></article><article><h3 data-i18n="path2Title">恢復壓縮後的能力</h3><p data-i18n="path2">以教師殘差幾何定義蒸餾目標，訓練共享 FFN 與私有低秩修正，分析有限容量下能恢復的計算。</p><a href="#fad">Flow-Aligned Distillation</a></article><article><h3 data-i18n="path3Title">接到工業領域</h3><p data-i18n="path3">把 FAD 壓縮模型適配至半導體問答，使用中英雙語訓練、五折英文評估，並比較量化與早退的部署取捨。</p><a href="#itri" data-i18n="itriResultsLink">工研院合作與實驗結果</a></article></div>
   </section>
 <section class="papers section-wrap" id="papers" aria-labelledby="papers-title">
-      <div class="section-heading"><div><p class="eyebrow" data-i18n="papersEyebrow">RESEARCH</p><h2 id="papers-title" data-i18n="papersTitle">研究論文</h2></div></div>
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="papersEyebrow">RESEARCH</p><h2 id="papers-title" data-i18n="papersTitle">研究與論文</h2></div></div>
+      <article class="paper" id="kvpareto" aria-labelledby="kv-title">
+        <div class="paper-copy">
+          <div class="paper-meta"><span>ML SYSTEMS</span><span data-en="Open-source research">開源研究專案</span></div>
+          <h3 id="kv-title">KVPareto</h3>
+          <p class="paper-authors"><strong style="color:var(--text)">Yen-Han Lin</strong> · MILP · Triton · CUDA Graph</p>
+          <p data-en="I extended nano-vLLM with a mixed-integer solver that selects KV cache layouts by layer group under quality and memory constraints. Fused Triton kernels pack the pages and read compressed KV during attention.">我在 nano-vLLM 中以混合整數規劃（MILP）依品質與記憶體限制，為各層群組選擇 KV 快取配置，並用融合式 Triton 核心打包頁面，在注意力運算時直接讀取壓縮的 KV。</p>
+          <div class="kv-base">QC 31 vs. BF16 CUDA Graph</div>
+          <div class="paper-metrics" role="group" aria-label="QC 31 vs. BF16 CUDA Graph">
+            <div class="paper-metric"><strong>+22.80<small>%</small></strong><span data-en="End-to-end throughput">端到端吞吐</span></div>
+            <div class="paper-metric"><strong>+40.89<small>%</small></strong><span data-en="Decode throughput">解碼吞吐</span></div>
+            <div class="paper-metric"><strong>−49.11<small>%</small></strong><span data-en="Resident KV">常駐 KV</span></div>
+          </div>
+          <p class="paper-evidence-note" data-en="Both use CUDA Graph replay. The baseline keeps uncompressed BF16 KV. Against the already compressed Compact layout, QC 31 adds 4.25% end-to-end throughput and reduces resident KV by a further 14.02%.">兩者都使用 CUDA Graph 重播，基準保留未壓縮的 BF16 KV。與已壓縮的 Compact 配置相比，QC 31 的端到端吞吐再提升 4.25%，常駐 KV 再減少 14.02%。</p>
+          <div class="paper-links"><a href="https://github.com/hanklin9188/KVPareto" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/hanklin9188/KVPareto/blob/41709ceab9bef1812683376ba75326133ba28835/experiments/recoverable_kv/QC.md" target="_blank" rel="noopener noreferrer"><span data-en="Benchmark">實驗報告</span></a><a href="https://github.com/hanklin9188/KVPareto/blob/41709ceab9bef1812683376ba75326133ba28835/experiments/recoverable_kv/results/qc/summary.json" target="_blank" rel="noopener noreferrer"><span data-en="Results JSON">原始數據</span></a></div>
+        </div>
+        <figure class="kv-plot">
+          <figcaption>Qwen3-0.6B · RTX 4080 SUPER<br><small>8K · Batch 4 · CUDA Graph replay</small></figcaption>
+          <div class="kv-pair"><div><span data-en="End-to-end">端到端吞吐</span> <small>tok/s</small></div>
+            <div class="kv-bar"><span>BF16</span><i style="--length:81.4%"></i><b>271.2</b></div>
+            <div class="kv-bar"><span>QC 31</span><i style="--length:100%"></i><b>333.1</b></div></div>
+          <div class="kv-pair"><div><span data-en="Decode">解碼吞吐</span> <small>tok/s</small></div>
+            <div class="kv-bar"><span>BF16</span><i style="--length:71%"></i><b>432.7</b></div>
+            <div class="kv-bar"><span>QC 31</span><i style="--length:100%"></i><b>609.6</b></div></div>
+          <div class="kv-pair"><div><span data-en="Resident KV">常駐 KV</span> <small>MiB</small></div>
+            <div class="kv-bar"><span>BF16</span><i style="--length:100%"></i><b>3,584</b></div>
+            <div class="kv-bar"><span>QC 31</span><i style="--length:50.89%"></i><b>1,824</b></div></div>
+          <div class="kv-pair"><div><span data-en="P95 decode step">P95 解碼步耗時</span> <small>ms</small></div>
+            <div class="kv-bar"><span>BF16</span><i style="--length:100%"></i><b>9.60</b></div>
+            <div class="kv-bar"><span>QC 31</span><i style="--length:72.3%"></i><b>6.94</b></div></div>
+        </figure>
+        <details class="kv-notes">
+          <summary><span data-en="Quality checks, offline calibration and cross-model results">品質驗證、離線校準與跨模型結果</span></summary>
+          <p><span data-en="Each request uses 8,064 input and 128 output tokens. Timing covers scheduling, prefill, packing and decode, excluding loading, compilation and graph capture. BF16 used one process and QC 31 three. Results are medians of process medians over three timed batches after warm-up. Resident KV excludes weights and workspace.">每筆請求輸入 8,064、輸出 128 tokens。計時包含排程、prefill、打包與解碼，排除載入、編譯與圖捕捉。BF16 使用 1 個程序，QC 31 使用 3 個，各程序暖機後量測 3 次，取各程序中位數的中位數。常駐 KV 不含權重與工作區。</span></p>
+          <p><span data-en="Native PPL rose 0.462% vs BF16 and 0.694% vs Compact, exceeding the 0.5% limit against Compact. In separate runs, QC 7 passed both language checks and improved end-to-end throughput by 16.06% and 19.49% against matched BF16 runs.">QC 31 的原生 PPL 相較 BF16 增加 0.462%，相較 Compact 增加 0.694%，超過後者的 0.5% 門檻。後續實驗改用更嚴格的 QC 7，兩批語言測試均通過，端到端吞吐相較各批 BF16 分別提升 16.06% 與 19.49%。</span> <a href="https://github.com/hanklin9188/KVPareto/blob/41709ceab9bef1812683376ba75326133ba28835/experiments/recoverable_kv/LOOP.md" target="_blank" rel="noopener noreferrer">QC 7 ↗</a></p>
+          <p><span data-en="Adaptive search recovered QC 31 while reducing offline calibration from 110.30 to 23.60 seconds.">自適應搜尋找到相同的 QC 31 配置，將離線校準時間從 110.30 秒降至 23.60 秒。</span> <a href="https://github.com/hanklin9188/KVPareto/blob/41709ceab9bef1812683376ba75326133ba28835/experiments/recoverable_kv/ADAPTIVE.md" target="_blank" rel="noopener noreferrer">MILP ↗</a></p>
+          <p><span data-en="Separately, K8/V4 saved 56.7–57.5% resident KV and raised throughput 3.1–5.3% over each model’s BF16 CUDA Graph. Llama and Qwen passed language checks. SmolLM2 did not. Retrieval evidence remains insufficient for all three.">另一組 K8/V4 實驗在 Llama、SmolLM2、Qwen 上相較各自的 BF16 CUDA Graph 節省 56.7–57.5% 常駐 KV，吞吐增加 3.1–5.3%。Llama 與 Qwen 通過語言品質檢查，SmolLM2 未通過。三者的檢索證據仍不足。</span> <a href="https://github.com/hanklin9188/KVPareto/blob/41709ceab9bef1812683376ba75326133ba28835/experiments/recoverable_kv/PORTABLE.md" target="_blank" rel="noopener noreferrer">K8/V4 ↗</a></p>
+        </details>
+      </article>
       <article class="paper" id="fad"><a class="paper-preview" href="papers/icml_final2.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Flow-Aligned Distillation PDF"><img src="papers/fad-preview.webp" srcset="assets/previews/fad-160.webp 160w, assets/previews/fad-320.webp 320w, papers/fad-preview.webp 551w" sizes="(max-width: 500px) calc(100vw - 74px), (max-width: 800px) 426px, (max-width: 1392px) 35vw, 442px" alt="First page of the Flow-Aligned Distillation manuscript" loading="lazy" width="551" height="713" decoding="async"></a><div class="paper-copy"><div class="paper-meta"><span>ICML 2027</span><span data-i18n="icmlStatus">投稿版本 · Manuscript</span></div><h3>Flow-Aligned Distillation</h3><p class="paper-authors"><strong style="color:var(--text)">Yen-Han Lin</strong> <span style="color:var(--accent-soft)">(First Author)</span></p><p data-i18n="fadPaperDescription">將 FFN 結構分配、教師殘差幾何與私有低秩修正，連結成有限容量下的計算恢復問題。以條件容量分析與跨任務實驗，說明壓縮後哪些能力能被恢復。</p><div class="paper-metrics" role="group" aria-label="Key experimental results"><div class="paper-metric"><strong>+3.49<small> pp</small></strong><span data-en="MMLU 5-shot improvement">MMLU 5-shot 提升</span></div><div class="paper-metric"><strong>52.09<small>%</small></strong><span data-en="MMLU 5-shot accuracy">MMLU 5-shot 準確率</span></div><div class="paper-metric"><strong>20.93<small>%</small></strong><span data-en="Parameter reduction · K19">參數縮減 · K19</span></div></div><p class="paper-evidence-note" data-en="Llama-3.2-3B · matched K19 configuration · three-seed means. FAD: 52.09 ± 1.96%; strongest tested alternative (projected isotropic): 48.60 ± 1.12%. ± is sample SD.">Llama-3.2-3B · 相同 K19 配置 · 三種子平均。FAD 52.09 ± 1.96%，最強已測替代目標（projected isotropic）48.60 ± 1.12%；± 為樣本標準差。</p><div class="paper-links"><a href="papers/icml_final2.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://github.com/hanklin9188/Flow-Aligned-Distillation" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></article>
       <article class="paper" id="sharing"><a class="paper-preview" href="papers/cross-layer-replacement-sharing.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Cross-Layer Replacement Sharing PDF"><img src="papers/clrs-preview.webp" srcset="assets/previews/clrs-160.webp 160w, assets/previews/clrs-320.webp 320w, papers/clrs-preview.webp 551w" sizes="(max-width: 500px) calc(100vw - 74px), (max-width: 800px) 426px, (max-width: 1392px) 35vw, 442px" alt="First page of the Cross-Layer Replacement Sharing manuscript" loading="lazy" width="551" height="713" decoding="async"></a><div class="paper-copy"><div class="paper-meta"><span>IEEE ICASSP 2027</span><span data-i18n="icasspStatus">已投稿 · Submitted</span></div><h3>Cross-Layer Replacement Sharing</h3><p class="paper-authors"><strong style="color:var(--text)">Yen-Han Lin</strong> <span style="color:var(--accent-soft)">(First Author)</span> · Hsiao-Wei Liu · Jen-Tzung Chien</p><p data-i18n="clrsPaperDescription">以具方向性的全模型替換成本，選擇跨層 FFN 共享結構。在固定儲存預算下，結合分組、代表層選擇與恢復訓練，並評估低位元量化後的儲存與準確率取捨。</p><div class="paper-metrics" role="group" aria-label="Key experimental results"><div class="paper-metric"><strong>56.53<small>%</small></strong><span data-en="Less serialized storage">儲存量縮減</span></div><div class="paper-metric"><strong>86.34<small>%</small></strong><span data-en="Seven-task macro accuracy">七任務平均準確率</span></div><div class="paper-metric"><strong>6.50<small> GiB</small></strong><span data-en="INT8 model storage">INT8 模型儲存量</span></div></div><p class="paper-evidence-note" data-en="Llama-3.1-8B · 25% structural target + INT8. Teacher: 86.85%, a 0.51 pp accuracy gap. Storage reduction combines sharing and quantization.">Llama-3.1-8B · 25% 結構目標 + INT8。Teacher 86.85%，準確率差 0.51 pp；儲存縮減包含結構共享與量化。</p><div class="paper-links"><a href="papers/cross-layer-replacement-sharing.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://github.com/hanklin9188/Replacement-Guided-Cross-Layer-Sharing" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></article>
     </section>

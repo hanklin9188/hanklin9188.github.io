@@ -15,8 +15,8 @@ const translations = {
     filterResearch: "Model research",
     filterSystems: "AI systems",
     allRepos: "Explore all repositories on GitHub",
-    papersEyebrow: "RESEARCH PAPERS",
-    papersTitle: "Research papers",
+    papersEyebrow: "RESEARCH",
+    papersTitle: "Research & papers",
     icmlStatus: "Submission manuscript",
     icasspStatus: "Submitted",
     fadPaperDescription:
