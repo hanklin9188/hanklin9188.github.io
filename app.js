@@ -7,7 +7,7 @@ const translations = {
     navContact: "Contact",
     role: "M.S. Electrical Engineering, NYCU · AI / ML Engineer",
     heroDescription:
-      "I work on LLM compression, knowledge distillation, and inference optimization. My master’s research developed Flow-Aligned Distillation; my ITRI collaboration applied compressed models to semiconductor QA and low-precision inference evaluation.",
+      "I focus on LLM compression and inference optimization. In KVPareto, I work on reducing KV cache memory usage and increasing decoding throughput. During my master’s research, I proposed Flow-Aligned Distillation and collaborated with ITRI to apply compressed models to semiconductor question answering and evaluate low-precision inference.",
     availability: "Available April 2027 · Taipei / Hsinchu / New Taipei / Remote",
     workEyebrow: "SELECTED WORK",
     workTitle: "Other projects",
