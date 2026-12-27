@@ -283,74 +283,42 @@
       });
   }
   observeMotion();
-  const projectObserver = new MutationObserver((records) => {
-    for (const record of records) {
-      record.removedNodes.forEach((node) => {
-        if (node.nodeType === 1) headingObserver.unobserve(node);
-      });
-      record.addedNodes.forEach((node) => {
-        if (node.nodeType === 1 && node.matches(".project"))
-          headingObserver.observe(node);
-      });
-    }
-  });
-  projectObserver.observe(document.getElementById("project-grid"), {
-    childList: true,
-  });
-  document.addEventListener("portfolio:filter", () =>
-    document
-      .querySelectorAll(".project:not([hidden])")
-      .forEach((project, index) =>
-        playMotion(
-          project,
-          [
-            { opacity: 0.82, transform: "translateY(5px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          { duration: 420, delay: index * 35 },
-        ),
-      ),
-  );
+  // Native scroll timelines avoid a main-thread style write on every scroll frame.
+  const nativeProgress = typeof ScrollTimeline === "function";
+  if (nativeProgress) {
+    progress.animate([{transform: "scaleX(0)"}, {transform: "scaleX(1)"}], {
+      timeline: new ScrollTimeline({source: document.scrollingElement, axis: "y"}),
+      fill: "both",
+    });
+  }
   function updateProgress() {
     scrollFrame = 0;
     progress.style.transform = `scaleX(${pageLength > 0 ? Math.min(1, scrollY / pageLength) : 0})`;
   }
-  addEventListener(
-    "scroll",
-    () => {
-      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateProgress);
-    },
-    { passive: true },
-  );
-  addEventListener(
-    "resize",
-    () => {
-      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateProgress);
-    },
-    { passive: true },
-  );
-  // Geometry is read after layout, instead of forcing it during initial DOM writes.
-  const progressResize = new ResizeObserver(() => {
+  const progressResize = nativeProgress ? null : new ResizeObserver(() => {
     pageLength = document.documentElement.scrollHeight - innerHeight;
     updateProgress();
   });
-  progressResize.observe(document.documentElement);
+  if (progressResize) {
+    const scheduleProgress = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateProgress);
+    };
+    addEventListener("scroll", scheduleProgress, {passive:true});
+    addEventListener("resize", scheduleProgress, {passive:true});
+    progressResize.observe(document.documentElement);
+  }
   addEventListener("pagehide", () => {
     cancelAnimationFrame(scrollFrame);
     resetTilt();
     for (const animation of activeAnimations) animation.cancel();
-    projectObserver.disconnect();
     artObserver.disconnect();
     observed.disconnect();
     homeObserver.disconnect();
     headingObserver.disconnect();
-    progressResize.disconnect();
+    progressResize?.disconnect();
   });
   addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
-    projectObserver.observe(document.getElementById("project-grid"), {
-      childList: true,
-    });
     observeMotion();
     artObserver.observe(art);
     homeObserver.observe(document.getElementById("home"));
@@ -358,7 +326,7 @@
       const section = document.getElementById(link.hash.slice(1));
       if (section) observed.observe(section);
     });
-    progressResize.observe(document.documentElement);
+    progressResize?.observe(document.documentElement);
     updateMotion();
   });
 })();

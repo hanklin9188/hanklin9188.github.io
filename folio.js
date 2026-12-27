@@ -39,7 +39,7 @@ const industry=['itri','Semiconductor QA','ITRI research collaboration',
  {hardware:'Llama 3B · NVIDIA H100 · Five-fold evaluation',url:'https://github.com/hanklin9188/hanklin9188.github.io/blob/main/data/itri-evaluation.csv',link:'All 24 evaluations on GitHub ↗'}]
 const art=id=>{
  if(id==='itri')return '<div class="silicon" aria-hidden="true"><div class="chip"><i></i></div></div>'
- if(id==='fad'||id==='sharing')return `<div class="leaf"><img loading="lazy" alt="" src="papers/${id==='fad'?'fad':'clrs'}-preview.webp"></div>`
+ if(id==='fad'||id==='sharing')return `<div class="leaf"><img loading="lazy" decoding="async" width="551" height="713" alt="" src="papers/${id==='fad'?'fad':'clrs'}-preview.webp"></div>`
  if(id==='kvpareto')return '<div class="stack" aria-hidden="true"><i></i><i></i><i></i><em></em><em></em></div>'
  return `<div class="sculpt" aria-hidden="true"><div class="object">${Array.from({length:id==='kvquota'?16:id==='urtc'?5:4},(_,i)=>`<i style="--n:${i}"></i>`).join('')}</div></div>`
 }
@@ -73,9 +73,11 @@ const plots={
  fad:[['fad','Matched K19 architecture · Mean accuracy and sample standard deviation across three seeds.']],
  sharing:[['sharing','Seven-task accuracy against serialized model size across structural targets and numerical precisions.']]
 }
+const plotSizes={urtc:[2114,899],fidelity:[2224,878],kvquota:[2224,720],spanfuse:[2224,631],fad:[1310,410],sharing:[2995,2070]}
 for(const [file,caption] of plots[id]||[]){
+ const [width,height]=plotSizes[file]
  const url='assets/studies/'+file+'.png'
- block.insertAdjacentHTML('beforeend',`<figure class="study"><a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${caption}"><figcaption>${caption}<strong>Full size ↗</strong></figcaption></a></figure>`)
+ block.insertAdjacentHTML('beforeend',`<figure class="study"><a href="${url}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="${width}" height="${height}" src="${url}" alt="${caption}"><figcaption>${caption}<strong>Full size ↗</strong></figcaption></a></figure>`)
 }
 if(!rows)block.append($('#'+id))
 block.insertAdjacentHTML('beforeend',`<a class="return" href="./#card-${id}">← ${bi('回到作品','All work')}</a>`)

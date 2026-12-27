@@ -208,34 +208,6 @@ const displayedProjects = projects.filter(
 );
 const t = (zhText, enText) => (lang === "zh" ? zhText : enText);
 const textOf = (value) => value[lang === "zh" ? 0 : 1];
-const codeIcon =
-  '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5 2 10l5 5m6-10 5 5-5 5m-2-13L9 18"/></svg>';
-function visual(p) {
-  if (p.screenshot)
-    return `<div class="project-visual project-screenshot"><img src="${p.image}" alt="${textOf(p.imageCaption)}" loading="lazy" decoding="async" srcset="assets/previews/${p.image.split("/").pop().replace(".png", "")}-720.webp 720w, assets/previews/${p.image.split("/").pop().replace(".png", "")}-1440.webp 1440w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1099px) 50vw, 55vw" width="${p.width}" height="${p.height}"></div>`;
-  if (p.image)
-    return `<div class="project-visual actual-figure"><img src="${p.image}" alt="${textOf(p.imageCaption)}" loading="lazy" width="1000" height="600"><span class="figure-caption">${textOf(p.imageCaption)}</span></div>`;
-  const label =
-    '<span class="visual-label">' +
-    {
-      edge: "EDGEFLOW / EVIDENCE PIPELINE",
-      desk: "DESK / INSPECTABLE WORKSPACE",
-      state: "STATEFT / RESIDUAL CAPACITY",
-      signal: "SIGNALDESK / LOCAL-FIRST INBOX",
-    }[p.id] +
-    "</span>";
-  const badge =
-    '<span class="concept-label">' +
-    t("介面概念示意", "CONCEPTUAL ILLUSTRATION") +
-    "</span>";
-  if (p.id === "edge")
-    return `<div class="project-visual visual-edge" aria-label="Conceptual EdgeFlow evidence pipeline illustration">${label}<div class="pipeline-art"><div><span>WORKLOAD</span><b>Define</b><i>Exact-token inputs</i></div><em>·</em><div><span>G0–G8</span><b>Validate</b><i>Raw evidence</i></div><em>·</em><div><span>POLICY</span><b>Decide</b><i>Eligible runs only</i></div></div>${badge}</div>`;
-  if (p.id === "desk")
-    return `<div class="project-visual visual-desk" aria-label="Conceptual desktop workspace illustration">${label}<div class="desk-window"><div class="desk-titlebar">DESK CODE AGENT / GUIDED DEMO</div><div class="desk-main"><div>REPOSITORY<br><br>src/<br>tests/<br>README.md</div><div>${[90, 65, 80, 55, 74, 85, 42, 67].map((w) => `<i class="code-line" style="--w:${w}%"></i>`).join("")}</div><div>EVIDENCE<br><br>Source<br>Contract<br>Verification</div></div><span class="desk-demo">ILLUSTRATIVE UI · NOT A LIVE RUN</span></div>${badge}</div>`;
-  if (p.id === "state")
-    return `<div class="project-visual visual-state" aria-label="Conceptual adaptive rank allocation illustration">${label}<div class="rank-art">${[45, 70, 95, 66, 88, 55, 78, 40].map((h) => `<i class="rank-col" style="--h:${h}%"></i>`).join("")}</div>${badge}</div>`;
-  return `<div class="project-visual visual-signal" aria-label="Conceptual local inbox illustration">${label}<div class="inbox-art">${[1, 2, 3].map(() => '<div class="inbox-row"><span class="inbox-icon"></span><span class="inbox-lines"><i></i><i></i></span><span class="inbox-check">✓</span></div>').join("")}</div>${badge}</div>`;
-}
 function renderProjects() {
   document.getElementById("project-grid").innerHTML = displayedProjects
     .map(
