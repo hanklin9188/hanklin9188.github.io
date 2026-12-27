@@ -116,3 +116,30 @@ html[lang=en] .hello p{font-size:clamp(12px,4vw,19px)}
 #background :is(.timeline-date,.eyebrow){color:#1b4784;font-weight:600}
 #background .degree{color:#16396c;font-weight:550}
 #background .timeline-entry>p:last-child{color:#304768}
+#itri{margin-bottom:22px;scroll-margin-top:12px}
+.tile.itri,.case-head.itri{--tint:#91d6e9;--end:#ccebe6;--ink:#103849}
+.tile.itri{display:grid;grid-template-columns:41% 1fr;align-content:center;align-items:center;column-gap:4%;text-align:left}
+.tile.itri:after{left:auto;right:4%;top:12%}
+.tile.itri b{font-size:clamp(32px,4.1cqw,54px);margin:8px 0 24px}
+.tile.itri .stats div{font-size:clamp(20px,3cqw,37px)}
+.tile.itri .stats span{font-size:clamp(12px,1.45cqw,17px)}
+.silicon{width:100%;aspect-ratio:1.65;display:grid;place-items:center;grid-area:1/1/4/2;container-type:inline-size}
+.chip{position:relative;width:47%;aspect-ratio:1;transform:perspective(850px) rotateX(55deg) rotateZ(-37deg);transform-style:preserve-3d;background:linear-gradient(135deg,#faffff,#6ce5eb 55%,#1f97b7);border:2px solid #fff;border-radius:12%;box-shadow:-1px 3px #238aa5,-3px 7px #116386,-4px 9px white,-14px 28px 28px #0c63865c}
+.chip:before,.chip:after,.chip i{position:absolute;content:"";inset:9%;border-radius:10%;transition:transform .55s var(--ease);border:1px solid #fff}
+.chip:before{background:repeating-linear-gradient(90deg,#ffedb6 0 2%,transparent 2% 5%),#146385}
+.chip i{transform:translateZ(4cqw);inset:16%;background:linear-gradient(135deg,#418bbc,#152965);box-shadow:-2px 5px #104674}
+.chip:after{transform:translateZ(6cqw);inset:26%;background:linear-gradient(#fff8 1px,transparent 1px) 0 0/100% 25%,linear-gradient(90deg,#fff8 1px,transparent 1px) 0 0/25% 100%,linear-gradient(130deg,#fffad4,#ffa782);box-shadow:0 0 18px #fff7c27a}
+@media(prefers-reduced-motion:no-preference){
+.itri:is(:hover,:focus-visible,:active) .chip i{transform:translateZ(7cqw)}
+.itri:is(:hover,:focus-visible,:active) .chip:after{transform:translateZ(13cqw)}
+}
+@media(max-width:800px){
+ #itri .tile.itri{display:flex;align-items:start;padding:var(--inset);border-radius:26px}
+ .tile.itri:after{top:var(--inset);right:var(--inset);background:#ffffff99;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+ .tile.itri b{font-size:clamp(22px,8cqw,36px);margin:6px 0 0}
+ .tile.itri .stats{border-radius:16px;padding:15px 0}
+ .tile.itri .stats div{font-size:clamp(16px,5.9cqw,25px)}
+ .tile.itri .stats span{font-size:clamp(10px,3.5cqw,14px);text-wrap:balance}
+ .case-head .silicon{grid-area:auto}
+}
+.case-head .silicon{grid-area:auto}

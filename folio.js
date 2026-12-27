@@ -29,7 +29,16 @@ const items=[
 ['sharing','Cross-Layer Replacement Sharing','First author',['−56.53%|Storage','86.34%|Accuracy','6.50 GiB|INT8 model'],
 ['衡量交換 FFN 對全模型造成的成本，依方向性成本分組並選出代表層。','I measure how replacing one feed-forward layer with another changes the whole model. Because replacement costs depend on direction, I use them both to form sharing groups and to choose a representative within each group.'],
 ['結合共享與 INT8 量化後，模型儲存量減半以上，七項任務的平均準確率與教師相差 0.51 個百分點。','On Llama 3.1-8B, combining a 25% structural target with INT8 brings storage down to 6.50 GiB. Seven-task accuracy stays within 0.51 points of the dense teacher, making the storage trade-off explicit.']]]
+const industry=['itri','Semiconductor QA','ITRI research collaboration',
+ ['−54.1%|Model state','71.43%|QA accuracy','−53.0%|Allocated VRAM'],
+ [null,'I adapted a compressed Llama 3B model to semiconductor questions with bilingual LoRA training. I evaluated the teacher and student across five folds, testing BF16, FP8 and FP4 inference on an NVIDIA H100.'],
+ [null,'Combining FAD layer sharing with FP8 reduced allocated GPU memory by more than half. The student answered 1,135 of 1,589 English questions correctly, 12 more than the BF16 teacher.'],
+ [null,'BF16 teacher → FAD K19 + FP8 student'],
+ ['Model state|5.98|2.75|GiB','Domain QA accuracy|70.67|71.43|%','Allocated VRAM|6.02|2.83|GiB'],
+ [null,'Accuracy increased by 0.76 percentage points across the scored questions. Both models ran at fixed depth. Allocated VRAM measures GPU memory in use, separately from model state.'],
+ {hardware:'Llama 3B · NVIDIA H100 · Five-fold evaluation',url:'https://github.com/hanklin9188/hanklin9188.github.io/blob/main/data/itri-evaluation.csv',link:'All 24 evaluations on GitHub ↗'}]
 const art=id=>{
+ if(id==='itri')return '<div class="silicon" aria-hidden="true"><div class="chip"><i></i></div></div>'
  if(id==='fad'||id==='sharing')return `<div class="leaf"><img loading="lazy" alt="" src="papers/${id==='fad'?'fad':'clrs'}-preview.webp"></div>`
  if(id==='kvpareto')return '<div class="stack" aria-hidden="true"><i></i><i></i><i></i><em></em><em></em></div>'
  return `<div class="sculpt" aria-hidden="true"><div class="object">${Array.from({length:id==='kvquota'?16:id==='urtc'?5:4},(_,i)=>`<i style="--n:${i}"></i>`).join('')}</div></div>`
@@ -38,22 +47,23 @@ const stats=arr=>'<div class="stats">'+arr.map(m=>{let [v,l]=m.split('|');return
 const tile=([id,name,tag,m])=>`<a id="card-${id}" href="?project=${id}" class="tile ${id} ${id==='kvpareto'?'cache':''}"><small>${tag}</small><b>${name}</b>${art(id)}${stats(m)}</a>`
 const heading=(tag,zh,en)=>`<div class="section-heading"><div><p class="eyebrow">${tag}</p><h2>${bi(zh,en)}</h2></div></div>`
 $('#papers').innerHTML=heading('Selected work','推論系統與模型壓縮','Inference systems')+'<div class="tiles">'+items.slice(0,4).map(tile).join('')+'</div><div id="publications">'+heading('Research','第一作者論文','First-author papers')+'<div class="tiles">'+items.slice(4).map(tile).join('')+'</div></div>'
+$('#itri').innerHTML=tile(industry)
 const key=new URLSearchParams(location.search).get('project')
-const item=items.find(x=>x[0]===key)
+const item=key===industry[0]?industry:items.find(x=>x[0]===key)
 if(!item){
  const hash=location.hash.slice(1)
  if(items.some(x=>x[0]===hash))location.replace('?project='+hash)
  else if(hash==='research-context')location.replace('#publications')
  return
 }
-const [id,name,tag,m,idea,value,condition,rows,note]=item
+const [id,name,tag,m,idea,value,condition,rows,note,source]=item
 document.body.classList.add('detail-mode')
 const block=document.createElement('section')
 block.className='case-page section-wrap'
-const result=rows?`<div class="report"><h3>${bi(...condition)}</h3><p>Llama 3.2-3B · RTX 4080 SUPER 16 GB</p>${rows.map(row=>{
+const result=rows?`<div class="report"><h3>${bi(...condition)}</h3><p>${source?.hardware || 'Llama 3.2-3B · RTX 4080 SUPER 16 GB'}</p>${rows.map(row=>{
  const [label,base,now,unit]=row.split('|'),max=Math.max(+base,+now)
  return `<div class="comparison"><div>${label}<b>${base} → ${now} ${unit}</b></div><i style="width:${100*base/max}%"></i><i style="width:${100*now/max}%"></i></div>`
-}).join('')}<p>${bi(...note)}</p><a class="button primary" target="_blank" rel="noopener" href="https://github.com/hanklin9188/${name}">GitHub ↗</a></div>`:''
+}).join('')}<p>${bi(...note)}</p><a class="button primary" target="_blank" rel="noopener" href="${source?.url || `https://github.com/hanklin9188/${name}`}">${source?.link || "GitHub ↗"}</a></div>`:''
 block.innerHTML=`<a class="return" href="./#card-${id}">← ${bi('回到作品','All work')}</a><div class="case-head ${id}"><div><small>${tag}</small><h1>${name}</h1></div>${art(id)}</div><div class="insights"><div><h2>${bi('創新點','Innovation')}</h2><p>${bi(...idea)}</p></div><div><h2>${bi('作品價值','Impact')}</h2><p>${bi(...value)}</p></div></div>${heading('Benchmarks','實驗數據','Experimental results')}${result}`
 
 const plots={
