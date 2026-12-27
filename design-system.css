@@ -8,18 +8,18 @@
 
 :root {
   color-scheme: dark;
-  --bg: #08090d;
-  --bg-secondary: #0d1016;
-  --surface: #11141b;
-  --interactive: #171d27;
-  --text: #e8ebf2;
-  --secondary: #a0aabb;
-  --muted: #929eb1;
-  --accent: #789dff;
-  --accent-soft: #a8bfff;
-  --positive: #70c9ac;
-  --line: #252b36;
-  --line-highlight: #3b4a63;
+  --bg: #f9fcff;
+  --bg-secondary: #f6f9fd;
+  --surface: #f1f4f9;
+  --interactive: #e6eaf1;
+  --text: #0a214e;
+  --secondary: #3c4f73;
+  --muted: #4b5c7e;
+  --accent: #3c4f73;
+  --accent-soft: #192f59;
+  --positive: #3d5074;
+  --line: #d5dbe4;
+  --line-highlight: #aeb8c8;
   --radius: 12px;
   --radius-small: 6px;
   --space-1: 4px;
@@ -71,7 +71,7 @@ body::before {
   background:
     radial-gradient(ellipse at 90% 5%, #30578c38, transparent 56%),
     radial-gradient(ellipse at 4% 78%, #24605e1c, transparent 48%),
-    linear-gradient(135deg, #0c101a, #080b12 50%, #0b1119);
+    linear-gradient(135deg, #f5f8fc, #f9fcff 50%, #f5f8fc);
 }
 body::after {
   z-index: -1;
@@ -79,7 +79,7 @@ body::after {
     linear-gradient(#94b5e908 1px, transparent 1px),
     linear-gradient(90deg, #94b5e908 1px, transparent 1px);
   background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse at 76% 14%, #0009, transparent 76%);
+  mask-image: radial-gradient(ellipse at 76% 14%, #f9fcff99, transparent 76%);
 }
 main {
   position: relative;
@@ -176,7 +176,7 @@ select {
 }
 ::selection {
   color: var(--text);
-  background: #4568b77d;
+  background: #808da67d;
 }
 [hidden] {
   display: none !important;
@@ -245,8 +245,8 @@ select {
   display: flex;
   align-items: center;
   gap: 32px;
-  border-bottom: 1px solid #252b3670;
-  background: #0b1019df;
+  border-bottom: 1px solid #d5dbe470;
+  background: #f5f9fcdf;
   backdrop-filter: blur(16px);
 }
 .wordmark {
@@ -408,21 +408,21 @@ h1 .accent {
 }
 .button.primary {
   background: var(--accent);
-  color: #080e1c;
+  color: #f7fafd;
   border-color: var(--accent);
   box-shadow: 0 1px 0 #ffffff35 inset;
 }
 .button.primary:hover {
-  background: #9ab6ff;
-  border-color: #9ab6ff;
+  background: #233860;
+  border-color: #233860;
   transform: translateY(-2px);
   box-shadow: 0 5px 24px #789dff1a;
 }
 .button.secondary {
-  background: #11141b70;
+  background: #f1f4f970;
 }
 .button.secondary:hover {
-  border-color: #52617c;
+  border-color: #929eb3;
   background: var(--interactive);
   transform: translateY(-2px);
 }
@@ -458,17 +458,17 @@ h1 .accent {
 .hero-art {
   min-width: 0;
   position: relative;
-  border: 1px solid #4c638673;
+  border: 1px solid #909cb173;
   border-radius: 18px;
   padding: 20px 18px 24px;
   background:
     radial-gradient(ellipse at 45% 15%, #34507d38, transparent 65%),
-    linear-gradient(145deg, #1d2d43f0, #0b111cf5);
+    linear-gradient(145deg, #d2d8e2f0, #f4f7fbf5);
   box-shadow:
-    0 46px 90px -24px #000c,
-    0 18px 32px -16px #000d,
+    0 46px 90px -24px #f9fcffcc,
+    0 18px 32px -16px #f9fcffdd,
     0 1px 0 #d3e5ff26 inset,
-    0 -1px 0 #0009 inset;
+    0 -1px 0 #f9fcff99 inset;
 }
 .art-topline {
   display: flex;
@@ -513,10 +513,10 @@ h1 .accent {
   stroke-width: 1.2;
 }
 .teacher-wire {
-  stroke: #74849e80;
+  stroke: #69789480;
 }
 .student-wire {
-  stroke: #789dff80;
+  stroke: #3c4f7380;
 }
 .flow-pulse {
   fill: none;
@@ -527,7 +527,7 @@ h1 .accent {
   animation-delay: var(--delay);
 }
 .teacher-node {
-  stroke: #647087;
+  stroke: #818ea6;
   fill: url(#teacher-fill);
 }
 .student-node {
@@ -535,12 +535,12 @@ h1 .accent {
   fill: url(#student-fill);
 }
 .node-detail {
-  stroke: #7a8a9c;
+  stroke: #647491;
   stroke-width: 1;
 }
 .adapter-node {
   stroke: var(--positive);
-  fill: #172e29;
+  fill: #dbe1e9;
 }
 .teacher-node,
 .student-node,
@@ -551,7 +551,7 @@ h1 .accent {
   stroke: var(--positive);
 }
 .bank-node {
-  stroke: #a3bfffad;
+  stroke: #1b305aad;
   filter: url(#bank-shadow);
   animation: bank-breathe 8s ease-in-out infinite;
 }
@@ -569,7 +569,7 @@ h1 .accent {
   letter-spacing: 1px;
 }
 .depth-wire {
-  stroke: #647087;
+  stroke: #818ea6;
   fill: none;
 }
 #motion {
@@ -651,7 +651,7 @@ h1 .accent {
   background:
     radial-gradient(ellipse at 4% 0%, #23545a26, transparent 55%),
     radial-gradient(ellipse at 100% 100%, #25467920, transparent 55%),
-    linear-gradient(180deg, #0d151eeb, #0c1119f5);
+    linear-gradient(180deg, #f0f4f9eb, #f5f8fcf5);
   border-block: 1px solid var(--line);
 }
 .itri-section > .section-wrap {
@@ -711,7 +711,7 @@ h1 .accent {
 .table-scroll {
   overflow-x: auto;
   max-width: 100%;
-  scrollbar-color: #43516b transparent;
+  scrollbar-color: #a5afc1 transparent;
   scrollbar-width: thin;
 }
 table {
@@ -735,7 +735,7 @@ td {
 }
 thead th {
   color: var(--secondary);
-  background: #171d2770;
+  background: #e6eaf170;
   font-size: 14px;
   font-weight: 400;
 }
@@ -748,7 +748,7 @@ tbody th {
 }
 .result-table .featured-result {
   background: #70c9ac09;
-  color: #9bddc7;
+  color: #1c315b;
 }
 .result-footnote,
 .benchmark-direction,
@@ -871,7 +871,7 @@ select {
   cursor: pointer;
 }
 select:hover {
-  border-color: #627398;
+  border-color: #7a88a1;
 }
 .benchmark-legend {
   display: flex;
@@ -891,7 +891,7 @@ select:hover {
   background: var(--accent);
 }
 .legend-teacher::before {
-  background: #748198;
+  background: #6d7b97;
 }
 .benchmark-chart {
   display: grid;
@@ -914,20 +914,20 @@ select:hover {
   color: var(--secondary);
 }
 .comparison-track {
-  background: #1d2431;
+  background: #dde2ea;
   height: 18px;
   border-radius: 2px;
   overflow: hidden;
 }
 .comparison-bar {
   height: 100%;
-  background: linear-gradient(90deg, #5077d0, var(--accent));
+  background: linear-gradient(90deg, #6d7b97, var(--accent));
   width: 100%;
   transform-origin: left;
   transition: transform 500ms var(--ease);
 }
 .teacher-bar {
-  background: #748198;
+  background: #6d7b97;
 }
 .comparison-row strong {
   font: 400 15px/1.5 var(--mono);
@@ -1061,7 +1061,7 @@ select:hover {
 .project-visual {
   aspect-ratio: 16/10;
   width: 100%;
-  background: #10151e;
+  background: #eff3f8;
   position: relative;
   border-bottom: 1px solid var(--line);
 }
@@ -1161,7 +1161,7 @@ select:hover {
 }
 .visual-state {
   background:
-    radial-gradient(ellipse at 50% 40%, #23416a35, transparent 70%), #0c121d;
+    radial-gradient(ellipse at 50% 40%, #23416a35, transparent 70%), #f3f6fa;
 }
 .visual-label {
   position: absolute;
@@ -1182,7 +1182,7 @@ select:hover {
   flex: 1;
   height: var(--h);
   background: #789dff1a;
-  border: 1px solid #789dff99;
+  border: 1px solid #3c4f7399;
   border-radius: 3px 3px 0 0;
 }
 .rank-art::after {
@@ -1257,7 +1257,7 @@ select:hover {
 .resume-preview {
   display: block;
   width: min(100%, 340px);
-  background: #e8ebf2;
+  background: #0a214e;
   padding: 10px;
   border-radius: 5px;
   border: 1px solid #e8ebf250;
@@ -1341,7 +1341,7 @@ select:hover {
   background:
     radial-gradient(ellipse at 100% 0, #5784cd26, transparent 60%),
     radial-gradient(ellipse at 0 100%, #377b6914, transparent 60%),
-    #101722;
+    #edf1f6;
 }
 .contact h2 {
   font-size: 42px;
@@ -1390,7 +1390,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop {
-  background: #03050bca;
+  background: #f9fcffca;
   backdrop-filter: blur(8px);
 }
 .dialog-top {
@@ -1409,7 +1409,7 @@ dialog::backdrop {
   font-size: 28px;
 }
 #close-dialog:hover {
-  background: #252e40;
+  background: #d0d6e1;
 }
 #dialog-title {
   font-size: 36px;
@@ -1564,7 +1564,7 @@ dialog[open]::backdrop {
     top: 75px;
     left: 0;
     right: 0;
-    background: #0d1016fc;
+    background: #f6f9fdfc;
     border-bottom: 1px solid var(--line-highlight);
     padding: 24px 32px;
     flex-wrap: wrap;
@@ -2072,19 +2072,19 @@ dialog[open]::backdrop {
 @media print {
   :root {
     color-scheme: light;
-    --bg: #fff;
-    --bg-secondary: #fff;
-    --surface: #fff;
-    --text: #101625;
-    --secondary: #364155;
-    --muted: #364155;
-    --line: #ccc;
-    --accent: #254b9b;
-    --accent-soft: #254b9b;
-    --positive: #176047;
+    --bg: #0a214e;
+    --bg-secondary: #0a214e;
+    --surface: #0a214e;
+    --text: #edf1f6;
+    --secondary: #b9c2d0;
+    --muted: #b9c2d0;
+    --line: #162c57;
+    --accent: #a4aec0;
+    --accent-soft: #a4aec0;
+    --positive: #b4bdcc;
   }
   body {
-    background: #fff;
+    background: #0a214e;
     font-size: 10pt;
   }
   body::before,
@@ -2093,7 +2093,7 @@ dialog[open]::backdrop {
     display: none;
   }
   .itri-section {
-    background: #fff;
+    background: #0a214e;
   }
   .section-wrap {
     width: 100%;
@@ -2143,7 +2143,7 @@ dialog[open]::backdrop {
   }
   .project {
     break-inside: avoid;
-    border: 1px solid #ccc;
+    border: 1px solid #162c57;
   }
   .project-body {
     padding: 14px;

@@ -49,15 +49,6 @@
     inspect(x < 170 ? 0 : x < 410 ? 1 : 2);
   });
 
-  // Reuse original header text as labels when the table stacks on phones.
-  function syncLabels() {
-    const table = document.querySelector(".result-table");
-    table.querySelectorAll("td").forEach(cell => {
-      cell.dataset.label = table.tHead.rows[0].cells[cell.cellIndex].textContent;
-    });
-  }
-  syncLabels();
-  document.addEventListener("portfolio:language", syncLabels);
   document.querySelectorAll("details").forEach(detail => {
     detail.addEventListener("toggle", () => {
       if (detail.open && detail.children[1])

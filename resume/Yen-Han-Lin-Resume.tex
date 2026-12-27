@@ -28,7 +28,7 @@
 \definecolor{keywordgray}{gray}{0.25}
 
 \newcommand{\resumesection}[1]{%
-  \par\addvspace{9pt}
+  \par\addvspace{13pt}
   {\normalfont\fontsize{14}{16.5}\selectfont\scshape #1\par}\nobreak
   \vspace{2pt}{\color{rulegray}\hrule height 0.4pt}\nobreak
   \vspace{6pt}
@@ -38,14 +38,14 @@
   \noindent\hspace*{8pt}%
   \begin{tabularx}{\dimexpr\linewidth-8pt\relax}{@{}>{\raggedright\arraybackslash}Xr@{}}
     \textbf{#1} & {\fontsize{12.5}{15}\selectfont #2} \\
-    \textit{#3} & {\fontsize{12.5}{15}\selectfont #4} \\
+    \textup{#3} & {\fontsize{12.5}{15}\selectfont #4} \\
   \end{tabularx}\par
 }
 
 \newcommand{\project}[3]{%
   \noindent\hspace*{8pt}%
   \begin{tabularx}{\dimexpr\linewidth-8pt\relax}{@{}>{\raggedright\arraybackslash}Xr@{}}
-    \textbf{#1} & {\fontsize{11}{13}\selectfont #3\textit{#2}} \\
+    \textbf{#1} & {\fontsize{11}{13}\selectfont #3\textup{#2}} \\
   \end{tabularx}\par\nobreak
 }
 
@@ -54,8 +54,8 @@
     \setlength{\leftmargin}{21pt}
     \setlength{\labelwidth}{6pt}
     \setlength{\labelsep}{5pt}
-    \setlength{\itemsep}{2pt}
-    \setlength{\topsep}{4pt}
+    \setlength{\itemsep}{4pt}
+    \setlength{\topsep}{7pt}
     \setlength{\parsep}{0pt}
     \setlength{\partopsep}{0pt}}
 }{\end{list}}
@@ -69,15 +69,15 @@
 }
 
 \newcommand{\keywords}[1]{%
-  {\fontsize{11}{13}\selectfont\itshape\color{keywordgray}\leftskip=8pt #1\par}\nobreak
+  {\fontsize{11}{13}\selectfont\upshape\color{keywordgray}\leftskip=8pt #1\par}\nobreak
 }
 \newcommand{\roleline}[1]{%
-  {\fontsize{12.5}{15}\selectfont\itshape\leftskip=8pt #1\par}\nobreak
+  {\fontsize{12.5}{15}\selectfont\upshape\leftskip=8pt #1\par}\nobreak
 }
 
 
 \begin{document}
-\fontsize{11.5}{13.3}\selectfont
+\fontsize{12}{15.6}\selectfont
 
 {\centering
   {\fontsize{26}{30}\selectfont\bfseries Yen-Han Lin}\par
@@ -101,18 +101,44 @@
 \entry{National Yang Ming Chiao Tung University (NYCU)}{Hsinchu, Taiwan}
       {B.S. in Industrial Engineering and Management}{Sep 2020 - Jun 2024}
 
-\resumesection{Research and Industry Collaboration}
+\resumesection{LLM Inference Systems}
 \project{KVPareto: Hardware-Aware LLM Inference Optimization}{}{\href{https://github.com/hanklin9188/KVPareto}{[GitHub]}}
 \keywords{Llama 3.2-3B \enspace$\vert$\enspace RTX 4080 SUPER \enspace$\vert$\enspace nano-vLLM, Triton, CUDA Graph}
 \begin{resumeitems}
   \item Built a MILP-based KV cache optimizer and fused Triton kernels. At 8K, batch 8, KVPareto-QC Offline used \textbf{49.54\% less KV capacity} and delivered \textbf{32.50\% higher steady decode throughput} (354.44 to 469.65 tokens/s) than BF16 CUDA Graph.
   \item Interleaved prefill and decode (batch 12), cutting the \textbf{maximum inter-token gap by 96.98\%} (7,061 to 214 ms) versus KVPareto-QC Offline at a 6.26\% throughput cost.
 \end{resumeitems}
-\vspace{5pt}
+
+\vspace{13pt}
+\project{URTC: Recoverability-Guided Transformer Compression}{}{\href{https://github.com/hanklin9188/URTC}{[GitHub]}}
+\keywords{Mixed precision $\vert$ MILP $\vert$ CUDA Graph}
+\begin{resumeitems}
+\item Extended KV optimization to attention, MLPs and the output head. Selected separate prefill and decode precisions per batch under quality and memory constraints.
+\item Increased end-to-end throughput by \textbf{37.8\%, 26.6\% and 25.3\%} at batches 1, 4 and 8 over BF16 CUDA Graph on Llama 3.2-3B. All three configurations passed the test quality gates.
+\end{resumeitems}
+\vspace{13pt}
+\project{KVQuota: Attention-Aware KV Selection}{}{\href{https://github.com/hanklin9188/KVQuota}{[GitHub]}}
+\keywords{BF16 $\vert$ Sparse KV cache $\vert$ Triton}
+\begin{resumeitems}
+\item Preserved full causal prefill and selected 2,016 of 8,064 positions per KV head by comparing candidate attention outputs against the full context.
+\item Reduced KV allocation by \textbf{73.0\%} and improved decode throughput by \textbf{72.3\%} versus full-cache Triton. End-to-end throughput rose 11.9\% at batch 8 with 128 output tokens.
+\end{resumeitems}
+\vspace{13pt}
+\project{SpanFuse: Query-Guided Context Compression}{}{\href{https://github.com/hanklin9188/SpanFuse}{[GitHub]}}
+\keywords{Frozen Llama 3.2-3B $\vert$ Learned summaries $\vert$ Extractive retrieval}
+\begin{resumeitems}
+\item Combined 64 learned summaries with 960 query-relevant original tokens, reducing 8,192 document positions to 1,024 while preserving verbatim evidence.
+\item Achieved \textbf{2.48$\times$ end-to-end throughput} and \textbf{86.6\% lower time to first token} versus full input on four independent documents with 128 output tokens each.
+\end{resumeitems}
+\newpage
+{\large\bfseries Yen-Han Lin}\hfill AI / ML Engineering \quad 02 / 02\par
+\vspace{17pt}
+\resumesection{Research and Industry Collaboration}
+\vspace{17pt}
 \noindent\hspace*{8pt}\textbf{Information-Theoretic Distillation and Compression via Flow Alignment}\par\nobreak
 \noindent\hspace*{8pt}%
 \begin{tabularx}{\dimexpr\linewidth-8pt\relax}{@{}Xr@{}}
-  {\fontsize{11}{13}\selectfont\itshape Master's Thesis \enspace$\vert$\enspace\textcolor{keywordgray}{PyTorch, LLM Compression, Knowledge Distillation}} &
+  {\fontsize{11}{13}\selectfont\upshape Master's Thesis \enspace$\vert$\enspace\textcolor{keywordgray}{PyTorch, LLM Compression, Knowledge Distillation}} &
   {\fontsize{11}{13}\selectfont\href{https://github.com/hanklin9188/Flow-Aligned-Distillation}{[GitHub]}} \\
 \end{tabularx}\par\nobreak
 \begin{resumeitems}
@@ -121,7 +147,7 @@
 \end{resumeitems}
 
 
-\vspace{5pt}
+\vspace{17pt}
 \project{Semiconductor QA: Model Adaptation and Inference Evaluation}{}{}
 \keywords{Research collaboration \enspace$\vert$\enspace Industrial Technology Research Institute (ITRI)}
 \begin{resumeitems}
@@ -129,7 +155,7 @@
   \item On 1,589 scored English questions, \textbf{FAD+FP8} achieved \textbf{71.43\% micro accuracy} vs. 70.67\% for the BF16 teacher, with \textbf{54.1\% less model state} (5.98 to 2.75 GiB) and \textbf{53.0\% less allocated VRAM} (6.02 to 2.83 GiB). Reductions combine structural sharing and quantization.
 \end{resumeitems}
 
-\vspace{5pt}
+\vspace{17pt}
 \project{Cross-Layer Replacement Sharing for Model Compression}{}
         {\href{https://github.com/hanklin9188/Replacement-Guided-Cross-Layer-Sharing}{[GitHub]}}
 \keywords{First author \enspace$\vert$\enspace Submitted to IEEE ICASSP 2027}
@@ -142,7 +168,7 @@
 \begin{resumeitems}
   \item \textbf{Yen-Han Lin}, Hsiao-Wei Liu, and Jen-Tzung Chien.
   ``Cross-Layer Replacement Sharing for Model Compression.''
-  \textit{Submitted to IEEE ICASSP 2027.}
+  \textup{Submitted to IEEE ICASSP 2027.}
 \end{resumeitems}
 
 \resumesection{Technical Skills}

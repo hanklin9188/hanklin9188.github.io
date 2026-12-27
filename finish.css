@@ -1,0 +1,81 @@
+@media screen{
+.header{background:linear-gradient(112deg,#0b1c3e,#1e3968 68%,#092040)!important;border-bottom:1px solid #395982!important;box-shadow:0 5px 22px #132d5721!important}
+.header .wordmark,.header nav a{color:#f6f9ff}
+.header .wordmark-sub,.header .logo-mark{color:#adceff}
+.header nav a:is(:hover,[aria-current]){background:#fff2;color:#ffdab1}
+.header .contact-nav{background:#ffcfaa;border:1px solid #ffe1cd;color:#182c4c;font-weight:620}
+.header .contact-nav:hover{background:#ffe6d2}
+.header .menu-toggle{background:#ffffff14;border-color:#ffffff50}
+.header .menu-toggle span{background:#fff}
+.header nav.is-open{background:#142b50}
+.header :focus-visible{outline-color:#ffc49c}
+.small-intro{display:none}
+html[lang=en] .hello p{font-size:clamp(14px,2vw,19px);line-height:1.65;letter-spacing:-.017em}
+#background,.resume-layout,#skills .skill-groups>div,.contact-inner{
+ --hue1:#9fc4fa;--hue2:#d9efff;
+ isolation:isolate;position:relative;
+ background:radial-gradient(ellipse 45% 135% at var(--x,22%) var(--y,0%),#ffffff79,transparent 85%),linear-gradient(123deg,transparent 20%,#ffffff2b 42%,transparent 42.4%),linear-gradient(140deg,var(--hue1),var(--hue2));
+ border:1px solid #ffffffdb;
+ box-shadow:inset 0 2px 3px #ffffffb5,inset 0 -3px 5px #2758a00e,0 3px 0 #789adb35,0 22px 42px -25px #19397661
+}
+#background .section-heading{margin:0 0 18px}
+#background .section-heading h2,#resume .section-heading h2,#skills h2{margin:0}
+.resume-layout{--hue1:#b8bafa;--hue2:#f4eaff}
+#resume .resume-preview{position:relative;transition:translate .4s}
+#resume .resume-preview:after,.paper-preview:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 28%,#fff8 46%,transparent 61%) 100% 0/300% 100%;transition:background-position .85s}
+#resume .resume-preview:hover:after,.paper-preview:hover:after{background-position:0 0}
+#skills{display:block}
+#skills .skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+#skills .skill-groups>div{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:24px;align-items:center;padding:clamp(22px,2.3vw,36px);transition:translate .35s}
+#skills .skill-groups>div:nth-child(2){--hue1:#ffbc96;--hue2:#ffe7ce}
+#skills .skill-groups>div:nth-child(3){--hue1:#b9b5f7;--hue2:#e9e6ff}
+#skills .skill-groups>div:nth-child(4){--hue1:#91dacc;--hue2:#dbf9f3}
+#skills .skill-groups span{font:680 clamp(17px,1.48vw,22px)/1.2 Geist;letter-spacing:-.035em;color:#142848}
+#skills .skill-groups p{font:420 16px/1.65 Geist;color:#253a56;padding-left:22px;border-left:1px solid #20385f36}
+#contact .contact-inner{--hue1:#c0dbff;--hue2:#e1e4ff;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;text-align:left;gap:32px;padding:clamp(24px,4.5vw,70px)}
+.contact-intro .status{display:inline-flex;align-items:center;gap:10px;font:560 14px Geist;color:#254a63}
+.status:before{content:"";height:9px;width:9px;border-radius:50%;background:#08715d;box-shadow:0 0 0 4px #088c741a}
+#contact-title{margin:14px 0 12px;font:590 clamp(34px,4.1vw,64px)/1.08 Geist;letter-spacing:-.055em}
+#contact .contact-intro p{margin:0;max-width:45ch;color:#344d70}
+#contact .contact-buttons{display:grid;margin:0;gap:16px;justify-content:end}
+.contact-buttons>div{display:flex;gap:25px;font:520 16px Geist}
+#contact .contact-buttons a{color:#1a3863}
+#contact .contact-buttons a:hover{text-decoration:underline;text-underline-offset:5px}
+#contact .mail{font:560 clamp(19px,2vw,30px) Geist;letter-spacing:-.035em}
+.signature{grid-column:1/-1;font:480 14px/1.5 Geist;color:#3b5278;margin:0;border-top:1px solid #28487c36;padding-top:20px}
+.fad .leaf,.sharing .leaf{position:relative;isolation:isolate}
+.leaf:before,.leaf:after{content:"";pointer-events:none;position:absolute;height:80%;aspect-ratio:551/713;z-index:-1;transform:translate(6%,1%);border-radius:2px;background:#fff9;border:1px solid #fff;box-shadow:0 15px 24px #33245517;transition:transform .6s var(--ease)}
+.leaf:after{transform:translate(-5%,-2%);background:linear-gradient(145deg,#fff,#ffffff68)}
+.leaf img{position:relative;box-shadow:0 1px #fff,0 3px #626a7e20,0 14px 24px #3e354627}
+.case-head .leaf:before,.case-head .leaf:after{height:84%}
+.case-head:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--x,70%) var(--y,20%),#ffffff82,transparent 50%)}
+.study{margin:28px 0;padding:clamp(14px,2.5vw,34px);background:white;border:1px solid #d8e4f9;border-radius:24px;box-shadow:0 14px 36px -28px #26478288}
+.study img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain}
+.study figcaption{display:flex;gap:20px;justify-content:space-between;align-items:center;border-top:1px solid #dbe3ef;padding-top:16px;margin-top:18px;color:#344967;font-size:16px;line-height:1.5}
+.study strong{white-space:nowrap;color:#1b54a1;font-weight:550}
+@media(prefers-reduced-motion:no-preference){
+:is(.tile,.case-head):is(:hover,:focus-visible,:active) .leaf:before{transform:translate(16%,2%)}
+:is(.tile,.case-head):is(:hover,:focus-visible,:active) .leaf:after{transform:translate(-14%,-2%)}
+.case-head:hover .leaf img,#resume .resume-preview:hover{translate:0 -6px}
+#skills .skill-groups>div:hover{translate:0 -4px}
+}
+@media(max-width:1100px){#skills .skill-groups>div{grid-template-columns:1fr;gap:12px}#skills .skill-groups p{padding:0;border:0}}
+@media(max-width:800px){
+#contact .contact-inner{grid-template-columns:1fr;gap:24px}
+#contact .contact-buttons{justify-content:start;text-align:left}
+.study figcaption{display:grid;gap:8px;font-size:14px}
+}
+@media(max-width:660px){
+.wide-intro{display:none}.small-intro{display:inline}
+#skills .skill-groups{grid-template-columns:1fr;gap:16px}
+#skills .skill-groups span{font-size:19px}
+}
+}
+.header #menu-toggle span{height:2px;background:#f4f8ff}
+.header nav.is-open a{color:#f6faff}
+.leaf img{border:1px solid #fff}
+@media(prefers-reduced-motion:no-preference){
+:is(.tile,.case-head) .leaf{background:radial-gradient(ellipse 32% 48% at var(--x,50%) 50%,#ffffff99,transparent)}
+:is(.tile,.case-head) .leaf:before{background:linear-gradient(140deg,#ffffffd4,#ffffff52)}
+}
+#hero-title em{font:italic 700 1.07em/.9 Georgia,"Times New Roman",serif;letter-spacing:-.085em;color:#174caa}

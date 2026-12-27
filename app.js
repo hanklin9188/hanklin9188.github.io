@@ -1,143 +1,4 @@
-"use strict";
-const translations = {
-  en: {
-    skip: "Skip to content",
-    navWork: "Projects",
-    navPapers: "Research",
-    navContact: "Contact",
-    role: "M.S. Electrical Engineering, NYCU · AI / ML Engineer",
-    heroDescription:
-      "I focus on LLM compression and inference optimization. In KVPareto, I work on reducing KV cache memory usage and increasing decoding throughput. During my master’s research, I proposed Flow-Aligned Distillation and collaborated with ITRI to apply compressed models to semiconductor question answering and evaluate low-precision inference.",
-    availability: "Available April 2027 · Taipei / Hsinchu / New Taipei / Remote",
-    workEyebrow: "SELECTED WORK",
-    workTitle: "Other projects",
-    filterAll: "All projects",
-    filterResearch: "Model research",
-    filterSystems: "AI systems",
-    allRepos: "Explore all repositories on GitHub",
-    papersEyebrow: "PROJECT RESEARCH",
-    papersTitle: "Research projects",
-    icmlStatus: "Submission manuscript",
-    icasspStatus: "Submitted",
-    fadPaperDescription:
-      "Connects FFN allocation, teacher-induced residual geometry, and private low-rank corrections as a capacity-constrained computational recovery problem, examined through conditional theory and cross-task experiments.",
-    fadResult:
-      "MMLU 5-shot vs. the strongest tested alternative objective<br>Llama-3.2-3B · K=19 · mean over three training seeds",
-    clrsPaperDescription:
-      "Uses directed full-model replacement costs to select cross-layer FFN sharing under a storage budget. Examines grouping, representative selection, recovery, and storage–accuracy trade-offs after low-bit quantization.",
-    clrsResult:
-      "Llama-3.1-8B · 25% structural target · INT8<br>56.53% less storage; seven-task macro accuracy within 0.51 pp of teacher",
-    readPaper: "Read PDF",
-    downloadPaper: "Download paper",
-    researchCode: "Research code",
-    backgroundTitle: "Education",
-    mastersSchool: "National Yang Ming Chiao Tung University",
-    mastersDegree: "M.S., Electrical Engineering",
-    mastersThesis:
-      "Thesis: Information-Theoretic Distillation and Compression via Flow Alignment",
-    bachelorsSchool: "National Yang Ming Chiao Tung University (formerly NCTU)",
-    bachelorsDegree: "B.S., Industrial Engineering and Management",
-    bachelorsDescription:
-      "Operations research, statistical data analysis, and linear algebra.",
-    skillsTitle: "Skills & tools",
-    skillsModels: "Models & training",
-    skillsInference: "Inference & evaluation",
-    skillsEngineering: "Systems & interfaces",
-    contactTitle: "Contact",
-    contactText:
-      "Available from April 2027 for AI / ML engineering, model optimization, and ML systems roles.",
-    caseStudy: "Project details",
-    skillsWorkflow: "Experiments & workflow",
-    navItri: "ITRI collaboration",
-    navResume: "Resume",
-    resumePdf: "Resume PDF",
-    viewResearch: "Research & papers",
-    researchContextTitle: "My papers & industry collaboration",
-    path1Title: "Choosing a sharing structure",
-    path1:
-      "Use full-model replacement costs to identify compatible FFNs and select representatives under a storage budget.",
-    path2Title: "Recovering after compression",
-    path2:
-      "Define distillation through teacher residual geometry, train shared FFNs and private low-rank corrections, and study what limited capacity can recover.",
-    path3Title: "Adapting to industrial QA",
-    path3:
-      "Adapt FAD-compressed models to semiconductor QA using bilingual training and five-fold English evaluation, then examine quantization and adaptive-exit trade-offs.",
-    itriResultsLink: "ITRI collaboration & results",
-    itriSectionTitle: "Compressed models for semiconductor QA",
-    benchmarkTitle: "Experimental results",
-    benchmarkSubtitle:
-      "Compare student and teacher at 3B / 8B under three precisions.",
-    downloadCsv: "Download all 24 configurations (CSV)",
-    modelScale: "Model scale",
-    inferenceMode: "Inference mode",
-    compareMetric: "Compare metric",
-    fixedMode: "Fixed depth",
-    adaptiveMode: "Adaptive exit",
-    accuracyOption: "Micro accuracy (%)",
-    p95Option: "Mean P95 latency (ms)",
-    tokensOption: "Processed tokens/s",
-    energyOption: "Tokens/J",
-    protocolTitle: "Protocol & scope",
-    protocol1:
-      "Bilingual training with group-safe five-fold splits. There are 1,628 English evaluation rows, of which 1,589 support multiple-choice scoring. Micro accuracy uses 1,589; strict accuracy uses all 1,628.",
-    protocol2:
-      "Checkpoints are selected by the lowest English validation response loss in each fold. These are five-fold validation/evaluation results, rather than a separately untouched test set.",
-    protocol3:
-      "NVIDIA H100. FP8 is native Hopper W8A8 E4M3; FP4 is bitsandbytes W4A16 with BF16 compute, not native FP4 arithmetic. Throughput measures processed tokens/s for multiple-choice scoring, not autoregressive generation. Each runtime run lasts 300 seconds.",
-    protocol4:
-      "Adaptive accuracy differences use same-request full-depth results. Legacy fixed-depth scoring uses a different batch size, so those accuracy values are not subtracted directly. None of the 12 adaptive settings improves mean P95 over its fixed-depth runtime.",
-    viewSourceTables: "Presentation tables (rounded)",
-    viewJson: "Original aggregate JSON",
-    historicalTitle:
-      "Earlier domain-adaptation experiments (June 2026, separate splits)",
-    historicalIntro:
-      "This batch evaluates 1,595 English questions. The full FAD student scores 71.16% (1,135 correct), versus 69.59% (1,110) for the LoRA teacher, with 5.77B and 8.03B parameters respectively. These results are separate from the July 1,589-question scored set.",
-    historicalMethod: "Method",
-    historicalSpeedup: "Mean speedup",
-    historicalNote:
-      "Sources: June curated analysis and June 30 presentation. Speedups are reported means and do not establish latency gains on the July dataset.",
-    resumeTitle: "Resume",
-    resumeFocus:
-      "LLM Compression · Knowledge Distillation<br>Domain Adaptation · Inference Evaluation",
-    resumePages: "English · 1 page",
-    openResume: "Read full resume",
-    downloadResume: "Download PDF",
-    itriSummaryContext: "Llama 3B · FAD K19 + FP8 · NVIDIA H100",
-    itriSummaryIntro:
-      "Completed semiconductor-domain fine-tuning and inference evaluation for compressed models. Structural compression alone reduces BF16 model state by 20.5%; adding FP8 further reduces model and GPU memory requirements.",
-    itriStateLabel: "Smaller model state",
-    itriStateDetail: "5.98 to 2.75 GiB<br>BF16 teacher to FAD + FP8 student",
-    itriQualityLabel: "Domain QA accuracy",
-    itriQualityDetail: "Teacher: 70.67%<br>0.76 percentage-point improvement",
-    itriVramLabel: "Less allocated VRAM",
-    itriVramDetail: "6.02 to 2.83 GiB<br>Same H100 evaluation environment",
-    itriComparisonTitle: "3B model comparison",
-    itriModelColumn: "Model",
-    itriAccuracyColumn: "Accuracy",
-    itriComparisonNote:
-      "Same H100 five-fold English evaluation; accuracy uses 1,589 questions. Reductions are relative to the BF16 teacher and combine structural compression with FP8. Allocated and peak VRAM are reported separately.",
-    itriContributionTitle: "My work",
-    itriContribution1: "Bilingual LoRA domain fine-tuning",
-    itriContribution2: "Grouped five-fold evaluation & error analysis",
-    itriContribution3: "H100 quantized inference & VRAM measurement",
-    itriDetailsToggle: "View all 24 configurations & evaluation protocol",
-  },
-  zh: {},
-};
-// Authored Traditional Chinese is the source; new components keep English copy alongside it.
-const zh = translations.zh;
-document.querySelectorAll("[data-en]").forEach((el, index) => {
-  const key = `design${index}`;
-  el.dataset.i18n = key;
-  translations.en[key] = el.dataset.en;
-});
-document.querySelectorAll("[data-i18n]").forEach((el) => {
-  zh[el.dataset.i18n] = el.innerHTML;
-});
-let lang = "zh";
-try {
-  if (localStorage.getItem("portfolio-language") === "en") lang = "en";
-} catch {}
+const lang="en";
 let currentFilter = "all";
 const projects = [
   {
@@ -148,10 +9,7 @@ const projects = [
     status: ["研究實作", "Research artifact"],
     repo: "Flow-Aligned-Distillation",
     tags: ["PyTorch", "Shared FFNs", "Low-rank Recovery"],
-    description: [
-      "用教師殘差幾何，引導壓縮後的模型恢復。研究結構、輸入與容量如何限制跨任務能力。",
-      "Teacher-induced residual geometry guides recovery after structural compression, examining how structure, inputs, and capacity shape cross-task capability.",
-    ],
+    description: ["用教師殘差幾何引導壓縮模型恢復能力。", "Recover compressed models using teacher residual geometry."],
     problem: [
       "當多個深度共享 FFN，有限的私有修正容量應該用來恢復哪些教師計算？",
       "When several depths share FFNs, which teacher computations should limited private correction capacity recover?",
@@ -183,10 +41,7 @@ const projects = [
     status: ["工程實作", "Engineering implementation"],
     repo: "EdgeFlow",
     tags: ["Python", "FastAPI", "vLLM / llama.cpp"],
-    description: [
-      "以工作負載為核心，串接本地 LLM 量測、G0–G8 驗證與部署策略。讓最佳化決策有據可查。",
-      "Workload-conditioned local LLM measurement, G0–G8 validation, and deployment policies make optimization decisions traceable.",
-    ],
+    description: ["量測本機 LLM 效能，依工作負載選擇部署策略。", "Benchmark local LLMs and select deployment policies by workload."],
     problem: [
       "不同工作負載與執行引擎下，如何避免僅憑單一 benchmark 就推薦部署配置？",
       "How can deployment choices account for workload and runtime differences instead of relying on a single benchmark?",
@@ -212,10 +67,7 @@ const projects = [
     status: ["ICASSP 2027 已投稿", "Submitted to ICASSP 2027"],
     repo: "Replacement-Guided-Cross-Layer-Sharing",
     tags: ["Llama 3B / 8B", "Functional Replacement", "INT8"],
-    description: [
-      "以全模型的方向性替換成本，選擇可共享的 FFN。把結構壓縮、能力恢復與儲存成本分開驗證。",
-      "Directed full-model replacement costs select compatible FFNs. Structural compression, recovery, and serialized storage are evaluated separately.",
-    ],
+    description: ["依替換成本選出可共享 FFN 的層。", "Select layers for FFN sharing by replacement cost."],
     problem: [
       "如何在儲存預算內，選出在不同深度仍能保留功能的共享 FFN，而不只比較權重距離？",
       "How can a storage budget select shared FFNs that retain function across depth, beyond weight-distance comparisons?",
@@ -247,10 +99,7 @@ const projects = [
     status: ["公開版本 v0.2.0", "Public release v0.2.0"],
     repo: "Desk-Code-Agent",
     tags: ["TypeScript", "Tauri", "Typed Events"],
-    description: [
-      "把儲存庫證據、Agent 活動與機器驗證放進同一個桌面工作台，讓狀態與能力邊界清楚可見。",
-      "A desktop workbench brings repository evidence, agent activity, and deterministic verification together with explicit capability boundaries.",
-    ],
+    description: ["在同一個工作台追蹤程式庫變更、Agent 活動與驗證結果。", "Track repository changes, agent activity and verification results in one workspace."],
     problem: [
       "開發者如何分辨真實儲存庫資訊、導覽 demo、模型活動與實際驗證結果？",
       "How can developers distinguish real repository facts, demo fixtures, model activity, and machine verification?",
@@ -276,10 +125,7 @@ const projects = [
     status: ["可測試的研究實作", "Testable research implementation"],
     repo: "Llama-3B-Double-StateFT",
     tags: ["PyTorch", "Llama 3.2", "Adaptive Rank"],
-    description: [
-      "以凍結模型旁的雙低秩殘差控制，探索如何將固定秩預算分配到不同深度。",
-      "Dual low-rank residual controls alongside a frozen model explore adaptive allocation of a fixed rank budget across depth.",
-    ],
+    description: ["在凍結模型的不同深度分配低秩修正預算。", "Allocate a fixed rank budget across a frozen model’s layers."],
     problem: [
       "固定的參數高效容量預算，是否能隨表徵與最佳化訊號，分配到更需要容量的層？",
       "Can a fixed parameter-efficient capacity budget follow representation and optimization signals across model depth?",
@@ -305,10 +151,7 @@ const projects = [
     status: ["工程預覽", "Engineering preview"],
     repo: "Signal-Desk-Agent",
     tags: ["Python", "WinUI 3", "Local Inference"],
-    description: [
-      "整合 Gmail 與 Windows 可見通知預覽，透過來源證據與注意力規則，整理可解釋、可行動的收件匣。",
-      "Combines Gmail and Windows-visible notification previews into an explainable inbox with source evidence and explicit attention policies.",
-    ],
+    description: ["整合 Gmail 與 Windows 通知，依優先順序整理待辦。", "Prioritize tasks from Gmail and Windows notifications."],
     problem: [
       "如何在本地整合多個訊息來源，整理需要回應的事項，同時保留不完整資訊與使用者控制？",
       "How can a local inbox surface actionable items across sources while preserving incomplete context and user control?",
@@ -397,7 +240,7 @@ function renderProjects() {
   document.getElementById("project-grid").innerHTML = displayedProjects
     .map(
       (p) =>
-        `<article class="project" data-category="${p.category}"${currentFilter !== "all" && currentFilter !== p.category ? " hidden" : ""}>${visual(p)}<div class="project-body"><div class="project-category"><span>${textOf(p.type)}</span><span>${textOf(p.status)}</span></div><h3>${p.title}</h3><p>${textOf(p.description)}</p><div class="tags">${p.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div><div class="project-links"><button class="detail-button" data-project="${p.id}" aria-label="${t("查看專案詳情：", "Project details: ")}${p.title}">${t("專案詳情", "Project details")}</button><a class="repo-link" href="https://github.com/hanklin9188/${p.repo}" target="_blank" rel="noopener noreferrer">GitHub ${codeIcon}</a></div></div></article>`,
+        `<button type="button" class="mini-project" data-category="${p.category}" data-project="${p.id}" ${currentFilter !== "all" && currentFilter !== p.category ? "hidden" : ""}><span aria-hidden="true">${['◈','⌘','▥','✉'][displayedProjects.indexOf(p)]}</span>${p.title} <small>↗</small></button>`,
     )
     .join("");
   updateCount();
@@ -450,7 +293,7 @@ document.querySelectorAll("[data-filter]").forEach((button) =>
       b.setAttribute("aria-pressed", String(active));
     });
     document
-      .querySelectorAll(".project")
+      .querySelectorAll(".mini-project")
       .forEach(
         (p) =>
           (p.hidden =
@@ -460,31 +303,4 @@ document.querySelectorAll("[data-filter]").forEach((button) =>
     document.dispatchEvent(new CustomEvent("portfolio:filter"));
   }),
 );
-function applyLanguage() {
-  document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const value = translations[lang][el.dataset.i18n];
-    if (value !== undefined) el.innerHTML = value;
-  });
-  const button = document.getElementById("language");
-  button.textContent = lang === "zh" ? "EN" : "中文";
-  button.setAttribute(
-    "aria-label",
-    lang === "zh" ? "EN — Switch to English" : "中文 — 切換至繁體中文",
-  );
-  document.title =
-    lang === "zh"
-      ? "Yen-Han Lin — AI / ML 工程與研究"
-      : "Yen-Han Lin — AI / ML Engineering";
-  renderProjects();
-  if (dialog.open) dialog.close();
-  document.dispatchEvent(new CustomEvent("portfolio:language"));
-}
-document.getElementById("language").addEventListener("click", () => {
-  lang = lang === "zh" ? "en" : "zh";
-  try {
-    localStorage.setItem("portfolio-language", lang);
-  } catch {}
-  applyLanguage();
-});
-applyLanguage();
+renderProjects();

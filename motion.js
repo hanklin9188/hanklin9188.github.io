@@ -311,37 +311,6 @@
         ),
       ),
   );
-  const heroSequence = [
-    ".hero-role",
-    ".hero-focus-label",
-    "#hero-title",
-    ".hero-description",
-    ".motto",
-    ".hero-buttons",
-    ".profile-links",
-    ".availability",
-  ];
-  heroSequence.forEach((selector, index) =>
-    playMotion(
-      document.querySelector(selector),
-      [
-        {
-          transform: `translateY(${index === 2 ? 12 : 7}px)`,
-          opacity: index === 2 ? 1 : 0.9,
-        },
-        { transform: "translateY(0)", opacity: 1 },
-      ],
-      { duration: index === 2 ? 900 : 700, delay: Math.min(index * 45, 240) },
-    ),
-  );
-  playMotion(
-    art,
-    [
-      { transform: "translateY(14px) scale(.99)", opacity: 0.9 },
-      { transform: "translateY(0) scale(1)", opacity: 1 },
-    ],
-    { duration: 1100, delay: 90 },
-  );
   function updateProgress() {
     scrollFrame = 0;
     progress.style.transform = `scaleX(${pageLength > 0 ? Math.min(1, scrollY / pageLength) : 0})`;

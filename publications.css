@@ -22,7 +22,7 @@
   border: 1px solid var(--line-highlight);
   border-radius: 12px;
   padding: clamp(16px, 2vw, 28px);
-  background: linear-gradient(145deg, #1d2533, #11151e);
+  background: linear-gradient(145deg, #dce1e9, #eff3f8);
   transform-origin: center;
   transition:
     transform 500ms var(--ease),
@@ -230,7 +230,7 @@
   }
   .paper-preview {
     padding: 4px;
-    background: #eee;
+    background: #0a214e;
     box-shadow: none;
   }
   .paper h3 {
