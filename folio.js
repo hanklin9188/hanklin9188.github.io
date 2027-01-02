@@ -47,7 +47,7 @@ const industry=['itri','Semiconductor QA','ITRI research collaboration',
 const art=id=>{
  if(id==='manivision')return '<div class="vision-art" aria-hidden="true"><div class="token-map">'+Array.from({length:36},(_,i)=>'<i class="'+([8,9,14,20,21,27].includes(i)?'selected':'')+'"></i>').join('')+'</div></div>'
  if(id==='itri')return '<div class="silicon" aria-hidden="true"><div class="chip"><i></i></div></div>'
- if(id==='fad'||id==='sharing')return `<div class="leaf"><img loading="lazy" decoding="async" width="551" height="713" alt="" src="papers/${id==='fad'?'fad':'clrs'}-preview.webp"></div>`
+ if(id==='fad'||id==='sharing')return `<div class="leaf"><span class="page-glow" aria-hidden="true"><i></i></span><img loading="lazy" decoding="async" width="551" height="713" alt="" src="papers/${id==='fad'?'fad':'clrs'}-preview.webp"></div>`
  if(id==='kvpareto')return '<div class="stack" aria-hidden="true"><i></i><i></i><i></i><em></em><em></em></div>'
  return `<div class="sculpt" aria-hidden="true"><div class="object">${Array.from({length:id==='kvquota'?16:id==='urtc'?5:4},(_,i)=>`<i style="--n:${i}"></i>`).join('')}</div></div>`
 }
@@ -107,7 +107,7 @@ const github=source?.url || $('#'+id+' .paper-links a[href^="https://github.com/
 const pdf=$('#'+id+' .paper-links a[href$=".pdf"]')?.href
 const external=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
 block.innerHTML=`<div class="case-links"><a class="return" href="./#card-${id}">← All work</a><div>${pdf?external(pdf,'PDF'):''}${external(github,'GitHub')}</div></div>
- <div class="case-head ${id}"><span class="case-light" aria-hidden="true"></span><div><small>${tag}</small><h1>${id==='sharing'?'CLRS':name}</h1>${id==='fad'?'':`<p class="expanded-name">${info.full}</p>`}
+ <div class="case-head ${id}"><span class="case-light" aria-hidden="true"><i></i></span><div><small>${tag}</small><h1>${id==='sharing'?'CLRS':name}</h1>${id==='fad'?'':`<p class="expanded-name">${info.full}</p>`}
  <a class="result-link" href="#results">See results ↓</a></div>${art(id)}</div>
  <div class="insights"><div><h2>Innovation</h2><p>${bi(...idea)}</p></div><div><h2>Impact</h2><p>${bi(...value)}</p></div></div>
  <div id="results">${heading('Benchmarks','Experimental results')}</div>

@@ -44,6 +44,9 @@ def generate_pages(root, cases, check):
         html = re.sub(r'<script type="application/ld\+json">.*?</script>',
                       '<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>',html)
         # Include the full experiment and PDF markup only on its own page.
+        if key in ('fad', 'sharing'):
+            paper = 'fad' if key == 'fad' else 'clrs'
+            html = html.replace('</head>', f'  <link rel="preload" as="image" href="papers/{paper}-preview.webp">\n</head>')
         article = root / 'cases' / (key + '.html')
         body = f'<noscript><h1>{escape(title)}</h1><p>{escape(desc)}</p></noscript>'
         if article.exists():

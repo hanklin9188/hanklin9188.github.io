@@ -51,7 +51,7 @@ const industry=['itri','Semiconductor QA','ITRI research collaboration',
 const art=id=>{
  if(id==='manivision')return '<div class="vision-art" aria-hidden="true"><div class="token-map">'+Array.from({length:36},(_,i)=>'<i class="'+([8,9,14,20,21,27].includes(i)?'selected':'')+'"></i>').join('')+'</div></div>'
  if(id==='itri')return '<div class="silicon" aria-hidden="true"><div class="chip"><i></i></div></div>'
- if(id==='fad'||id==='sharing')return `<div class="leaf"><img loading="lazy" decoding="async" width="551" height="713" alt="" src="papers/${id==='fad'?'fad':'clrs'}-preview.webp"></div>`
+ if(id==='fad'||id==='sharing')return `<div class="leaf"><span class="page-glow" aria-hidden="true"><i></i></span><img loading="lazy" decoding="async" width="551" height="713" alt="" src="papers/${id==='fad'?'fad':'clrs'}-preview.webp"></div>`
  if(id==='kvpareto')return '<div class="stack" aria-hidden="true"><i></i><i></i><i></i><em></em><em></em></div>'
  return `<div class="sculpt" aria-hidden="true"><div class="object">${Array.from({length:id==='kvquota'?16:id==='urtc'?5:4},(_,i)=>`<i style="--n:${i}"></i>`).join('')}</div></div>`
 }
@@ -111,7 +111,7 @@ const github=source?.url || $('#'+id+' .paper-links a[href^="https://github.com/
 const pdf=$('#'+id+' .paper-links a[href$=".pdf"]')?.href
 const external=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
 block.innerHTML=`<div class="case-links"><a class="return" href="./#card-${id}">← All work</a><div>${pdf?external(pdf,'PDF'):''}${external(github,'GitHub')}</div></div>
- <div class="case-head ${id}"><span class="case-light" aria-hidden="true"></span><div><small>${tag}</small><h1>${id==='sharing'?'CLRS':name}</h1>${id==='fad'?'':`<p class="expanded-name">${info.full}</p>`}
+ <div class="case-head ${id}"><span class="case-light" aria-hidden="true"><i></i></span><div><small>${tag}</small><h1>${id==='sharing'?'CLRS':name}</h1>${id==='fad'?'':`<p class="expanded-name">${info.full}</p>`}
  <a class="result-link" href="#results">See results ↓</a></div>${art(id)}</div>
  <div class="insights"><div><h2>Innovation</h2><p>${bi(...idea)}</p></div><div><h2>Impact</h2><p>${bi(...value)}</p></div></div>
  <div id="results">${heading('Benchmarks','Experimental results')}</div>
@@ -745,14 +745,20 @@ renderProjects();
       }
       if (sleeping.has(target)) continue;
       const loops = [];
+      sleeping.set(target, loops);
       for (const animation of target.getAnimations({ subtree: true })) {
         if (animation.timeline !== document.timeline ||
-            animation.startTime == null || animation.playState !== "running" ||
             !["float", "glow", "signatureLight"].includes(animation.animationName)) continue;
-        loops.push([animation, animation.startTime]);
-        animation.pause();
+        const suspend = () => {
+          if (sleeping.get(target) !== loops || animation.startTime == null ||
+              animation.playState !== "running") return;
+          loops.push([animation, animation.startTime]);
+          animation.pause();
+        };
+        // A deep link can start below the hero before the first animation tick.
+        if (animation.pending) animation.ready.then(suspend, () => {});
+        else suspend();
       }
-      if (loops.length) sleeping.set(target, loops);
     }
   }, { rootMargin: "240px 0px" });
   function syncLoops() {
@@ -877,49 +883,79 @@ renderProjects();
 ;{
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const surfaces = '.tile,#background,.resume-layout,.skill-groups>div,.case-head,.paper-preview';
-  let frame = 0, active, target, light, spot, art, depth, clientX, clientY;
+  const surfaces = '.tile,#background,.resume-layout,.skill-groups>div,.case-head';
+  // The light textures stay fixed. Move the layer instead of repainting a
+  // gradient and its children whenever a pointer coordinate changes.
+  for (const panel of document.querySelectorAll('#background,.resume-layout,.skill-groups>div')) {
+    panel.insertAdjacentHTML('beforeend','<i class="panel-light" aria-hidden="true"><i></i></i>');
+  }
+  let frame = 0, active, target, bounds, clientX, clientY, lastTime;
+  let art, depth, spot, glow, lamp, caseLight, tiltX, tiltY, previousX, previousY;
   function clear() {
     if (!active) return;
-    // Keep the last light position until its opacity has finished fading.
-    if (!spot) {
-      light.removeProperty('--x');
-      light.removeProperty('--y');
+    // Keep the card light still until the fade-out finishes.
+    if (lamp) {
+      active.classList.remove('lighting');
+      lamp.style.removeProperty('transform');
     }
+    if (caseLight) {
+      caseLight.parentElement.classList.remove('tracking');
+      caseLight.style.removeProperty('transform');
+    }
+    if (glow) glow.style.removeProperty('transform');
     if (art) {
+      art.classList.remove('tracking');
       art.style.removeProperty('transform');
-      art.style.removeProperty('--x');
     }
-    active = light = spot = art = null;
+    active = bounds = null;
   }
-  function paint() {
+  function attach(el) {
+    active = el;
+    art = el.querySelector('.stack,.sculpt,.leaf,.vision-art,.silicon');
+    depth = art?.matches('.vision-art,.silicon') ? 960 : 900;
+    spot = el.querySelector('.spot');
+    glow = el.querySelector('.page-glow i');
+    lamp = el.querySelector('.panel-light i');
+    if (lamp) el.classList.add('lighting');
+    caseLight = el.querySelector('.case-light i');
+    caseLight?.parentElement.classList.add('tracking');
+    previousX = previousY = null;
+    tiltX = tiltY = .5;
+    lastTime = 0;
+    art?.classList.add('tracking');
+  }
+  function paint(time) {
     frame = 0;
-    const rect = target?.getBoundingClientRect();
-    if (active !== target) clear();
+    const changed = target !== active;
+    // Read once, before changing classes. Keep a stable reference box during zoom.
+    const rect = !changed && bounds || target?.getBoundingClientRect();
+    if (changed) clear();
     if (!rect?.width || !rect.height) return;
-    // Keep pointer variables local to the light and artwork, not the full card.
-    if (!active) {
-      active = target;
-      spot = active.querySelector('.pointer-light .spot');
-      light = (active.querySelector('.case-light') || active).style;
-      art = active.querySelector('.stack,.sculpt,.leaf,.vision-art,.silicon');
-      depth = art?.matches('.vision-art,.silicon') ? 960 : 900;
+    if (changed) attach(target);
+    bounds = rect;
+    const x = Math.max(0,Math.min(1,(clientX-rect.left)/rect.width));
+    const y = Math.max(0,Math.min(1,(clientY-rect.top)/rect.height));
+    if (x !== previousX || y !== previousY) {
+      if (spot) spot.style.transform = `translate3d(${(x-.5)*rect.width}px,${(y-.25)*rect.height}px,0)`;
+      if (glow) glow.style.transform = `translateX(${(x-.5)*100}%)`;
+      if (lamp) lamp.style.transform = `translate(${(x-.22)*100}%,${y*100/2.7}%)`;
+      if (caseLight) {
+        const size = Math.hypot(Math.max(x,1-x)*rect.width,Math.max(y,1-y)*rect.height);
+        caseLight.style.transform = `translate(${(x-.7)*rect.width}px,${(y-.2)*rect.height}px) scale(${size/800})`;
+      }
+      previousX = x;
+      previousY = y;
     }
-    const x = (clientX - rect.left) / rect.width;
-    const y = (clientY - rect.top) / rect.height;
-    if (spot) {
-      const dx = (x - .5) * rect.width;
-      const dy = (y - .25) * rect.height;
-      spot.style.transform = `translate3d(${dx}px,${dy}px,0)`;
-    } else {
-      light.setProperty('--x', x * 100 + '%');
-      light.setProperty('--y', y * 100 + '%');
-    }
-    if (art) {
-      // Avoid inheriting two custom properties through all 36 token cells.
-      art.style.transform = `perspective(${depth}px) rotateX(${(.5-y)*13}deg) rotateY(${(x-.5)*16}deg)`;
-      if (art.classList.contains('leaf')) art.style.setProperty('--x', x * 100 + '%');
-    }
+    if (!art) return;
+    // A continuous time-based response, not a new CSS transition per input.
+    const dt = lastTime ? Math.min(48,time-lastTime) : 12;
+    lastTime = time;
+    const follow = 1 - Math.exp(-dt/34);
+    tiltX += (x-tiltX)*follow;
+    tiltY += (y-tiltY)*follow;
+    art.style.transform = `perspective(${depth}px) rotateX(${(.5-tiltY)*13}deg) rotateY(${(tiltX-.5)*16}deg)`;
+    if (Math.abs(x-tiltX)+Math.abs(y-tiltY) > .001) frame = requestAnimationFrame(paint);
+    else lastTime = 0;
   }
   function reset() {
     cancelAnimationFrame(frame);
@@ -927,6 +963,11 @@ renderProjects();
     target = null;
     clear();
   }
+  function invalidate() { bounds = null; }
+  window.addEventListener('resize', invalidate, {passive:true});
+  window.addEventListener('scroll', invalidate, {passive:true});
+  window.addEventListener('pagehide', reset);
+  window.addEventListener('blur', reset);
   // Touch browsers may defer :active until release. Ignore quick scroll starts
   // and let native panning cancel a hold without waiting for a click.
   let pressed, pressTimer;
@@ -943,7 +984,7 @@ renderProjects();
     const card = e.target.closest('.tile,.mini-project');
     if (!card) return;
     pressed = {card, id:e.pointerId};
-    pressTimer = setTimeout(() => card.classList.add('pressed'), 55);
+    pressTimer = setTimeout(() => card.classList.add('pressed'), 38);
   }, {passive:true});
   for (const type of ['pointerup','pointercancel','pagehide','blur'])
     window.addEventListener(type, release, {passive:true});
@@ -1037,6 +1078,63 @@ renderProjects();
   }, {threshold:.12});
   root.querySelectorAll('.tile,.stats,.plot,.resume-layout,.case-head').forEach(el=>reveal.observe(el));
 
+  // Warm just the destination document on intent. Avoid speculative image
+  // downloads, external links, and prefetching all cards on a touch scroll.
+  const net = navigator.connection;
+  if (!net?.saveData && !/2g$/.test(net?.effectiveType) && /^https?:$/.test(location.protocol)) {
+    const warmed = new Set();
+    for (const link of root.querySelectorAll('.tile,.case-page .return,.highlights a')) {
+      let timer;
+      const cancel = () => clearTimeout(timer);
+      const warm = () => {
+        cancel();
+        const url = new URL(link.href);
+        url.hash = '';
+        if (url.origin !== location.origin || warmed.has(url.href)) return;
+        warmed.add(url.href);
+        const hint = document.createElement('link');
+        hint.rel = 'prefetch';
+        hint.href = url.href;
+        document.head.append(hint);
+      };
+      link.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse') timer = setTimeout(warm, 85);
+      }, {passive:true});
+      link.addEventListener('pointerleave', cancel, {passive:true});
+      link.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'touch') timer = setTimeout(warm, 55);
+        else warm();
+      }, {passive:true});
+      link.addEventListener('pointercancel', cancel, {passive:true});
+      link.addEventListener('focus', () => {
+        if (link.matches(':focus-visible')) warm();
+      });
+    }
+  }
+
+  // Native shared-element groups normally resize their layout boxes each frame.
+  // Keep the destination box fixed and put the starting size into its matrix.
+  // Browsers that don't expose the group keyframes keep the native transition.
+  function compositeZoom() {
+    if (!window.DOMMatrix || !document.getAnimations) return;
+    for (const {effect} of document.getAnimations()) {
+      if (!['::view-transition-group(project-surface)',
+            '::view-transition-group(project-object)'].includes(effect?.pseudoElement)) continue;
+      if (!effect.getKeyframes || !effect.setKeyframes) continue;
+      const frames = effect.getKeyframes();
+      if (frames.length !== 2) continue;
+      const [from, to] = frames;
+      const sx = parseFloat(from.width) / parseFloat(to.width);
+      const sy = parseFloat(from.height) / parseFloat(to.height);
+      if (!(sx > 0 && sy > 0 && Number.isFinite(sx + sy))) continue;
+      const start = new DOMMatrix(from.transform === 'none' ? undefined : from.transform);
+      effect.setKeyframes([
+        {transform:start.scale(sx,sy).toString(), easing:from.easing},
+        {transform:to.transform}
+      ]);
+    }
+  }
+
   // Give only the selected surface and its artwork a shared name during navigation.
   function share(event, address) {
     const transition=event.viewTransition;
@@ -1049,6 +1147,11 @@ renderProjects();
     const rect=panel.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top >= innerHeight) return;
     const art=panel.querySelector('.sculpt,.leaf,.stack,.vision-art,.silicon');
+    if (event.type === 'pagereveal') {
+      transition.ready.then(compositeZoom).catch(() => {
+        // A second navigation can cancel the snapshot before it is ready.
+      });
+    }
     panel.style.viewTransitionName='project-surface';
     art.style.viewTransitionName='project-object';
     transition.finished.finally(()=>{

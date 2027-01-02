@@ -68,6 +68,63 @@
   }, {threshold:.12});
   root.querySelectorAll('.tile,.stats,.plot,.resume-layout,.case-head').forEach(el=>reveal.observe(el));
 
+  // Warm just the destination document on intent. Avoid speculative image
+  // downloads, external links, and prefetching all cards on a touch scroll.
+  const net = navigator.connection;
+  if (!net?.saveData && !/2g$/.test(net?.effectiveType) && /^https?:$/.test(location.protocol)) {
+    const warmed = new Set();
+    for (const link of root.querySelectorAll('.tile,.case-page .return,.highlights a')) {
+      let timer;
+      const cancel = () => clearTimeout(timer);
+      const warm = () => {
+        cancel();
+        const url = new URL(link.href);
+        url.hash = '';
+        if (url.origin !== location.origin || warmed.has(url.href)) return;
+        warmed.add(url.href);
+        const hint = document.createElement('link');
+        hint.rel = 'prefetch';
+        hint.href = url.href;
+        document.head.append(hint);
+      };
+      link.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse') timer = setTimeout(warm, 85);
+      }, {passive:true});
+      link.addEventListener('pointerleave', cancel, {passive:true});
+      link.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'touch') timer = setTimeout(warm, 55);
+        else warm();
+      }, {passive:true});
+      link.addEventListener('pointercancel', cancel, {passive:true});
+      link.addEventListener('focus', () => {
+        if (link.matches(':focus-visible')) warm();
+      });
+    }
+  }
+
+  // Native shared-element groups normally resize their layout boxes each frame.
+  // Keep the destination box fixed and put the starting size into its matrix.
+  // Browsers that don't expose the group keyframes keep the native transition.
+  function compositeZoom() {
+    if (!window.DOMMatrix || !document.getAnimations) return;
+    for (const {effect} of document.getAnimations()) {
+      if (!['::view-transition-group(project-surface)',
+            '::view-transition-group(project-object)'].includes(effect?.pseudoElement)) continue;
+      if (!effect.getKeyframes || !effect.setKeyframes) continue;
+      const frames = effect.getKeyframes();
+      if (frames.length !== 2) continue;
+      const [from, to] = frames;
+      const sx = parseFloat(from.width) / parseFloat(to.width);
+      const sy = parseFloat(from.height) / parseFloat(to.height);
+      if (!(sx > 0 && sy > 0 && Number.isFinite(sx + sy))) continue;
+      const start = new DOMMatrix(from.transform === 'none' ? undefined : from.transform);
+      effect.setKeyframes([
+        {transform:start.scale(sx,sy).toString(), easing:from.easing},
+        {transform:to.transform}
+      ]);
+    }
+  }
+
   // Give only the selected surface and its artwork a shared name during navigation.
   function share(event, address) {
     const transition=event.viewTransition;
@@ -80,6 +137,11 @@
     const rect=panel.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top >= innerHeight) return;
     const art=panel.querySelector('.sculpt,.leaf,.stack,.vision-art,.silicon');
+    if (event.type === 'pagereveal') {
+      transition.ready.then(compositeZoom).catch(() => {
+        // A second navigation can cancel the snapshot before it is ready.
+      });
+    }
     panel.style.viewTransitionName='project-surface';
     art.style.viewTransitionName='project-object';
     transition.finished.finally(()=>{

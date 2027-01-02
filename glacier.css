@@ -118,7 +118,7 @@ body:before{animation:none}
 #model-art .flow-grid{stroke:#7594c6;opacity:.35}
 @media(pointer:coarse) and (prefers-reduced-motion:no-preference){
 .tile:active,.project:active,.button:active,.filter:active{scale:.98}
-.cache:active i:first-child{top:76%}.cache:active i:nth-child(3){top:24%}
+.cache:active i:first-child{transform:translateY(6%)}.cache:active i:nth-child(3){transform:translateY(-6%)}
 }
 @media screen{
 body:before{inset:0;background:linear-gradient(135deg,#e2edff,#f7faff 45%,#edf3ff)}

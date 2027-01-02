@@ -283,14 +283,20 @@
       }
       if (sleeping.has(target)) continue;
       const loops = [];
+      sleeping.set(target, loops);
       for (const animation of target.getAnimations({ subtree: true })) {
         if (animation.timeline !== document.timeline ||
-            animation.startTime == null || animation.playState !== "running" ||
             !["float", "glow", "signatureLight"].includes(animation.animationName)) continue;
-        loops.push([animation, animation.startTime]);
-        animation.pause();
+        const suspend = () => {
+          if (sleeping.get(target) !== loops || animation.startTime == null ||
+              animation.playState !== "running") return;
+          loops.push([animation, animation.startTime]);
+          animation.pause();
+        };
+        // A deep link can start below the hero before the first animation tick.
+        if (animation.pending) animation.ready.then(suspend, () => {});
+        else suspend();
       }
-      if (loops.length) sleeping.set(target, loops);
     }
   }, { rootMargin: "240px 0px" });
   function syncLoops() {
