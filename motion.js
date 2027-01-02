@@ -284,6 +284,50 @@
       });
   }
   observeMotion();
+  // Keep a generous buffer ahead of the user. Restore the document start time
+  // so offscreen loops return at the exact phase they would have reached.
+  const phone = matchMedia("(max-width: 800px)");
+  const sleeping = new Map();
+  function wake(element) {
+    const loops = sleeping.get(element);
+    if (!loops) return;
+    for (const [animation, startTime] of loops) {
+      if (animation.playState === "paused") animation.startTime = startTime;
+    }
+    sleeping.delete(element);
+  }
+  const loopObserver = new IntersectionObserver(entries => {
+    if (!phone.matches || reducedMotion.matches) return;
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) {
+        wake(target);
+        continue;
+      }
+      if (sleeping.has(target)) continue;
+      const loops = [];
+      for (const animation of target.getAnimations({ subtree: true })) {
+        if (animation.timeline !== document.timeline ||
+            animation.startTime == null || animation.playState !== "running" ||
+            !["float", "glow"].includes(animation.animationName)) continue;
+        loops.push([animation, animation.startTime]);
+        animation.pause();
+      }
+      if (loops.length) sleeping.set(target, loops);
+    }
+  }, { rootMargin: "100% 0px" });
+  function syncLoops() {
+    loopObserver.disconnect();
+    sleeping.forEach((_, target) => wake(target));
+    if (!phone.matches || reducedMotion.matches || !Element.prototype.getAnimations) return;
+    const scope = detailMode ? document.querySelector(".case-page") : document;
+    scope.querySelectorAll("#hero-title, .stack, .section-heading .eyebrow")
+      .forEach(target => loopObserver.observe(target));
+  }
+  phone.addEventListener("change", syncLoops);
+  reducedMotion.addEventListener("change", syncLoops);
+  // Wait for CSS animation start times before the initial visibility check.
+  requestAnimationFrame(() => requestAnimationFrame(syncLoops));
+
   // Native scroll timelines avoid a main-thread style write on every scroll frame.
   const nativeProgress = typeof ScrollTimeline === "function";
   if (nativeProgress) {
@@ -316,6 +360,7 @@
     observed.disconnect();
     homeObserver.disconnect();
     headingObserver.disconnect();
+    loopObserver.disconnect();
     progressResize?.disconnect();
   });
   addEventListener("pageshow", (event) => {
@@ -327,6 +372,7 @@
       const section = document.getElementById(link.hash.slice(1));
       if (section) observed.observe(section);
     });
+    syncLoops();
     progressResize?.observe(document.documentElement);
     updateMotion();
   });
