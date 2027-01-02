@@ -101,7 +101,8 @@
 \entry{National Yang Ming Chiao Tung University (NYCU)}{Hsinchu, Taiwan}
       {B.S. in Industrial Engineering and Management}{Sep 2020 - Jun 2024}
 
-\resumesection{LLM Inference Systems}
+\resumesection{LLM and Vision-Language Inference Systems}
+\fontsize{11.4}{13.6}\selectfont
 \project{KVPareto: Pareto Optimization for Key-Value Cache Compression}{}{\href{https://github.com/hanklin9188/KVPareto}{[GitHub]}}
 \keywords{Research project \enspace$\vert$\enspace GPU Kernel Optimization and Inference Scheduling}
 \begin{resumeitems}
@@ -109,28 +110,36 @@
   \item Interleaved prefill and decode (batch 12), cutting the \textbf{maximum inter-token gap by 96.98\%} (7,061 to 214 ms) versus KVPareto-QC Offline at a 6.26\% throughput cost.
 \end{resumeitems}
 
-\vspace{13pt}
+\vspace{8pt}
 \project{URTC: Unified Recoverability-Guided Transformer Compression}{}{\href{https://github.com/hanklin9188/URTC}{[GitHub]}}
 \keywords{Research project \enspace$\vert$\enspace Mixed-Precision Inference and Hardware-Aware Optimization}
 \begin{resumeitems}
 \item Extended KV optimization to attention, MLPs and the output head. Selected separate prefill and decode precisions per batch under quality and memory constraints.
-\item Increased end-to-end throughput by \textbf{37.8\%, 26.6\% and 25.3\%} at batches 1, 4 and 8 over BF16 CUDA Graph on Llama 3.2-3B. All three configurations passed the test quality gates.
+\item Increased end-to-end throughput by \textbf{37.8\%, 26.6\% and 25.3\%} at batches 1, 4 and 8 over BF16 CUDA Graph on Llama 3.2-3B. At batch 8, P95 time to first token fell \textbf{23.9\%} (4.69 to 3.57 s).
 \end{resumeitems}
-\vspace{13pt}
+\vspace{8pt}
 \project{KVQuota: Key-Value Cache Quotas for Attention-Aware Decoding}{}{\href{https://github.com/hanklin9188/KVQuota}{[GitHub]}}
 \keywords{Research project \enspace$\vert$\enspace Attention-Based KV Cache Selection}
 \begin{resumeitems}
 \item Preserved full causal prefill and selected 2,016 of 8,064 positions per KV head by comparing candidate attention outputs against the full context.
 \item Reduced KV allocation by \textbf{73.0\%} and improved decode throughput by \textbf{72.3\%} versus full-cache Triton. End-to-end throughput rose 11.9\% at batch 8 with 128 output tokens.
 \end{resumeitems}
-\vspace{13pt}
+\vspace{8pt}
 \project{SpanFuse: Text Span Fusion for Context Compression}{}{\href{https://github.com/hanklin9188/SpanFuse}{[GitHub]}}
 \keywords{Research project \enspace$\vert$\enspace Long-Context Retrieval and Compression}
 \begin{resumeitems}
 \item Combined 64 learned summaries with 960 query-relevant original tokens, reducing 8,192 document positions to 1,024 while preserving verbatim evidence.
 \item Achieved \textbf{2.48$\times$ end-to-end throughput} and \textbf{86.6\% lower time to first token} versus full input on four independent documents with 128 output tokens each.
 \end{resumeitems}
+\vspace{8pt}
+\project{ManiVision: Manifold-Guided Vision Token Selection}{}{\href{https://github.com/hanklin9188/ManiVision}{[GitHub]}}
+\keywords{Research project \enspace$\vert$\enspace Question-Conditioned Visual Token Compression}
+\begin{resumeitems}
+\item Trained a question-aware selector for frozen Qwen2.5-VL-3B. At 72 of 576 visual tokens, V3 improved held-out accuracy by \textbf{11.46 percentage points} over V2 (57 vs. 46 correct out of 96).
+\item Reduced visual tokens by \textbf{87.5\%} and increased warm throughput by \textbf{15.1\%} over the full reader (49.87 to 57.40 tokens/s) on an RTX 4080 SUPER.
+\end{resumeitems}
 \newpage
+\fontsize{12}{15.6}\selectfont
 {\large\bfseries Yen-Han Lin}\hfill AI / ML Engineering \quad 02 / 02\par
 \vspace{17pt}
 \resumesection{Research and Industry Collaboration}

@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hanklin9188.github.io/</loc></url>
+  <url><loc>https://hanklin9188.github.io/?project=kvpareto</loc></url>
+  <url><loc>https://hanklin9188.github.io/?project=urtc</loc></url>
+  <url><loc>https://hanklin9188.github.io/?project=kvquota</loc></url>
+  <url><loc>https://hanklin9188.github.io/?project=spanfuse</loc></url>
+  <url><loc>https://hanklin9188.github.io/?project=manivision</loc></url>
+  <url><loc>https://hanklin9188.github.io/?project=fad</loc></url>
+  <url><loc>https://hanklin9188.github.io/?project=sharing</loc></url>
+  <url><loc>https://hanklin9188.github.io/?project=itri</loc></url>
 </urlset>
