@@ -1,6 +1,15 @@
 (()=>{
 const $=s=>document.querySelector(s)
 const bi=(_,en)=>en
+const fullNames = {
+  "kvpareto": "Pareto Optimization for Key-Value Cache Compression",
+  "urtc": "Unified Recoverability-Guided Transformer Compression",
+  "kvquota": "Key-Value Cache Quotas for Attention-Aware Decoding",
+  "spanfuse": "Text Span Fusion for Context Compression",
+  "fad": "Flow-Aligned Distillation",
+  "sharing": "Cross-Layer Replacement Sharing for Model Compression",
+  "itri": "Semiconductor Question Answering with the Industrial Technology Research Institute"
+}
 const items=[
 ['kvpareto','KVPareto','Inference optimization',['−49.54%|KV capacity','+32.50%|Decode rate','−96.98%|Max stall'],
 ['以 MILP 選擇每層 KV 精度，用 Triton 直接讀取壓縮快取，並交錯執行 prefill 和解碼。','I assign KV precision layer by layer under a memory budget. Fused Triton kernels read compressed entries during CUDA Graph replay, and the scheduler interleaves prompt processing with active decoding.'],
@@ -23,10 +32,10 @@ const items=[
 ['四份獨立文件 · 各輸出 128 tokens · 完整文件 → V4 Direct','Four independent documents · 128 output tokens each · Full input → V4 Direct'],
 ['End to end|74.48|185.09|tok/s','First token|2943|395|ms','Peak allocation|12.02|6.78|GiB'],
 ['計時包含編碼與選段。SQuAD F1 仍低於完整文件 12.48 分。','Timing includes encoding and selection. SQuAD F1 remained 12.48 points below full input.']],
-['fad','Flow-Aligned Distillation','First author',['+3.49 pp|MMLU gain','52.09%|MMLU 5-shot','−20.93%|Parameters'],
+['fad','Flow-Aligned Distillation','First author · FAD',['+3.49 pp|MMLU gain','52.09%|MMLU 5-shot','−20.93%|Parameters'],
 ['用教師模型的殘差幾何定義蒸餾目標，訓練共享 FFN 和私有低秩修正。','I train shared feed-forward layers and small layer-specific corrections to recover how the teacher changes its residual stream. The teacher’s geometry determines which errors matter most.'],
 ['固定模型容量後，能直接比較不同蒸餾方式恢復推理能力的效果。','Fixing the compressed architecture isolates the benefit of the training objective. At K19, FAD gained 3.49 points on five-shot MMLU over the strongest predefined alternative across three seeds.']],
-['sharing','Cross-Layer Replacement Sharing','First author',['−56.53%|Storage','86.34%|Accuracy','6.50 GiB|INT8 model'],
+['sharing','Cross-Layer Replacement Sharing','First author · CLRS',['−56.53%|Storage','86.34%|Accuracy','6.50 GiB|INT8 model'],
 ['衡量交換 FFN 對全模型造成的成本，依方向性成本分組並選出代表層。','I measure how replacing one feed-forward layer with another changes the whole model. Because replacement costs depend on direction, I use them both to form sharing groups and to choose a representative within each group.'],
 ['結合共享與 INT8 量化後，模型儲存量減半以上，七項任務的平均準確率與教師相差 0.51 個百分點。','On Llama 3.1-8B, combining a 25% structural target with INT8 brings storage down to 6.50 GiB. Seven-task accuracy stays within 0.51 points of the dense teacher, making the storage trade-off explicit.']]]
 const industry=['itri','Semiconductor QA','ITRI research collaboration',
@@ -44,7 +53,7 @@ const art=id=>{
  return `<div class="sculpt" aria-hidden="true"><div class="object">${Array.from({length:id==='kvquota'?16:id==='urtc'?5:4},(_,i)=>`<i style="--n:${i}"></i>`).join('')}</div></div>`
 }
 const stats=arr=>'<div class="stats">'+arr.map(m=>{let [v,l]=m.split('|');return `<div>${v}<span>${l}</span></div>`}).join('')+'</div>'
-const tile=([id,name,tag,m])=>`<a id="card-${id}" href="?project=${id}" class="tile ${id} ${id==='kvpareto'?'cache':''}"><small>${tag}</small><b>${name}</b>${art(id)}${stats(m)}</a>`
+const tile=([id,name,tag,m])=>`<a id="card-${id}" href="?project=${id}" class="tile ${id} ${id==='kvpareto'?'cache':''}"><small>${tag}</small><b>${name}</b>${['fad','sharing','itri'].includes(id)?'':`<span class="expanded-name">${fullNames[id]}</span>`}${art(id)}${stats(m)}</a>`
 const heading=(tag,zh,en)=>`<div class="section-heading"><div><p class="eyebrow">${tag}</p><h2>${bi(zh,en)}</h2></div></div>`
 $('#papers').innerHTML=heading('Selected work','推論系統與模型壓縮','Inference systems')+'<div class="tiles">'+items.slice(0,4).map(tile).join('')+'</div><div id="publications">'+heading('Research','第一作者論文','First-author papers')+'<div class="tiles">'+items.slice(4).map(tile).join('')+'</div></div>'
 $('#itri').innerHTML=tile(industry)
@@ -64,7 +73,7 @@ const result=rows?`<div class="report"><h3>${bi(...condition)}</h3><p>${source?.
  const [label,base,now,unit]=row.split('|'),max=Math.max(+base,+now)
  return `<div class="comparison"><div>${label}<b>${base} → ${now} ${unit}</b></div><i style="width:${100*base/max}%"></i><i style="width:${100*now/max}%"></i></div>`
 }).join('')}<p>${bi(...note)}</p><a class="button primary" target="_blank" rel="noopener" href="${source?.url || `https://github.com/hanklin9188/${name}`}">${source?.link || "GitHub ↗"}</a></div>`:''
-block.innerHTML=`<a class="return" href="./#card-${id}">← ${bi('回到作品','All work')}</a><div class="case-head ${id}"><div><small>${tag}</small><h1>${name}</h1></div>${art(id)}</div><div class="insights"><div><h2>${bi('創新點','Innovation')}</h2><p>${bi(...idea)}</p></div><div><h2>${bi('作品價值','Impact')}</h2><p>${bi(...value)}</p></div></div>${heading('Benchmarks','實驗數據','Experimental results')}${result}`
+block.innerHTML=`<a class="return" href="./#card-${id}">← ${bi('回到作品','All work')}</a><div class="case-head ${id}"><div><small>${tag}</small><h1>${name}</h1>${id==='fad'?'':`<p class="expanded-name">${fullNames[id]}</p>`}</div>${art(id)}</div><div class="insights"><div><h2>${bi('創新點','Innovation')}</h2><p>${bi(...idea)}</p></div><div><h2>${bi('作品價值','Impact')}</h2><p>${bi(...value)}</p></div></div>${heading('Benchmarks','實驗數據','Experimental results')}${result}`
 
 const plots={
  urtc:[['urtc','Throughput and P95 time to first token across batch sizes.'],['fidelity','Batch 1 · Throughput and KL divergence from BF16. Lower KL indicates closer output distributions.']],
@@ -83,5 +92,5 @@ if(!rows)block.append($('#'+id))
 block.insertAdjacentHTML('beforeend',`<a class="return" href="./#card-${id}">← ${bi('回到作品','All work')}</a>`)
 $('main').prepend(block)
 document.querySelectorAll('.header a[href^="#"]').forEach(a=>a.setAttribute('href','./'+a.getAttribute('href')))
-document.title=name+' · Yen-Han Lin'
+document.title=fullNames[id]+' · Yen-Han Lin'
 })()

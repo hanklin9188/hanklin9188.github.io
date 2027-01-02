@@ -102,29 +102,29 @@
       {B.S. in Industrial Engineering and Management}{Sep 2020 - Jun 2024}
 
 \resumesection{LLM Inference Systems}
-\project{KVPareto: Hardware-Aware LLM Inference Optimization}{}{\href{https://github.com/hanklin9188/KVPareto}{[GitHub]}}
+\project{KVPareto: Pareto Optimization for Key-Value Cache Compression}{}{\href{https://github.com/hanklin9188/KVPareto}{[GitHub]}}
 \keywords{Llama 3.2-3B \enspace$\vert$\enspace RTX 4080 SUPER \enspace$\vert$\enspace nano-vLLM, Triton, CUDA Graph}
 \begin{resumeitems}
-  \item Built a MILP-based KV cache optimizer and fused Triton kernels. At 8K, batch 8, KVPareto-QC Offline used \textbf{49.54\% less KV capacity} and delivered \textbf{32.50\% higher steady decode throughput} (354.44 to 469.65 tokens/s) than BF16 CUDA Graph.
+  \item Built a MILP-based KV cache optimizer and fused Triton kernels. At 8K, batch 8, KVPareto-QC (quality-constrained offline mode) used \textbf{49.54\% less KV capacity} and delivered \textbf{32.50\% higher steady decode throughput} (354.44 to 469.65 tokens/s) than BF16 CUDA Graph.
   \item Interleaved prefill and decode (batch 12), cutting the \textbf{maximum inter-token gap by 96.98\%} (7,061 to 214 ms) versus KVPareto-QC Offline at a 6.26\% throughput cost.
 \end{resumeitems}
 
 \vspace{13pt}
-\project{URTC: Recoverability-Guided Transformer Compression}{}{\href{https://github.com/hanklin9188/URTC}{[GitHub]}}
+\project{URTC: Unified Recoverability-Guided Transformer Compression}{}{\href{https://github.com/hanklin9188/URTC}{[GitHub]}}
 \keywords{Mixed precision $\vert$ MILP $\vert$ CUDA Graph}
 \begin{resumeitems}
 \item Extended KV optimization to attention, MLPs and the output head. Selected separate prefill and decode precisions per batch under quality and memory constraints.
 \item Increased end-to-end throughput by \textbf{37.8\%, 26.6\% and 25.3\%} at batches 1, 4 and 8 over BF16 CUDA Graph on Llama 3.2-3B. All three configurations passed the test quality gates.
 \end{resumeitems}
 \vspace{13pt}
-\project{KVQuota: Attention-Aware KV Selection}{}{\href{https://github.com/hanklin9188/KVQuota}{[GitHub]}}
+\project{KVQuota: Key-Value Cache Quotas for Attention-Aware Decoding}{}{\href{https://github.com/hanklin9188/KVQuota}{[GitHub]}}
 \keywords{BF16 $\vert$ Sparse KV cache $\vert$ Triton}
 \begin{resumeitems}
 \item Preserved full causal prefill and selected 2,016 of 8,064 positions per KV head by comparing candidate attention outputs against the full context.
 \item Reduced KV allocation by \textbf{73.0\%} and improved decode throughput by \textbf{72.3\%} versus full-cache Triton. End-to-end throughput rose 11.9\% at batch 8 with 128 output tokens.
 \end{resumeitems}
 \vspace{13pt}
-\project{SpanFuse: Query-Guided Context Compression}{}{\href{https://github.com/hanklin9188/SpanFuse}{[GitHub]}}
+\project{SpanFuse: Text Span Fusion for Context Compression}{}{\href{https://github.com/hanklin9188/SpanFuse}{[GitHub]}}
 \keywords{Frozen Llama 3.2-3B $\vert$ Learned summaries $\vert$ Extractive retrieval}
 \begin{resumeitems}
 \item Combined 64 learned summaries with 960 query-relevant original tokens, reducing 8,192 document positions to 1,024 while preserving verbatim evidence.
@@ -138,7 +138,7 @@
 \noindent\hspace*{8pt}\textbf{Information-Theoretic Distillation and Compression via Flow Alignment}\par\nobreak
 \noindent\hspace*{8pt}%
 \begin{tabularx}{\dimexpr\linewidth-8pt\relax}{@{}Xr@{}}
-  {\fontsize{11}{13}\selectfont\upshape Master's Thesis \enspace$\vert$\enspace\textcolor{keywordgray}{PyTorch, LLM Compression, Knowledge Distillation}} &
+  {\fontsize{11}{13}\selectfont\upshape Master's Thesis --- Flow-Aligned Distillation (FAD) \enspace$\vert$\enspace\textcolor{keywordgray}{Knowledge Distillation}} &
   {\fontsize{11}{13}\selectfont\href{https://github.com/hanklin9188/Flow-Aligned-Distillation}{[GitHub]}} \\
 \end{tabularx}\par\nobreak
 \begin{resumeitems}
@@ -148,7 +148,7 @@
 
 
 \vspace{17pt}
-\project{Semiconductor QA: Model Adaptation and Inference Evaluation}{}{}
+\project{Semiconductor Question Answering (QA) with ITRI}{}{}
 \keywords{Research collaboration \enspace$\vert$\enspace Industrial Technology Research Institute (ITRI)}
 \begin{resumeitems}
   \item Adapted compressed Llama models to semiconductor QA using \textbf{bilingual LoRA} and group-safe \textbf{five-fold validation/evaluation}; benchmarked 24 student/teacher, precision, and exit configurations on NVIDIA H100.
@@ -156,7 +156,7 @@
 \end{resumeitems}
 
 \vspace{17pt}
-\project{Cross-Layer Replacement Sharing for Model Compression}{}
+\project{Cross-Layer Replacement Sharing for Model Compression (CLRS)}{}
         {\href{https://github.com/hanklin9188/Replacement-Guided-Cross-Layer-Sharing}{[GitHub]}}
 \keywords{First author \enspace$\vert$\enspace Submitted to IEEE ICASSP 2027}
 \begin{resumeitems}

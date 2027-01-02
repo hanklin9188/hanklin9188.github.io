@@ -3006,6 +3006,10 @@ html[lang=en] .hello p{font-size:clamp(12px,4vw,19px)}
  .case-head .silicon{grid-area:auto}
 }
 .case-head .silicon{grid-area:auto}
+.expanded-name{font:500 clamp(14px,1.22vw,18px)/1.35 Geist;letter-spacing:-.01em;text-wrap:balance;color:inherit}
+.tile .expanded-name{margin-top:10px;max-width:88%;min-height:2.7em}
+.case-head .expanded-name{margin-top:16px;max-width:38ch}
+@media(max-width:800px){.tile .expanded-name{max-width:100%;min-height:0}}
 /* finish.css */
 @media screen{
 .header{background:linear-gradient(112deg,#0b1c3e,#1e3968 68%,#092040)!important;border-bottom:1px solid #395982!important;box-shadow:0 5px 22px #132d5721!important}

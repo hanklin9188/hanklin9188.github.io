@@ -35,6 +35,7 @@ const projects = [
   },
   {
     id: "edge",
+    fullName: "Inference Workflow Optimization for Edge Devices",
     title: "EdgeFlow",
     category: "systems",
     type: ["本地推論 · 效能評估", "LOCAL INFERENCE · EVALUATION"],
@@ -93,6 +94,7 @@ const projects = [
   },
   {
     id: "desk",
+    fullName: "Desktop Coding Agent for Repository Verification",
     title: "Desk Code Agent",
     category: "systems",
     type: ["桌面工具 · 可檢查的 AGENT", "DESKTOP TOOLS · INSPECTABLE AGENTS"],
@@ -119,6 +121,7 @@ const projects = [
   },
   {
     id: "state",
+    fullName: "Fine-Tuning with Dual Hidden-State Corrections",
     title: "Double StateFT",
     category: "research",
     type: ["參數高效微調 · 容量分配", "PARAMETER-EFFICIENT FINE-TUNING"],
@@ -145,6 +148,7 @@ const projects = [
   },
   {
     id: "signal",
+    fullName: "Desktop Inbox for Message and Notification Signals",
     title: "SignalDesk",
     category: "systems",
     type: ["本地 AGENT · 原生 WINDOWS", "LOCAL AGENTS · NATIVE WINDOWS"],
@@ -232,7 +236,7 @@ document.getElementById("project-grid").addEventListener("click", (e) => {
   const p = projects.find((p) => p.id === button.dataset.project);
   lastProjectButton = button;
   document.getElementById("dialog-content").innerHTML =
-    `<h2 id="dialog-title">${p.title}</h2><p>${textOf(p.description)}</p>${p.image ? `<img class="dialog-figure" src="${p.image}" alt="${textOf(p.imageCaption)}"><p class="dialog-caption">${textOf(p.imageCaption)}</p>` : ""}<h3>${t("研究／工程問題", "The question")}</h3><p>${textOf(p.problem)}</p><h3>${t("方法與實作", "The implementation")}</h3><p>${textOf(p.implementation)}</p><h3>${t("目前證據", "The evidence")}</h3><p>${textOf(p.evidence)}</p><h3>${t("結果範圍與專案狀態", "Scope & current status")}</h3><p class="dialog-note">${textOf(p.scope)}</p><div class="dialog-links"><a class="button primary" href="https://github.com/hanklin9188/${p.repo}" target="_blank" rel="noopener noreferrer">${t("檢視原始碼與文件", "Code & documentation")}</a>${p.paper ? `<a class="button secondary" href="${p.paper}" target="_blank" rel="noopener noreferrer">${t("閱讀論文 PDF", "Read paper PDF")}</a>` : ""}</div>`;
+    `<h2 id="dialog-title">${p.title}</h2><p><strong>${p.fullName}</strong></p><p>${textOf(p.description)}</p>${p.image ? `<img class="dialog-figure" src="${p.image}" alt="${textOf(p.imageCaption)}"><p class="dialog-caption">${textOf(p.imageCaption)}</p>` : ""}<h3>${t("研究／工程問題", "The question")}</h3><p>${textOf(p.problem)}</p><h3>${t("方法與實作", "The implementation")}</h3><p>${textOf(p.implementation)}</p><h3>${t("目前證據", "The evidence")}</h3><p>${textOf(p.evidence)}</p><h3>${t("結果範圍與專案狀態", "Scope & current status")}</h3><p class="dialog-note">${textOf(p.scope)}</p><div class="dialog-links"><a class="button primary" href="https://github.com/hanklin9188/${p.repo}" target="_blank" rel="noopener noreferrer">${t("檢視原始碼與文件", "Code & documentation")}</a>${p.paper ? `<a class="button secondary" href="${p.paper}" target="_blank" rel="noopener noreferrer">${t("閱讀論文 PDF", "Read paper PDF")}</a>` : ""}</div>`;
   dialog.showModal();
   document.body.style.overflow = "hidden";
   document.getElementById("close-dialog").focus();
