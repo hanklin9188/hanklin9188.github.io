@@ -62,7 +62,7 @@ const projects = [
   },
   {
     id: "sharing",
-    title: "Cross-Layer Replacement Sharing",
+    title: "CLRS: Cross-Layer Replacement Sharing",
     category: "research",
     type: ["跨層共享 · 儲存壓縮", "CROSS-LAYER SHARING · COMPRESSION"],
     status: ["ICASSP 2027 已投稿", "Submitted to ICASSP 2027"],
