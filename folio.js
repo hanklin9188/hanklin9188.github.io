@@ -72,13 +72,14 @@ const comparisons={
  sharing:'CLRS + INT8 storage vs dense 8B · Accuracy vs best baselines at 25% sharing',
  itri:'FAD + FP8 vs BF16 teacher · Llama 3B, NVIDIA H100'
 }
-const tile=([id,name,tag,m])=>`<a id="card-${id}" href="?project=${id}" class="tile ${id} ${id==='kvpareto'?'cache':''}"><small>${tag}</small><b>${name}</b>${['fad','sharing','itri'].includes(id)?'':`<span class="expanded-name">${fullNames[id]}</span>`}${art(id)}${stats(m)}<div class="basis">${comparisons[id]}</div></a>`
+const tile=([id,name,tag,m])=>`<a id="card-${id}" href="?project=${id}" class="tile ${id} ${id==='kvpareto'?'cache':''}"><span class="pointer-light" aria-hidden="true"></span><small>${tag}</small><b>${name}</b>${['fad','sharing','itri'].includes(id)?'':`<span class="expanded-name">${fullNames[id]}</span>`}${art(id)}${stats(m)}<div class="basis">${comparisons[id]}</div></a>`
 const heading=(tag,zh,en)=>`<div class="section-heading"><div><p class="eyebrow">${tag}</p><h2>${bi(zh,en)}</h2></div></div>`
-$('#papers').innerHTML=heading('Selected work','推論系統與模型壓縮','Inference systems')+'<div class="tiles">'+items.slice(0,5).map(tile).join('')+'</div><div id="publications">'+heading('Research','第一作者論文','First-author papers')+'<div class="tiles">'+items.slice(5).map(tile).join('')+'</div></div>'
-$('#itri').innerHTML=tile(industry)
 const key=new URLSearchParams(location.search).get('project')
 const item=key===industry[0]?industry:items.find(x=>x[0]===key)
 if(!item){
+$('#papers').innerHTML=heading('Selected work','推論系統與模型壓縮','Inference systems')+'<div class="tiles">'+items.slice(0,5).map(tile).join('')+'</div><div id="publications">'+heading('Research','第一作者論文','First-author papers')+'<div class="tiles">'+items.slice(5).map(tile).join('')+'</div></div>'
+$('#itri').innerHTML=tile(industry)
+
  const hash=location.hash.slice(1)
  if(items.some(x=>x[0]===hash))location.replace('?project='+hash)
  else if(hash==='research-context')location.replace('#publications')

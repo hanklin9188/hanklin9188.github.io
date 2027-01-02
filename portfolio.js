@@ -75,13 +75,14 @@ const comparisons={
  sharing:'CLRS + INT8 storage vs dense 8B · Accuracy vs best baselines at 25% sharing',
  itri:'FAD + FP8 vs BF16 teacher · Llama 3B, NVIDIA H100'
 }
-const tile=([id,name,tag,m])=>`<a id="card-${id}" href="?project=${id}" class="tile ${id} ${id==='kvpareto'?'cache':''}"><small>${tag}</small><b>${name}</b>${['fad','sharing','itri'].includes(id)?'':`<span class="expanded-name">${fullNames[id]}</span>`}${art(id)}${stats(m)}<div class="basis">${comparisons[id]}</div></a>`
+const tile=([id,name,tag,m])=>`<a id="card-${id}" href="?project=${id}" class="tile ${id} ${id==='kvpareto'?'cache':''}"><span class="pointer-light" aria-hidden="true"></span><small>${tag}</small><b>${name}</b>${['fad','sharing','itri'].includes(id)?'':`<span class="expanded-name">${fullNames[id]}</span>`}${art(id)}${stats(m)}<div class="basis">${comparisons[id]}</div></a>`
 const heading=(tag,zh,en)=>`<div class="section-heading"><div><p class="eyebrow">${tag}</p><h2>${bi(zh,en)}</h2></div></div>`
-$('#papers').innerHTML=heading('Selected work','推論系統與模型壓縮','Inference systems')+'<div class="tiles">'+items.slice(0,5).map(tile).join('')+'</div><div id="publications">'+heading('Research','第一作者論文','First-author papers')+'<div class="tiles">'+items.slice(5).map(tile).join('')+'</div></div>'
-$('#itri').innerHTML=tile(industry)
 const key=new URLSearchParams(location.search).get('project')
 const item=key===industry[0]?industry:items.find(x=>x[0]===key)
 if(!item){
+$('#papers').innerHTML=heading('Selected work','推論系統與模型壓縮','Inference systems')+'<div class="tiles">'+items.slice(0,5).map(tile).join('')+'</div><div id="publications">'+heading('Research','第一作者論文','First-author papers')+'<div class="tiles">'+items.slice(5).map(tile).join('')+'</div></div>'
+$('#itri').innerHTML=tile(industry)
+
  const hash=location.hash.slice(1)
  if(items.some(x=>x[0]===hash))location.replace('?project='+hash)
  else if(hash==='research-context')location.replace('#publications')
@@ -121,6 +122,7 @@ document.title=(id==='sharing'?'CLRS: ':'')+fullNames[id]+' · Yen-Han Lin'
 }
 /* app.js */
 ;{
+if (!document.body.classList.contains('detail-mode')) {
 const lang="en";
 let currentFilter = "all";
 const projects = [
@@ -404,12 +406,14 @@ document.querySelectorAll("[data-filter]").forEach((button) =>
 );
 renderProjects();
 }
+}
 /* motion.js */
 ;{
 "use strict";
 (() => {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const art = document.querySelector(".hero-art");
+  const detailMode = document.body.classList.contains("detail-mode");
   const motion = document.getElementById("motion");
   const navigation = document.getElementById("primary-navigation");
   const menu = document.getElementById("menu-toggle");
@@ -608,7 +612,7 @@ renderProjects();
     if (entries[0].isIntersecting)
       sectionLinks.forEach((link) => link.removeAttribute("aria-current"));
   });
-  homeObserver.observe(document.getElementById("home"));
+  if (!detailMode) homeObserver.observe(document.getElementById("home"));
 
   // Choreography is subtle and never gates content visibility or scroll behavior.
   const headingObserver = new IntersectionObserver(
@@ -681,7 +685,7 @@ renderProjects();
     },
     { threshold: 0.12, rootMargin: "0px 0px -20px 0px" },
   );
-  function observeMotion(root = document) {
+  function observeMotion(root = detailMode ? document.querySelector(".case-page") : document) {
     root
       .querySelectorAll(
         ".section-heading,.paper,.achievement-grid,.timeline-entry,.resume-layout,.project",
@@ -729,7 +733,7 @@ renderProjects();
     if (!event.persisted) return;
     observeMotion();
     artObserver.observe(art);
-    homeObserver.observe(document.getElementById("home"));
+    if (!detailMode) homeObserver.observe(document.getElementById("home"));
     sectionLinks.forEach((link) => {
       const section = document.getElementById(link.hash.slice(1));
       if (section) observed.observe(section);
@@ -805,26 +809,37 @@ renderProjects();
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const surfaces = '.tile,#background,.resume-layout,.skill-groups>div,.case-head,.paper-preview';
-  let frame = 0, active, target, clientX, clientY;
+  let frame = 0, active, target, light, art, clientX, clientY;
   function clear() {
     if (!active) return;
-    for (const prop of ['--x','--y','--rx','--ry']) active.style.removeProperty(prop);
-    active = null;
+    light.removeProperty('--x');
+    light.removeProperty('--y');
+    if (art) {
+      art.style.removeProperty('--card-rx');
+      art.style.removeProperty('--card-ry');
+      art.style.removeProperty('--x');
+    }
+    active = light = art = null;
   }
   function paint() {
     frame = 0;
     const rect = target?.getBoundingClientRect();
     if (active !== target) clear();
     if (!rect?.width || !rect.height) return;
-    active = target;
+    // Keep pointer variables local to the light and artwork, not the full card.
+    if (!active) {
+      active = target;
+      light = (active.querySelector('.pointer-light') || active).style;
+      art = active.querySelector('.stack,.sculpt,.leaf');
+    }
     const x = (clientX - rect.left) / rect.width;
     const y = (clientY - rect.top) / rect.height;
-    const style = active.style;
-    style.setProperty('--x', x * 100 + '%');
-    style.setProperty('--y', y * 100 + '%');
-    if (active.matches('.tile,.case-head') && active.querySelector('.stack,.sculpt,.leaf')) {
-      style.setProperty('--rx', (.5-y)*13 + 'deg');
-      style.setProperty('--ry', (x-.5)*16 + 'deg');
+    light.setProperty('--x', x * 100 + '%');
+    light.setProperty('--y', y * 100 + '%');
+    if (art) {
+      art.style.setProperty('--card-rx', (.5-y)*13 + 'deg');
+      art.style.setProperty('--card-ry', (x-.5)*16 + 'deg');
+      if (art.classList.contains('leaf')) art.style.setProperty('--x', x * 100 + '%');
     }
   }
   function reset() {

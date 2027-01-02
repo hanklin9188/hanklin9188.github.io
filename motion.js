@@ -2,6 +2,7 @@
 (() => {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const art = document.querySelector(".hero-art");
+  const detailMode = document.body.classList.contains("detail-mode");
   const motion = document.getElementById("motion");
   const navigation = document.getElementById("primary-navigation");
   const menu = document.getElementById("menu-toggle");
@@ -200,7 +201,7 @@
     if (entries[0].isIntersecting)
       sectionLinks.forEach((link) => link.removeAttribute("aria-current"));
   });
-  homeObserver.observe(document.getElementById("home"));
+  if (!detailMode) homeObserver.observe(document.getElementById("home"));
 
   // Choreography is subtle and never gates content visibility or scroll behavior.
   const headingObserver = new IntersectionObserver(
@@ -273,7 +274,7 @@
     },
     { threshold: 0.12, rootMargin: "0px 0px -20px 0px" },
   );
-  function observeMotion(root = document) {
+  function observeMotion(root = detailMode ? document.querySelector(".case-page") : document) {
     root
       .querySelectorAll(
         ".section-heading,.paper,.achievement-grid,.timeline-entry,.resume-layout,.project",
@@ -321,7 +322,7 @@
     if (!event.persisted) return;
     observeMotion();
     artObserver.observe(art);
-    homeObserver.observe(document.getElementById("home"));
+    if (!detailMode) homeObserver.observe(document.getElementById("home"));
     sectionLinks.forEach((link) => {
       const section = document.getElementById(link.hash.slice(1));
       if (section) observed.observe(section);

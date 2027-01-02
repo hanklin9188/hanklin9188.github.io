@@ -1,3 +1,4 @@
+if (!document.body.classList.contains('detail-mode')) {
 const lang="en";
 let currentFilter = "all";
 const projects = [
@@ -280,3 +281,4 @@ document.querySelectorAll("[data-filter]").forEach((button) =>
   }),
 );
 renderProjects();
+}

@@ -1,3 +1,6 @@
+/* Only the artwork rotates. Avoid cascading angle updates to every token. */
+@property --card-rx { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --card-ry { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 :root{color-scheme:light;--accent:#225bc4;--accent-soft:#285496;--positive:#007161;--secondary:#354f76;--muted:#486184;--line:#cedef3;--line-highlight:#a9c3e6;--surface:#fff;--interactive:#e4efff;--text:#0a214e;--bg:#f6faff}
 body{background:#f6faff}
 body:before{background:radial-gradient(ellipse at 95% 0%,#a0bbff,transparent 46%),radial-gradient(ellipse at 0 0,#c8e2ff,transparent 56%),#f5f9ff}
@@ -96,10 +99,10 @@ body{transition:none}
 body:before{animation:none}
 @keyframes drift{to{transform:translate3d(-4%,4%,0) scale(1.08)}}
 .section-heading .eyebrow:before{animation:glow 3.5s infinite alternate}
-.stack,.sheet img{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.stack,.sheet img{transform:perspective(900px) rotateX(var(--card-rx,0deg)) rotateY(var(--card-ry,0deg))}
 .sheet img{rotate:8deg}
 @media(hover:hover){
-.sheet:hover img{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.06);rotate:2deg}
+.sheet:hover img{transform:perspective(900px) rotateX(var(--card-rx,0deg)) rotateY(var(--card-ry,0deg)) scale(1.06);rotate:2deg}
 .project:hover,.research-path article:hover,.skill-groups>*:hover,.achievement-grid>*:hover{translate:0 -5px;box-shadow:0 25px 44px -20px #2a579a55}
 .project:hover .project-visual img{scale:1.035}
 }
