@@ -177,10 +177,37 @@ dialog.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:
 /* Motion is opt-in. Preserve the original layers, hover states and mobile loop suspension. */
 @media(prefers-reduced-motion:no-preference){
  @view-transition{navigation:auto}
- ::view-transition-group(project-surface),::view-transition-group(project-object){animation-duration:.56s;animation-timing-function:cubic-bezier(.22,.75,.21,1)}
+ ::view-transition-group(project-surface),::view-transition-group(project-object){animation-duration:.54s;animation-timing-function:cubic-bezier(.32,.04,.18,1)}
  ::view-transition-old(project-surface),::view-transition-new(project-surface){height:100%;width:100%;object-fit:fill}
  ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}
  ::view-transition-group(project-object){z-index:3}
+ ::view-transition-old(project-object),::view-transition-new(project-object){width:100%;height:100%;object-fit:contain}
+ ::view-transition-old(project-surface),::view-transition-new(project-surface),
+ ::view-transition-old(project-object),::view-transition-new(project-object){
+   animation-duration:.42s;animation-timing-function:ease-in-out
+ }
+ /* Let the compositor interpolate press, release and fast direction changes. */
+ :root{--card-ease:cubic-bezier(.23,.7,.22,1)}
+ .tile,.mini-project,#skills .skill-groups>div,#background,.resume-layout,.case-head,.study{
+   transition:scale .44s var(--card-ease),translate .44s var(--card-ease),
+     transform .44s var(--card-ease),box-shadow .35s ease,background-color .3s ease
+ }
+ .tile>.pointer-light{transition:opacity .32s ease}
+ .tile .leaf img,.case-head .leaf img{transition:transform .5s var(--card-ease),translate .5s var(--card-ease),box-shadow .48s ease}
+ @media(hover:hover) and (pointer:fine){
+   .tile:hover,.mini-project:hover{scale:1.012}
+   .tile:is(.itri,.manivision):hover{scale:1.006}
+   .mini-project:hover{translate:0 -3px}
+   #skills .skill-groups>div:hover{scale:1.009}
+   #background:hover,.resume-layout:hover,.case-head:hover,.study:hover{scale:1.004}
+ }
+ .tile:is(:active,.pressed),.tile:is(.itri,.manivision):is(:active,.pressed),.mini-project:is(:active,.pressed){
+   scale:.988;transition-duration:.16s,.22s,.22s,.25s,.25s
+ }
+ .button,.filter,.paper-links a{
+   transition:scale .3s var(--card-ease),transform .3s var(--card-ease),translate .3s var(--card-ease),background-color .3s,color .3s,box-shadow .3s
+ }
+ .button:active,.filter:active{transform:none;scale:.98}
  #hero-title em{background:linear-gradient(110deg,#174caa 34%,#528be7 48%,#174caa 62%) 100% 50%/300% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;padding:0 .12em 0 .04em;margin:0 -.12em 0 -.04em;animation:signatureLight 2s ease .55s 1}
  #hero-title:hover em{background-position:0 50%;transition:background-position 1.3s}
  /* Reuse the same highlight texture while the pointer moves. */
