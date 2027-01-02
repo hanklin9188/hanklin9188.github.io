@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1c3e">
+  <meta name="description" content="I fused KV cache decompression with attention to speed up decoding. +32.5% decode throughput vs BF16 CUDA Graph · 8K, batch 8.">
+  <meta property="og:title" content="KVPareto · Pareto Optimization for Key-Value Cache Compression | Yen-Han Lin">
+  <meta property="og:description" content="I fused KV cache decompression with attention to speed up decoding. +32.5% decode throughput vs BF16 CUDA Graph · 8K, batch 8.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://hanklin9188.github.io/kvpareto.html">
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:url" content="https://hanklin9188.github.io/kvpareto.html">
+  <meta property="og:site_name" content="Yen-Han Lin">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://hanklin9188.github.io/assets/covers/kvpareto.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KVPareto · +32.5% decode throughput vs BF16 CUDA Graph · 8K, batch 8">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KVPareto · Pareto Optimization for Key-Value Cache Compression | Yen-Han Lin">
+  <meta name="twitter:description" content="I fused KV cache decompression with attention to speed up decoding. +32.5% decode throughput vs BF16 CUDA Graph · 8K, batch 8.">
+  <meta name="twitter:image" content="https://hanklin9188.github.io/assets/covers/kvpareto.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "KVPareto · Pareto Optimization for Key-Value Cache Compression | Yen-Han Lin", "url": "https://hanklin9188.github.io/kvpareto.html", "description": "I fused KV cache decompression with attention to speed up decoding. +32.5% decode throughput vs BF16 CUDA Graph · 8K, batch 8.", "image": "https://hanklin9188.github.io/assets/covers/kvpareto.png", "author": {"@type": "Person", "name": "Yen-Han Lin", "url": "https://hanklin9188.github.io/"}}</script>
+  <title>KVPareto · Pareto Optimization for Key-Value Cache Compression | Yen-Han Lin</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css?v=studio13">
+  <script defer blocking="render" src="portfolio.js?v=studio13"></script>
+</head>
+
+<body data-project="kvpareto">
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <a class="wordmark" href="#" title="Home"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8 16 2 28 8 16 14Z M4 16 16 10 28 16 16 22Z M4 24 16 18 28 24 16 30Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>YEN-HAN LIN <span class="wordmark-sub">AI / ML ENGINEERING</span></span></a>
+  <nav id="primary-navigation" aria-label="Main navigation"><a href="#papers">Selected Work</a><a href="#publications">Research</a><a href="#itri">ITRI</a><a href="#background">Education</a><a href="#resume">Resume</a></nav>
+  <div class="header-actions"><a class="page-up" href="#main" aria-label="Back to top" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 10l6-6 6 6M10 4v12"/></svg></a><a href="#contact" class="contact-nav">Contact</a><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span></button></div>
+</header>
+<main id="main" tabindex="-1"><noscript><h1>KVPareto · Pareto Optimization for Key-Value Cache Compression | Yen-Han Lin</h1><p>I fused KV cache decompression with attention to speed up decoding. +32.5% decode throughput vs BF16 CUDA Graph · 8K, batch 8.</p></noscript><div id="cases" hidden><article class="paper" id="kvpareto" aria-labelledby="kv-title">
+        <div class="paper-copy">
+          <div class="paper-meta"><span>ML SYSTEMS</span><span>Open-source research</span></div>
+          <h3 id="kv-title">KVPareto</h3>
+          <h4>Pareto Optimization for Key-Value Cache Compression</h4>
+          <p class="paper-authors">Yen-Han Lin · Llama 3.2-3B · RTX 4080 SUPER · 8K</p>
+          <p><span>I combined mixed-precision KV caching, Triton kernels and interleaved scheduling to cut memory use and decoding stalls.</span></p>
+        </div>
+        <div class="kv-architecture"><figure><a href="assets/kvpareto/live-flagship-architecture.svg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/kvpareto/live-flagship-architecture.svg" decoding="async" style="aspect-ratio:auto 1200 / 540" alt="Explore the 28-layer layout and inference pipeline"></a><figcaption><span>Explore the 28-layer layout and inference pipeline</span> ↗</figcaption></figure></div>
+        <div class="kv-scores">
+          <div><strong>−49.54<small>%</small></strong><b>KV Cache Memory</b><span>Compression Algorithm</span><div>7,168 → 3,617 MiB</div><small>BF16 CUDA Graph → KVPareto-QC · Batch 8</small></div>
+          <div><strong>+32.50<small>%</small></strong><b>Decode Throughput</b><span>GPU Kernel Optimization</span><div>354.44 → 469.65 tok/s</div><small>BF16 CUDA Graph → KVPareto-QC Offline · Batch 8</small></div>
+          <div><strong>−96.98<small>%</small></strong><b>Maximum Token Stall</b><span>Inference Scheduling</span><div>7,061 → 214 ms</div><small>KVPareto-QC Offline → Interactive · Batch 12</small></div>
+        </div>
+        <div class="paper-links"><a href="https://github.com/hanklin9188/KVPareto" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/hanklin9188/KVPareto/blob/cb6979392874051682c98033df144d99d586f20b/experiments/recoverable_kv/FLAGSHIP.md" target="_blank" rel="noopener noreferrer"><span>Protocol</span></a><a href="https://github.com/hanklin9188/KVPareto/blob/cb6979392874051682c98033df144d99d586f20b/experiments/recoverable_kv/FLAGSHIP_TABLES.md" target="_blank" rel="noopener noreferrer"><span>All metrics</span></a></div>
+        <div class="kv-gallery">
+          <p><span>Experiment comparisons · Expand to view figures</span></p>
+          <details class="kv-group" id="kv-kv"><summary><small>01</small><span>KV capacity and quality</span></summary><p><span>KVPareto-QC reduced KV capacity from 7,168 to 3,617 MiB. Sampled peak device memory fell 23.0%. PPL rose from 5.95281 to 5.98185 on identical target tokens. The WikiText-2 window analysis is a separate test.</span></p><div class="kv-figures"><figure><a href="assets/kvpareto/kv.svg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/kvpareto/kv.svg" decoding="async" style="aspect-ratio:auto 648 / 331.2" alt="KV capacity by engine"></a><figcaption><span>KV capacity by engine</span> ↗</figcaption></figure><figure><a href="assets/kvpareto/quality.svg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/kvpareto/quality.svg" decoding="async" style="aspect-ratio:auto 648 / 331.2" alt="Perplexity on matched targets"></a><figcaption><span>Perplexity on matched targets</span> ↗</figcaption></figure><figure><a href="assets/kvpareto/windows.svg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/kvpareto/windows.svg" decoding="async" style="aspect-ratio:auto 648 / 331.2" alt="WikiText-2 by window"></a><figcaption><span>WikiText-2 by window</span> ↗</figcaption></figure></div></details>
+          <details class="kv-group" id="kv-decode"><summary><small>02</small><span>Decode and CUDA Graph</span></summary><p><span>Over 64 steps after prefill at batch 8, KVPareto-QC Offline reached 469.65 tok/s vs 354.44 for BF16. Including prefill and packing, throughput rose 10.2%. At batch 4, KV read and reduction kernel time fell 46.31%.</span></p><div class="kv-figures"><figure><a href="assets/kvpareto/decode.svg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/kvpareto/decode.svg" decoding="async" style="aspect-ratio:auto 648 / 331.2" alt="Steady decode throughput"></a><figcaption><span>Steady decode throughput</span> ↗</figcaption></figure><figure><a href="assets/kvpareto/kernel.svg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/kvpareto/kernel.svg" decoding="async" style="aspect-ratio:auto 648 / 331.2" alt="GPU kernel time"></a><figcaption><span>GPU kernel time</span> ↗</figcaption></figure><figure><a href="assets/kvpareto/replay.svg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/kvpareto/replay.svg" decoding="async" style="aspect-ratio:auto 648 / 331.2" alt="CUDA Graph replay span"></a><figcaption><span>CUDA Graph replay span</span> ↗</figcaption></figure></div></details>
+          <details class="kv-group" id="kv-gap"><summary><small>03</small><span>Scheduling and maximum stall</span></summary><p><span>At batch 12, interleaving prefill and decode reduced the maximum token gap from 7,061 to 214 ms. Compared with KVPareto-QC Offline, Interactive traded 6.26% throughput and increased P95 time to first token from 7.26 to 8.12 s.</span></p><div class="kv-figures"><figure><a href="assets/kvpareto/gap.svg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/kvpareto/gap.svg" decoding="async" style="aspect-ratio:auto 648 / 331.2" alt="Maximum inter-token gap"></a><figcaption><span>Maximum inter-token gap</span> ↗</figcaption></figure><figure><a href="assets/kvpareto/serving.svg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/kvpareto/serving.svg" decoding="async" style="aspect-ratio:auto 648 / 331.2" alt="End-to-end throughput"></a><figcaption><span>End-to-end throughput</span> ↗</figcaption></figure></div></details>
+          <details class="kv-group"><summary><small>04</small><span>Earlier study · Qwen3-0.6B</span></summary>
+<div class="kv-history"><div class="paper-copy"><div class="kv-base">QC 31 vs. BF16 CUDA Graph</div>
+          <div class="paper-metrics" role="group" aria-label="QC 31 vs. BF16 CUDA Graph">
+            <div class="paper-metric"><strong>+22.80<small>%</small></strong><span>End-to-end throughput</span></div>
+            <div class="paper-metric"><strong>+40.89<small>%</small></strong><span>Decode throughput</span></div>
+            <div class="paper-metric"><strong>−49.11<small>%</small></strong><span>Resident KV</span></div>
+          </div>
+          <p class="paper-evidence-note">Both use CUDA Graph replay. The baseline keeps uncompressed BF16 KV. Against the already compressed Compact layout, QC 31 adds 4.25% end-to-end throughput and reduces resident KV by a further 14.02%.</p>
+          <div class="paper-links"><a href="https://github.com/hanklin9188/KVPareto" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/hanklin9188/KVPareto/blob/41709ceab9bef1812683376ba75326133ba28835/experiments/recoverable_kv/QC.md" target="_blank" rel="noopener noreferrer"><span>Benchmark</span></a><a href="https://github.com/hanklin9188/KVPareto/blob/41709ceab9bef1812683376ba75326133ba28835/experiments/recoverable_kv/results/qc/summary.json" target="_blank" rel="noopener noreferrer"><span>Results JSON</span></a></div>
+        </div>
+        <figure class="kv-plot">
+          <figcaption>Qwen3-0.6B · RTX 4080 SUPER<br><small>8K · Batch 4 · CUDA Graph replay</small></figcaption>
+          <div class="kv-pair"><div><span>End-to-end</span> <small>tok/s</small></div>
+            <div class="kv-bar"><span>BF16</span><i style="--length:81.4%"></i><b>271.2</b></div>
+            <div class="kv-bar"><span>QC 31</span><i style="--length:100%"></i><b>333.1</b></div></div>
+          <div class="kv-pair"><div><span>Decode</span> <small>tok/s</small></div>
+            <div class="kv-bar"><span>BF16</span><i style="--length:71%"></i><b>432.7</b></div>
+            <div class="kv-bar"><span>QC 31</span><i style="--length:100%"></i><b>609.6</b></div></div>
+          <div class="kv-pair"><div><span>Resident KV</span> <small>MiB</small></div>
+            <div class="kv-bar"><span>BF16</span><i style="--length:100%"></i><b>3,584</b></div>
+            <div class="kv-bar"><span>QC 31</span><i style="--length:50.89%"></i><b>1,824</b></div></div>
+          <div class="kv-pair"><div><span>P95 decode step</span> <small>ms</small></div>
+            <div class="kv-bar"><span>BF16</span><i style="--length:100%"></i><b>9.60</b></div>
+            <div class="kv-bar"><span>QC 31</span><i style="--length:72.3%"></i><b>6.94</b></div></div>
+        </figure>
+        <details class="kv-notes">
+          <summary><span>Quality checks, offline calibration and cross-model results</span></summary>
+          <p><span>Each request uses 8,064 input and 128 output tokens. Timing covers scheduling, prefill, packing and decode, excluding loading, compilation and graph capture. BF16 used one process and QC 31 three. Results are medians of process medians over three timed batches after warm-up. Resident KV excludes weights and workspace.</span></p>
+          <p><span>Native PPL rose 0.462% vs BF16 and 0.694% vs Compact, exceeding the 0.5% limit against Compact. In separate runs, KVPareto-QC passed both language checks and improved end-to-end throughput by 16.06% and 19.49% against matched BF16 runs.</span> <a href="https://github.com/hanklin9188/KVPareto/blob/41709ceab9bef1812683376ba75326133ba28835/experiments/recoverable_kv/LOOP.md" target="_blank" rel="noopener noreferrer">KVPareto-QC ↗</a></p>
+          <p><span>Adaptive search recovered QC 31 while reducing offline calibration from 110.30 to 23.60 seconds.</span> <a href="https://github.com/hanklin9188/KVPareto/blob/41709ceab9bef1812683376ba75326133ba28835/experiments/recoverable_kv/ADAPTIVE.md" target="_blank" rel="noopener noreferrer">MILP ↗</a></p>
+          <p><span>Separately, K8/V4 saved 56.7–57.5% resident KV and raised throughput 3.1–5.3% over each model’s BF16 CUDA Graph. Llama and Qwen passed language checks. SmolLM2 did not. Retrieval evidence remains insufficient for all three.</span> <a href="https://github.com/hanklin9188/KVPareto/blob/41709ceab9bef1812683376ba75326133ba28835/experiments/recoverable_kv/PORTABLE.md" target="_blank" rel="noopener noreferrer">K8/V4 ↗</a></p>
+        </details>
+      </div></details></div>
+      </article>
+</div></main>
+<footer class="footer section-wrap"><a class="footer-name" href="./">YEN-HAN LIN</a><span>© 2026 Yen-Han Lin</span></footer>
+<dialog id="case-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">Project details</span><button id="close-dialog" aria-label="Close project details">×</button></div><div id="dialog-content"></div></dialog>
+<noscript><p class="noscript">JavaScript is required for filtering. <a href="data/itri-evaluation.csv">Download ITRI evaluation data</a> · <a href="resume/Yen-Han-Lin-Resume.pdf?v=vision1">Read resume</a> · <a href="https://github.com/hanklin9188">GitHub</a></p></noscript>
+</body>
+</html>

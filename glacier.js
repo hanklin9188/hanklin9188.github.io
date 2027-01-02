@@ -1,17 +1,19 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const surfaces = '.tile,#background,.resume-layout,.skill-groups>div,.case-head,.paper-preview';
-  let frame = 0, active, target, light, art, clientX, clientY;
+  let frame = 0, active, target, light, spot, art, depth, clientX, clientY;
   function clear() {
     if (!active) return;
-    light.removeProperty('--x');
-    light.removeProperty('--y');
+    if (spot) spot.style.removeProperty('transform');
+    else {
+      light.removeProperty('--x');
+      light.removeProperty('--y');
+    }
     if (art) {
-      art.style.removeProperty('--card-rx');
-      art.style.removeProperty('--card-ry');
+      art.style.removeProperty('transform');
       art.style.removeProperty('--x');
     }
-    active = light = art = null;
+    active = light = spot = art = null;
   }
   function paint() {
     frame = 0;
@@ -21,16 +23,24 @@
     // Keep pointer variables local to the light and artwork, not the full card.
     if (!active) {
       active = target;
-      light = (active.querySelector('.pointer-light') || active).style;
-      art = active.querySelector('.stack,.sculpt,.leaf');
+      spot = active.querySelector('.pointer-light .spot');
+      light = (active.querySelector('.case-light') || active).style;
+      art = active.querySelector('.stack,.sculpt,.leaf,.vision-art,.silicon');
+      depth = art?.matches('.vision-art,.silicon') ? 960 : 900;
     }
     const x = (clientX - rect.left) / rect.width;
     const y = (clientY - rect.top) / rect.height;
-    light.setProperty('--x', x * 100 + '%');
-    light.setProperty('--y', y * 100 + '%');
+    if (spot) {
+      const dx = (x - .5) * rect.width;
+      const dy = (y - .25) * rect.height;
+      spot.style.transform = `translate3d(${dx}px,${dy}px,0)`;
+    } else {
+      light.setProperty('--x', x * 100 + '%');
+      light.setProperty('--y', y * 100 + '%');
+    }
     if (art) {
-      art.style.setProperty('--card-rx', (.5-y)*13 + 'deg');
-      art.style.setProperty('--card-ry', (x-.5)*16 + 'deg');
+      // Avoid inheriting two custom properties through all 36 token cells.
+      art.style.transform = `perspective(${depth}px) rotateX(${(.5-y)*13}deg) rotateY(${(x-.5)*16}deg)`;
       if (art.classList.contains('leaf')) art.style.setProperty('--x', x * 100 + '%');
     }
   }

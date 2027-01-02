@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1c3e">
+  <meta name="description" content="I tested layer swaps to identify which weights can be shared. +19.03 pp seven-task accuracy vs best tested baseline · 3B at 25% sharing.">
+  <meta property="og:title" content="CLRS · Cross-Layer Replacement Sharing for Model Compression | Yen-Han Lin">
+  <meta property="og:description" content="I tested layer swaps to identify which weights can be shared. +19.03 pp seven-task accuracy vs best tested baseline · 3B at 25% sharing.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://hanklin9188.github.io/sharing.html">
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:url" content="https://hanklin9188.github.io/sharing.html">
+  <meta property="og:site_name" content="Yen-Han Lin">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://hanklin9188.github.io/assets/covers/sharing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CLRS · +19.03 pp seven-task accuracy vs best tested baseline · 3B at 25% sharing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CLRS · Cross-Layer Replacement Sharing for Model Compression | Yen-Han Lin">
+  <meta name="twitter:description" content="I tested layer swaps to identify which weights can be shared. +19.03 pp seven-task accuracy vs best tested baseline · 3B at 25% sharing.">
+  <meta name="twitter:image" content="https://hanklin9188.github.io/assets/covers/sharing.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "CLRS · Cross-Layer Replacement Sharing for Model Compression | Yen-Han Lin", "url": "https://hanklin9188.github.io/sharing.html", "description": "I tested layer swaps to identify which weights can be shared. +19.03 pp seven-task accuracy vs best tested baseline · 3B at 25% sharing.", "image": "https://hanklin9188.github.io/assets/covers/sharing.png", "author": {"@type": "Person", "name": "Yen-Han Lin", "url": "https://hanklin9188.github.io/"}}</script>
+  <title>CLRS · Cross-Layer Replacement Sharing for Model Compression | Yen-Han Lin</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css?v=studio13">
+  <script defer blocking="render" src="portfolio.js?v=studio13"></script>
+</head>
+
+<body data-project="sharing">
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <a class="wordmark" href="#" title="Home"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8 16 2 28 8 16 14Z M4 16 16 10 28 16 16 22Z M4 24 16 18 28 24 16 30Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>YEN-HAN LIN <span class="wordmark-sub">AI / ML ENGINEERING</span></span></a>
+  <nav id="primary-navigation" aria-label="Main navigation"><a href="#papers">Selected Work</a><a href="#publications">Research</a><a href="#itri">ITRI</a><a href="#background">Education</a><a href="#resume">Resume</a></nav>
+  <div class="header-actions"><a class="page-up" href="#main" aria-label="Back to top" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 10l6-6 6 6M10 4v12"/></svg></a><a href="#contact" class="contact-nav">Contact</a><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span></button></div>
+</header>
+<main id="main" tabindex="-1"><noscript><h1>CLRS · Cross-Layer Replacement Sharing for Model Compression | Yen-Han Lin</h1><p>I tested layer swaps to identify which weights can be shared. +19.03 pp seven-task accuracy vs best tested baseline · 3B at 25% sharing.</p></noscript><div id="cases" hidden><article class="paper" id="sharing"><a class="paper-preview" href="papers/cross-layer-replacement-sharing.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Cross-Layer Replacement Sharing PDF"><img src="papers/clrs-preview.webp" srcset="assets/previews/clrs-160.webp 160w, assets/previews/clrs-320.webp 320w, papers/clrs-preview.webp 551w" sizes="(max-width: 500px) calc(100vw - 74px), (max-width: 800px) 426px, (max-width: 1392px) 35vw, 442px" alt="First page of the Cross-Layer Replacement Sharing manuscript" loading="lazy" width="551" height="713" decoding="async"></a><div class="paper-copy"><div class="paper-meta"><span>IEEE ICASSP 2027</span><span>Submitted</span></div><h3>CLRS: Cross-Layer Replacement Sharing for Model Compression</h3><p class="paper-authors"><strong style="color:var(--text)">Yen-Han Lin</strong> <span style="color:var(--accent-soft)">(First Author)</span> · Hsiao-Wei Liu · Jen-Tzung Chien</p><p>I use model-wide replacement costs to group FFNs and select representative layers within a storage budget.</p><div class="paper-metrics" role="group" aria-label="Key experimental results"><div class="paper-metric"><strong>56.53<small>%</small></strong><span>Less serialized storage</span></div><div class="paper-metric"><strong>86.34<small>%</small></strong><span>Seven-task macro accuracy</span></div><div class="paper-metric"><strong>6.50<small> GiB</small></strong><span>INT8 model storage</span></div></div><p class="paper-evidence-note">Llama-3.1-8B · 25% structural target + INT8. Teacher: 86.85%, a 0.51 pp accuracy gap. Storage reduction combines sharing and quantization.</p><div class="paper-links"><a href="papers/cross-layer-replacement-sharing.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://github.com/hanklin9188/Replacement-Guided-Cross-Layer-Sharing" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></article>
+</div></main>
+<footer class="footer section-wrap"><a class="footer-name" href="./">YEN-HAN LIN</a><span>© 2026 Yen-Han Lin</span></footer>
+<dialog id="case-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">Project details</span><button id="close-dialog" aria-label="Close project details">×</button></div><div id="dialog-content"></div></dialog>
+<noscript><p class="noscript">JavaScript is required for filtering. <a href="data/itri-evaluation.csv">Download ITRI evaluation data</a> · <a href="resume/Yen-Han-Lin-Resume.pdf?v=vision1">Read resume</a> · <a href="https://github.com/hanklin9188">GitHub</a></p></noscript>
+</body>
+</html>

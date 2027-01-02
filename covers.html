@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Share previews · Yen-Han Lin</title>
+<style>
+@font-face{font-family:Geist;src:url(assets/fonts/geist-latin.woff2)}
+body{background:linear-gradient(145deg,#e4eeff,#f8fbff);color:#10274a;max-width:1320px;margin:auto;font-family:Geist,Arial,sans-serif;padding:clamp(18px,4vw,72px)}
+h1{font-weight:590;letter-spacing:-.055em;font-size:clamp(36px,5vw,74px);margin:.4em 0 .6em}
+a{color:#21487f;text-decoration:none;font-weight:550}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+img{border-radius:20px;display:block;width:100%;box-shadow:0 15px 24px -16px #193e7521;transition:translate .3s}
+a:hover img{translate:0 -3px}
+article div{display:flex;align-items:center;justify-content:space-between;padding:12px 4px}
+@media(max-width:780px){main{grid-template-columns:1fr}article div{font-size:14px}}
+</style></head><body>
+<a href="./">← Portfolio</a><h1>Project share previews</h1>
+<main></main>
+<script>
+fetch('./casebook.json').then(r=>r.json()).then(data=>{
+ for(const [id,{title}] of Object.entries(data)){
+  const url='assets/covers/'+id+'.png';
+  document.querySelector('main').insertAdjacentHTML('beforeend',`<article><a href="${url}"><img src="${url}" alt="${title} share preview"></a><div><a href="${id}.html">${title} ↗</a><a href="${url}" download>Download PNG ↓</a></div></article>`);
+ }
+});
+</script></body></html>

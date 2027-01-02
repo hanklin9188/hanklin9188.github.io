@@ -1,0 +1,58 @@
+{
+  "kvpareto": {
+    "title":"KVPareto", "full":"Pareto Optimization for Key-Value Cache Compression",
+    "pitch":"I fused KV cache decompression with attention to speed up decoding.",
+    "context":"KV and decode vs BF16 CUDA Graph (B8) · Stall vs QC Offline (B12)",
+    "legend":["Baseline","KVPareto-QC"],
+    "cover":["+32.5%","decode throughput","vs BF16 CUDA Graph · 8K, batch 8"]
+  },
+  "urtc": {
+    "title":"URTC", "full":"Unified Recoverability-Guided Transformer Compression",
+    "pitch":"I tuned precision by stage to speed up prefill and decoding.",
+    "context":"vs BF16 CUDA Graph · Throughput and replay at batch 1 · P95 first token at batch 8",
+    "legend":["BF16 CUDA Graph","URTC"],
+    "cover":["+37.8%","end-to-end throughput","vs BF16 CUDA Graph · Batch 1"]
+  },
+  "kvquota": {
+    "title":"KVQuota","full":"Key-Value Cache Quotas for Attention-Aware Decoding",
+    "pitch":"I kept the tokens that best preserve each head’s output.",
+    "context":"vs full-cache Triton · Batch 8, 128 output tokens",
+    "legend":["Full-cache Triton","V4 Direct"],
+    "cover":["−73.0%","KV allocation","vs full-cache Triton · Batch 8"]
+  },
+  "spanfuse": {
+    "title":"SpanFuse","full":"Text Span Fusion for Context Compression",
+    "pitch":"I paired learned summaries with verbatim evidence.",
+    "context":"vs full input · Four independent documents, 128 tokens each",
+    "legend":["Full input","V4 Direct"],
+    "cover":["8×","context compression","8,192 → 1,024 document positions"]
+  },
+  "manivision": {
+    "title":"ManiVision","full":"Manifold-Guided Vision Token Selection",
+    "pitch":"I trained a model to select visual tokens for each question.",
+    "context":"Tokens and speed vs full reader · Accuracy vs V2 at 72 tokens",
+    "legend":["Full reader","ManiVision V3"],
+    "cover":["−87.5%","visual tokens","576 → 72 tokens · Qwen2.5-VL-3B"]
+  },
+  "fad": {
+    "title":"FAD","full":"Flow-Aligned Distillation",
+    "pitch":"I used teacher residuals to restore skills after weight sharing.",
+    "context":"MMLU vs projected isotropic at K19 · Parameters vs dense model",
+    "legend":["Projected isotropic","FAD"],
+    "cover":["+3.49 pp","MMLU 5-shot accuracy","vs projected isotropic · K19"]
+  },
+  "sharing": {
+    "title":"CLRS","full":"Cross-Layer Replacement Sharing for Model Compression",
+    "pitch":"I tested layer swaps to identify which weights can be shared.",
+    "context":"CLRS + INT8 storage vs dense 8B · Accuracy vs best baselines at 25% sharing",
+    "legend":["Best tested baseline","CLRS"],
+    "cover":["+19.03 pp","seven-task accuracy","vs best tested baseline · 3B at 25% sharing"]
+  },
+  "itri": {
+    "title":"Semiconductor QA","full":"Semiconductor Question Answering with the Industrial Technology Research Institute",
+    "pitch":"I adapted a compressed LLM to answer semiconductor questions.",
+    "context":"FAD + FP8 vs BF16 teacher · Llama 3B, NVIDIA H100",
+    "legend":["BF16 teacher","FAD K19 + FP8"],
+    "cover":["−53.0%","allocated VRAM","vs BF16 teacher · Llama 3B, H100"]
+  }
+}

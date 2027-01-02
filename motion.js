@@ -33,61 +33,65 @@
   function resetTilt() {
     cancelAnimationFrame(tiltFrame);
     tiltFrame = 0;
+    if (!art) return;
     art.style.setProperty("--tilt-x", "0deg");
     art.style.setProperty("--tilt-y", "0deg");
   }
-  art.addEventListener("pointerenter", () => {
-    if (finePointer.matches) artBounds = art.getBoundingClientRect();
-  });
-  art.addEventListener(
-    "pointermove",
-    (event) => {
-      if (
-        !finePointer.matches ||
-        reducedMotion.matches ||
-        userPaused ||
-        !artBounds
-      )
-        return;
-      pointerPosition = { x: event.clientX, y: event.clientY };
-      if (tiltFrame) return;
-      tiltFrame = requestAnimationFrame(() => {
-        tiltFrame = 0;
-        const x = Math.max(
-          -1,
-          Math.min(
-            1,
-            ((pointerPosition.x - artBounds.left) / artBounds.width) * 2 - 1,
-          ),
-        );
-        const y = Math.max(
-          -1,
-          Math.min(
-            1,
-            ((pointerPosition.y - artBounds.top) / artBounds.height) * 2 - 1,
-          ),
-        );
-        art.style.setProperty("--tilt-x", `${x * 1.8}deg`);
-        art.style.setProperty("--tilt-y", `${-y * 1.4}deg`);
-      });
-    },
-    { passive: true },
-  );
-  art.addEventListener("pointerleave", resetTilt);
-  addEventListener(
-    "resize",
-    () => {
-      artBounds = null;
-      resetTilt();
-    },
-    { passive: true },
-  );
+  if (art) {
+    art.addEventListener("pointerenter", () => {
+      if (finePointer.matches) artBounds = art.getBoundingClientRect();
+    });
+    art.addEventListener(
+      "pointermove",
+      (event) => {
+        if (
+          !finePointer.matches ||
+          reducedMotion.matches ||
+          userPaused ||
+          !artBounds
+        )
+          return;
+        pointerPosition = { x: event.clientX, y: event.clientY };
+        if (tiltFrame) return;
+        tiltFrame = requestAnimationFrame(() => {
+          tiltFrame = 0;
+          const x = Math.max(
+            -1,
+            Math.min(
+              1,
+              ((pointerPosition.x - artBounds.left) / artBounds.width) * 2 - 1,
+            ),
+          );
+          const y = Math.max(
+            -1,
+            Math.min(
+              1,
+              ((pointerPosition.y - artBounds.top) / artBounds.height) * 2 - 1,
+            ),
+          );
+          art.style.setProperty("--tilt-x", `${x * 1.8}deg`);
+          art.style.setProperty("--tilt-y", `${-y * 1.4}deg`);
+        });
+      },
+      { passive: true },
+    );
+    art.addEventListener("pointerleave", resetTilt);
+    addEventListener(
+      "resize",
+      () => {
+        artBounds = null;
+        resetTilt();
+      },
+      { passive: true },
+    );
 
+  }
   function updateMotion() {
     const paused = userPaused || reducedMotion.matches;
     if (paused || document.hidden || !artVisible) resetTilt();
     if (reducedMotion.matches || document.hidden)
       for (const animation of activeAnimations) animation.cancel();
+    if (!art) return;
     art.dataset.motion = paused
       ? "paused"
       : document.hidden || !artVisible
@@ -106,7 +110,7 @@
     );
     motion.textContent = paused ? "▷" : "Ⅱ";
   }
-  motion.addEventListener("click", () => {
+  motion?.addEventListener("click", () => {
     userPaused = !userPaused;
     updateMotion();
   });
@@ -120,7 +124,7 @@
     artVisible = entries[0].isIntersecting;
     updateMotion();
   });
-  artObserver.observe(art);
+  if (art) artObserver.observe(art);
   updateMotion();
 
   function setMenu(open) {
@@ -177,31 +181,6 @@
   matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
     if (event.matches) setMenu(false);
   });
-
-  const sectionLinks = Array.from(navigation.querySelectorAll('a[href^="#"]'));
-  const observed = new IntersectionObserver(
-    (entries) => {
-      const active = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (!active) return;
-      sectionLinks.forEach((link) => {
-        if (link.getAttribute("href") === "#" + active.target.id)
-          link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    },
-    { rootMargin: "-10% 0px -65% 0px" },
-  );
-  sectionLinks.forEach((link) => {
-    const section = document.getElementById(link.hash.slice(1));
-    if (section) observed.observe(section);
-  });
-  const homeObserver = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting)
-      sectionLinks.forEach((link) => link.removeAttribute("aria-current"));
-  });
-  if (!detailMode) homeObserver.observe(document.getElementById("home"));
 
   // Choreography is subtle and never gates content visibility or scroll behavior.
   const headingObserver = new IntersectionObserver(
@@ -286,7 +265,6 @@
   observeMotion();
   // Keep a generous buffer ahead of the user. Restore the document start time
   // so offscreen loops return at the exact phase they would have reached.
-  const phone = matchMedia("(max-width: 800px)");
   const sleeping = new Map();
   function wake(element) {
     const loops = sleeping.get(element);
@@ -297,7 +275,7 @@
     sleeping.delete(element);
   }
   const loopObserver = new IntersectionObserver(entries => {
-    if (!phone.matches || reducedMotion.matches) return;
+    if (reducedMotion.matches) return;
     for (const { target, isIntersecting } of entries) {
       if (isIntersecting) {
         wake(target);
@@ -308,22 +286,21 @@
       for (const animation of target.getAnimations({ subtree: true })) {
         if (animation.timeline !== document.timeline ||
             animation.startTime == null || animation.playState !== "running" ||
-            !["float", "glow"].includes(animation.animationName)) continue;
+            !["float", "glow", "signatureLight"].includes(animation.animationName)) continue;
         loops.push([animation, animation.startTime]);
         animation.pause();
       }
       if (loops.length) sleeping.set(target, loops);
     }
-  }, { rootMargin: "100% 0px" });
+  }, { rootMargin: "240px 0px" });
   function syncLoops() {
     loopObserver.disconnect();
     sleeping.forEach((_, target) => wake(target));
-    if (!phone.matches || reducedMotion.matches || !Element.prototype.getAnimations) return;
+    if (reducedMotion.matches || !Element.prototype.getAnimations) return;
     const scope = detailMode ? document.querySelector(".case-page") : document;
     scope.querySelectorAll("#hero-title, .stack, .section-heading .eyebrow")
       .forEach(target => loopObserver.observe(target));
   }
-  phone.addEventListener("change", syncLoops);
   reducedMotion.addEventListener("change", syncLoops);
   // Wait for CSS animation start times before the initial visibility check.
   requestAnimationFrame(() => requestAnimationFrame(syncLoops));
@@ -357,8 +334,6 @@
     resetTilt();
     for (const animation of activeAnimations) animation.cancel();
     artObserver.disconnect();
-    observed.disconnect();
-    homeObserver.disconnect();
     headingObserver.disconnect();
     loopObserver.disconnect();
     progressResize?.disconnect();
@@ -366,12 +341,7 @@
   addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
     observeMotion();
-    artObserver.observe(art);
-    if (!detailMode) homeObserver.observe(document.getElementById("home"));
-    sectionLinks.forEach((link) => {
-      const section = document.getElementById(link.hash.slice(1));
-      if (section) observed.observe(section);
-    });
+    if (art) artObserver.observe(art);
     syncLoops();
     progressResize?.observe(document.documentElement);
     updateMotion();

@@ -45,6 +45,15 @@ def main():
     document.assets.update(['index.html', 'assets/fonts/geist-latin.woff2', 'assets/social-preview.png', 'robots.txt', 'sitemap.xml'])
     for folder in ['assets', 'papers', 'resume', 'projects', 'data']:
         document.assets.update(path.relative_to(ROOT).as_posix() for path in (ROOT / folder).rglob('*') if path.is_file())
+    if (ROOT / 'casebook.json').exists():
+        for key in json.loads((ROOT / 'casebook.json').read_text(encoding='utf-8-sig')):
+            name = key + '.html'
+            case = Document()
+            case.feed((ROOT / name).read_text(encoding='utf-8'))
+            document.assets.add(name)
+            document.assets.update('index.html' if a == './' else a for a in case.assets)
+            for other in ('fad', 'sharing', 'kvpareto'):
+                assert (other in case.ids) == (other == key), (key, other)
     assert all((ROOT / name).is_file() for name in document.assets), ('Missing files', [name for name in document.assets if not (ROOT / name).is_file()])
     assert 'chatgpt' not in page.lower()
     assert 'https://hanklin9188.github.io/' in page

@@ -1,16 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s)
 const bi=(_,en)=>en
-const fullNames = {
-  "kvpareto": "Pareto Optimization for Key-Value Cache Compression",
-  "urtc": "Unified Recoverability-Guided Transformer Compression",
-  "kvquota": "Key-Value Cache Quotas for Attention-Aware Decoding",
-  "spanfuse": "Text Span Fusion for Context Compression",
-  "manivision": "Manifold-Guided Vision Token Selection",
-  "fad": "Flow-Aligned Distillation",
-  "sharing": "Cross-Layer Replacement Sharing for Model Compression",
-  "itri": "Semiconductor Question Answering with the Industrial Technology Research Institute"
-}
 const items=[
 ['kvpareto','KVPareto','Inference optimization',['−49.54%|KV capacity','+32.50%|Decode rate','−96.98%|Max stall'],
 ['以 MILP 選擇每層 KV 精度，用 Triton 直接讀取壓縮快取，並交錯執行 prefill 和解碼。','I assign KV precision layer by layer under a memory budget. Fused Triton kernels read compressed entries during CUDA Graph replay, and the scheduler interleaves prompt processing with active decoding.'],
@@ -61,41 +51,101 @@ const art=id=>{
  if(id==='kvpareto')return '<div class="stack" aria-hidden="true"><i></i><i></i><i></i><em></em><em></em></div>'
  return `<div class="sculpt" aria-hidden="true"><div class="object">${Array.from({length:id==='kvquota'?16:id==='urtc'?5:4},(_,i)=>`<i style="--n:${i}"></i>`).join('')}</div></div>`
 }
-const stats=arr=>'<div class="stats">'+arr.map(m=>{let [v,l]=m.split('|');return `<div>${v}<span>${l}</span></div>`}).join('')+'</div>'
-const comparisons={
- kvpareto:'KV and decode vs BF16 CUDA Graph (B8) · Stall vs QC Offline (B12)',
- urtc:'vs BF16 CUDA Graph · Throughput and replay at batch 1 · P95 first token at batch 8',
- kvquota:'vs full-cache Triton · Batch 8, 128 output tokens',
- spanfuse:'vs full input · Four independent documents, 128 tokens each',
- manivision:'Tokens and speed vs full reader · Accuracy vs V2 at 72 tokens',
- fad:'MMLU vs projected isotropic at K19 · Parameters vs dense model',
- sharing:'CLRS + INT8 storage vs dense 8B · Accuracy vs best baselines at 25% sharing',
- itri:'FAD + FP8 vs BF16 teacher · Llama 3B, NVIDIA H100'
+const stats=arr=>'<div class="stats">'+arr.map(m=>{
+ const [value,label]=m.split('|')
+ return `<div><strong>${value}</strong><span>${label}</span></div>`
+}).join('')+'</div>'
+function tile([id,name,tag,metrics]){
+ const info=casebook[id]
+ const full=['fad','sharing','itri'].includes(id)?'':`<span class="expanded-name">${info.full.replace('Key-Value','Key‑Value')}</span>`
+ return `<a id="card-${id}" href="${id}.html" class="tile ${id} ${id==='kvpareto'?'cache':''}">
+  <span class="pointer-light" aria-hidden="true"><span class="spot"></span></span><small>${tag}</small><b>${name}</b>${full}
+  ${art(id)}<span class="pitch">${info.pitch}</span>${stats(metrics)}<div class="basis">${info.context}</div>
+ </a>`
 }
-const tile=([id,name,tag,m])=>`<a id="card-${id}" href="?project=${id}" class="tile ${id} ${id==='kvpareto'?'cache':''}"><span class="pointer-light" aria-hidden="true"></span><small>${tag}</small><b>${name}</b>${['fad','sharing','itri'].includes(id)?'':`<span class="expanded-name">${fullNames[id]}</span>`}${art(id)}${stats(m)}<div class="basis">${comparisons[id]}</div></a>`
-const heading=(tag,zh,en)=>`<div class="section-heading"><div><p class="eyebrow">${tag}</p><h2>${bi(zh,en)}</h2></div></div>`
-const key=new URLSearchParams(location.search).get('project')
+const heading=(tag,title)=>`<div class="section-heading"><div><p class="eyebrow">${tag}</p><h2>${title}</h2></div></div>`
+const key=document.body.dataset.project
 const item=key===industry[0]?industry:items.find(x=>x[0]===key)
 if(!item){
-$('#papers').innerHTML=heading('Selected work','推論系統與模型壓縮','Inference systems')+'<div class="tiles">'+items.slice(0,5).map(tile).join('')+'</div><div id="publications">'+heading('Research','第一作者論文','First-author papers')+'<div class="tiles">'+items.slice(5).map(tile).join('')+'</div></div>'
-$('#itri').innerHTML=tile(industry)
-
+ const legacy=new URLSearchParams(location.search).get('project')
  const hash=location.hash.slice(1)
- if(items.some(x=>x[0]===hash))location.replace('?project='+hash)
+ if(legacy && Object.hasOwn(casebook,legacy))location.replace(legacy+'.html'+location.hash)
+ else if(items.some(x=>x[0]===hash))location.replace(hash+'.html')
  else if(hash==='research-context')location.replace('#publications')
+ $('#papers').insertAdjacentHTML('afterbegin','<div id="systems">'+heading('Selected work','Inference systems')+'<div class="tiles">'+items.slice(0,5).map(tile).join('')+'</div></div>')
+ $('#publications').innerHTML=heading('Research','First-author papers')+'<div class="tiles">'+items.slice(5).map(tile).join('')+'</div>'
+ $('#itri').innerHTML=tile(industry)
  return
 }
+const extra={
+ kvpareto:{
+  title:'Cache capacity, decoding and scheduling',
+  rows:['KV capacity · B8|7168|3617|MiB','Decode rate · B8|354.44|469.65|tok/s','Max stall · B12|7061|214|ms'],
+  note:'At batch 8, KVPareto-QC Offline is compared with BF16 CUDA Graph at 8K context. At batch 12, the scheduling comparison uses QC Offline as the baseline and Interactive as the alternative.',
+  pairs:[['BF16 CUDA Graph','QC Offline'],['BF16 CUDA Graph','QC Offline'],['QC Offline','Interactive']]
+ },
+ fad:{
+  title:'MMLU accuracy at fixed model capacity',
+  rows:['MMLU 5-shot|48.60|52.09|%','MMLU 0-shot|45.02|47.55|%','Commonsense|84.96|84.84|%'],
+  hardware:'Llama 3.2-3B · K19 · Three seeds',
+  note:'Each pair uses the same compressed architecture. The figure below reports the sample standard deviations and all six objectives.'
+ },
+ sharing:{
+  title:'Seven-task accuracy at 25% sharing',
+  rows:['Llama 3B|65.06|84.09|%','Llama 8B|69.96|85.92|%'],
+  hardware:'Llama 3B and 8B · Best evaluated baseline for each model',
+  note:'The storage result below comes from a separate experiment that also uses INT8 quantization.'
+ }
+}
 const [id,name,tag,m,idea,value,condition,rows,note,source]=item
+const info=casebook[id]
+const report=extra[id] || {title:bi(...condition),rows,note:bi(...note)}
 document.body.classList.add('detail-mode')
-$('link[rel=canonical]').href='https://hanklin9188.github.io/?project='+id
 const block=document.createElement('section')
 block.className='case-page section-wrap'
-const result=rows?`<div class="report"><h3>${bi(...condition)}</h3><p>${source?.hardware || 'Llama 3.2-3B · RTX 4080 SUPER 16 GB'}</p>${rows.map(row=>{
- const [label,base,now,unit]=row.split('|'),max=Math.max(+base,+now)
- return `<div class="comparison"><div>${label}<b>${base} → ${now} ${unit}</b></div><i style="width:${100*base/max}%"></i><i style="width:${100*now/max}%"></i></div>`
-}).join('')}<p>${bi(...note)}</p><a class="button primary" target="_blank" rel="noopener" href="${source?.url || `https://github.com/hanklin9188/${name}`}">${source?.link || "GitHub ↗"}</a></div>`:''
-block.innerHTML=`<a class="return" href="./#card-${id}">← ${bi('回到作品','All work')}</a><div class="case-head ${id}"><div><small>${tag}</small><h1>${id==='sharing'?'CLRS':name}</h1>${id==='fad'?'':`<p class="expanded-name">${fullNames[id]}</p>`}</div>${art(id)}</div><div class="insights"><div><h2>${bi('創新點','Innovation')}</h2><p>${bi(...idea)}</p></div><div><h2>${bi('作品價值','Impact')}</h2><p>${bi(...value)}</p></div></div>${heading('Benchmarks','實驗數據','Experimental results')}${result}`
-
+const github=source?.url || $('#'+id+' .paper-links a[href^="https://github.com/"]')?.href || 'https://github.com/hanklin9188/'+name
+const pdf=$('#'+id+' .paper-links a[href$=".pdf"]')?.href
+const external=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
+block.innerHTML=`<div class="case-links"><a class="return" href="./#card-${id}">← All work</a><div>${pdf?external(pdf,'PDF'):''}${external(github,'GitHub')}</div></div>
+ <div class="case-head ${id}"><span class="case-light" aria-hidden="true"></span><div><small>${tag}</small><h1>${id==='sharing'?'CLRS':name}</h1>${id==='fad'?'':`<p class="expanded-name">${info.full}</p>`}
+ <a class="result-link" href="#results">See results ↓</a></div>${art(id)}</div>
+ <div class="insights"><div><h2>Innovation</h2><p>${bi(...idea)}</p></div><div><h2>Impact</h2><p>${bi(...value)}</p></div></div>
+ <div id="results">${heading('Benchmarks','Experimental results')}</div>
+ <div class="report"><h3>${report.title}</h3><p>${report.hardware || source?.hardware || 'Llama 3.2-3B · RTX 4080 SUPER 16 GB'}</p>
+ <div class="chart-tools"><div class="legend"><span>${info.legend[0]}</span><span>${info.legend[1]}</span></div>
+ <div role="group" aria-label="Compare results"><button aria-pressed="true">Values</button><button aria-pressed="false">Baseline = 100</button></div></div>
+ <div class="plot"></div>
+ <p>${report.note}</p>${extra[id]?'':`<a class="button primary" target="_blank" rel="noopener" href="${github}">${source?.link || 'GitHub ↗'}</a>`}</div>`
+const plot=block.querySelector('.plot')
+const controls=block.querySelectorAll('.chart-tools button')
+const pairs=report.rows.map(row=>row.split('|'))
+function draw(indexed){
+ const ticks=pairs.map(([,before,after])=>indexed?[100,100*after/before]:[+before,+after])
+ const limits=new Map()
+ const scaleKey=unit=>indexed?'index':unit
+ pairs.forEach((row,i)=>{
+  const unit=scaleKey(row[3])
+  limits.set(unit, Math.max(limits.get(unit)||0,...ticks[i]))
+ })
+ plot.innerHTML=pairs.map(([title,a,b,unit],i)=>{
+  const max=limits.get(scaleKey(unit))
+  const [first,second]=report.pairs?.[i] || info.legend
+  const delta=unit==='%'? (b-a) : 100*(b/a-1)
+  const change=(delta>=0?'+':'−')+Math.abs(delta).toFixed(unit==='%'?2:1)+(unit==='%'?' pp':'%')
+  const bars=ticks[i].map((v,j)=>`<svg width="100%" height="24"><rect class="series-${j}" x="0" y="${j*15}" width="${v/max*100}%" height="9" rx="4.5"/></svg>`).join('')
+  const label=indexed?'100 → '+ticks[i][1].toFixed(1):a+' → '+b+' '+unit
+  return `<button class="pair" aria-expanded="false"><span class="pair-title">${title}<strong>${label}</strong></span>
+    <span class="bars" aria-hidden="true">${bars}</span>
+    <span class="pair-info"><span>${first} · ${a} ${unit}</span><span>${second} · ${b} ${unit}</span><strong>${change}</strong></span></button>`
+ }).join('')
+ controls.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===Number(indexed))))
+}
+controls.forEach((btn,i)=>btn.addEventListener('click',()=>draw(i===1)))
+plot.addEventListener('click',event=>{
+ const row=event.target.closest('.pair')
+ if(row)row.setAttribute('aria-expanded',String(row.getAttribute('aria-expanded')!=='true'))
+})
+draw(false)
 const plots={
  manivision:[['mani-quality','Question accuracy at 72 and 96 tokens, with paired 95% intervals against five controls.'],['mani-runtime','First-token latency and throughput with fresh and reused image embeddings.']],
  urtc:[['urtc','Throughput and P95 time to first token across batch sizes.'],['fidelity','Batch 1 · Throughput and KL divergence from BF16. Lower KL indicates closer output distributions.']],
@@ -108,11 +158,11 @@ const plotSizes={'mani-quality':[1979,742],'mani-runtime':[1979,709],urtc:[2114,
 for(const [file,caption] of plots[id]||[]){
  const [width,height]=plotSizes[file]
  const url='assets/studies/'+file+'.png'
- block.insertAdjacentHTML('beforeend',`<figure class="study"><a href="${url}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="${width}" height="${height}" src="${url}" alt="${caption}"><figcaption>${caption}<strong>Full size ↗</strong></figcaption></a></figure>`)
+ block.insertAdjacentHTML('beforeend',`<figure class="study"><a href="${url}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="${width}" height="${height}" src="${url}" alt="${caption}"><figcaption>${caption}<strong>Enlarge ⤢</strong></figcaption></a></figure>`)
 }
-if(!rows)block.append($('#'+id))
+if(extra[id])block.append($('#'+id))
 block.insertAdjacentHTML('beforeend',`<a class="return" href="./#card-${id}">← ${bi('回到作品','All work')}</a>`)
 $('main').prepend(block)
-document.querySelectorAll('.header a[href^="#"]').forEach(a=>a.setAttribute('href','./'+a.getAttribute('href')))
-document.title=(id==='sharing'?'CLRS: ':'')+fullNames[id]+' · Yen-Han Lin'
+document.querySelectorAll('.header a[href^="#"]:not(.page-up)').forEach(a=>a.setAttribute('href','./'+a.getAttribute('href')))
+
 })()

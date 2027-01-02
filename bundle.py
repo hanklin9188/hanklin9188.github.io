@@ -1,6 +1,7 @@
 """Run python bundle.py after editing CSS/JS. Use --check to verify release files."""
 from pathlib import Path
-import sys
+import sys, json
+from build_cases import generate_pages
 root = Path(__file__).parent
 def read(name):
     return (root / name).read_text(encoding="utf-8-sig").strip()
@@ -19,9 +20,14 @@ def sheet(name, media=""):
 emit("portfolio.css", [
     sheet("design-system"), sheet("publications"), sheet("mobile", "screen"),
     sheet("paper-depth", "screen"), sheet("kvpareto"), sheet("glacier"),
-    sheet("folio"), sheet("finish"), sheet("phone", "screen and (max-width:800px)")
+    sheet("folio"), sheet("finish"), sheet("phone", "screen and (max-width:800px)"), sheet("studio")
 ])
+cases = json.loads(read("casebook.json"))
 emit("portfolio.js", [
+    "const casebook = " + json.dumps(cases, ensure_ascii=False) + ";"
+] + [
     f"/* {name}.js */\n;{{\n{read(name+'.js')}\n}}"
-    for name in ("folio", "app", "motion", "explore", "glacier")
+    for name in ("folio", "app", "motion", "explore", "glacier", "studio", "viewer")
 ])
+
+generate_pages(root, cases, "--check" in sys.argv)
